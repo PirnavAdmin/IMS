@@ -1,0 +1,721 @@
+2026-07-28 09:16:08.870 +05:30 [ERR] JWT Authentication Failed. Path: /api/Notifications/unread-count
+Microsoft.IdentityModel.Tokens.SecurityTokenExpiredException: IDX10223: Lifetime validation failed. The token is expired. ValidTo (UTC): '27-07-2026 14:40:18', Current time (UTC): '28-07-2026 03:46:08'.
+   at Microsoft.IdentityModel.Tokens.Validators.ValidateLifetime(Nullable`1 notBefore, Nullable`1 expires, SecurityToken securityToken, TokenValidationParameters validationParameters)
+   at Microsoft.IdentityModel.JsonWebTokens.JsonWebTokenHandler.ValidateTokenPayloadAsync(JsonWebToken jsonWebToken, TokenValidationParameters validationParameters, BaseConfiguration configuration)
+   at Microsoft.IdentityModel.JsonWebTokens.JsonWebTokenHandler.ValidateJWSAsync(JsonWebToken jsonWebToken, TokenValidationParameters validationParameters, BaseConfiguration configuration)
+2026-07-28 09:16:08.949 +05:30 [WRN] JWT Challenge. Path: /api/Notifications/unread-count. Error: invalid_token
+2026-07-28 09:16:08.951 +05:30 [INF] GET /api/Notifications/unread-count => 401 (102 ms)
+2026-07-28 09:16:42.328 +05:30 [INF] POST /api/auth/login => 200 (321 ms)
+2026-07-28 09:16:42.498 +05:30 [INF] JWT Valid. User: nandhitha
+2026-07-28 09:16:42.502 +05:30 [INF] GET /api/categories => 200 (6 ms)
+2026-07-28 09:16:42.518 +05:30 [INF] JWT Valid. User: nandhitha
+2026-07-28 09:16:42.529 +05:30 [INF] GET /api/products => 200 (13 ms)
+2026-07-28 09:16:42.806 +05:30 [INF] JWT Valid. User: nandhitha
+2026-07-28 09:16:42.810 +05:30 [INF] GET /api/brands => 200 (6 ms)
+2026-07-28 09:16:42.824 +05:30 [INF] JWT Valid. User: nandhitha
+2026-07-28 09:16:42.826 +05:30 [INF] JWT Valid. User: nandhitha
+2026-07-28 09:16:42.828 +05:30 [INF] GET /api/units => 200 (5 ms)
+2026-07-28 09:16:42.836 +05:30 [INF] JWT Valid. User: nandhitha
+2026-07-28 09:16:42.839 +05:30 [INF] GET /api/Warehouses => 200 (4 ms)
+2026-07-28 09:16:42.841 +05:30 [INF] GET /api/suppliers => 200 (17 ms)
+2026-07-28 09:16:43.011 +05:30 [INF] JWT Valid. User: nandhitha
+2026-07-28 09:16:43.016 +05:30 [INF] GET /api/Customers => 200 (8 ms)
+2026-07-28 09:16:43.032 +05:30 [INF] JWT Valid. User: nandhitha
+2026-07-28 09:16:43.035 +05:30 [INF] GET /api/stock => 200 (4 ms)
+2026-07-28 09:16:43.429 +05:30 [INF] JWT Valid. User: nandhitha
+2026-07-28 09:16:43.431 +05:30 [INF] JWT Valid. User: nandhitha
+2026-07-28 09:16:43.436 +05:30 [INF] GET /api/Permissions/roles => 200 (11 ms)
+2026-07-28 09:16:43.439 +05:30 [INF] GET /api/stock-movements => 200 (16 ms)
+2026-07-28 09:16:43.440 +05:30 [INF] JWT Valid. User: nandhitha
+2026-07-28 09:16:43.446 +05:30 [INF] JWT Valid. User: nandhitha
+2026-07-28 09:16:43.451 +05:30 [INF] GET /api/Profile/me => 200 (29 ms)
+2026-07-28 09:16:43.457 +05:30 [INF] GET /api/products => 200 (35 ms)
+2026-07-28 09:16:43.486 +05:30 [INF] JWT Valid. User: nandhitha
+2026-07-28 09:16:43.489 +05:30 [INF] GET /api/suppliers => 200 (5 ms)
+2026-07-28 09:16:43.798 +05:30 [INF] JWT Valid. User: nandhitha
+2026-07-28 09:16:43.801 +05:30 [INF] GET /api/Customers => 200 (5 ms)
+2026-07-28 09:16:43.917 +05:30 [INF] JWT Valid. User: nandhitha
+2026-07-28 09:16:43.920 +05:30 [INF] GET /api/Notifications/unread-count => 200 (5 ms)
+2026-07-28 09:16:43.932 +05:30 [INF] JWT Valid. User: nandhitha
+2026-07-28 09:16:43.937 +05:30 [INF] GET /api/SubCategories => 200 (6 ms)
+2026-07-28 09:16:44.034 +05:30 [INF] JWT Valid. User: nandhitha
+2026-07-28 09:16:44.068 +05:30 [INF] GET /api/categories => 200 (37 ms)
+2026-07-28 09:16:44.081 +05:30 [INF] JWT Valid. User: nandhitha
+2026-07-28 09:16:44.092 +05:30 [INF] GET /api/brands => 200 (18 ms)
+2026-07-28 09:16:44.100 +05:30 [INF] JWT Valid. User: nandhitha
+2026-07-28 09:16:44.110 +05:30 [INF] GET /api/Permissions/role/2 => 200 (14 ms)
+2026-07-28 09:16:44.273 +05:30 [INF] JWT Valid. User: nandhitha
+2026-07-28 09:16:44.279 +05:30 [INF] GET /api/Permissions/role/3 => 200 (9 ms)
+2026-07-28 09:16:44.445 +05:30 [INF] JWT Valid. User: nandhitha
+2026-07-28 09:16:44.445 +05:30 [INF] JWT Valid. User: nandhitha
+2026-07-28 09:16:44.450 +05:30 [INF] GET /api/Permissions/role/7 => 200 (8 ms)
+2026-07-28 09:16:44.451 +05:30 [INF] GET /api/Permissions/role/5 => 200 (9 ms)
+2026-07-28 09:16:44.564 +05:30 [INF] JWT Valid. User: nandhitha
+2026-07-28 09:16:44.571 +05:30 [INF] GET /api/Permissions/role/11 => 200 (10 ms)
+2026-07-28 09:16:44.622 +05:30 [INF] JWT Valid. User: nandhitha
+2026-07-28 09:16:44.630 +05:30 [INF] GET /api/Permissions/role/13 => 200 (11 ms)
+2026-07-28 09:16:44.684 +05:30 [INF] JWT Valid. User: nandhitha
+2026-07-28 09:16:44.690 +05:30 [INF] GET /api/Permissions/role/14 => 200 (8 ms)
+2026-07-28 09:16:44.755 +05:30 [INF] JWT Valid. User: nandhitha
+2026-07-28 09:16:44.761 +05:30 [INF] GET /api/Permissions/role/17 => 200 (8 ms)
+2026-07-28 09:16:44.957 +05:30 [INF] JWT Valid. User: nandhitha
+2026-07-28 09:16:44.961 +05:30 [INF] GET /api/Permissions/role/15 => 200 (7 ms)
+2026-07-28 09:16:45.370 +05:30 [INF] JWT Valid. User: nandhitha
+2026-07-28 09:16:45.370 +05:30 [INF] JWT Valid. User: nandhitha
+2026-07-28 09:16:45.381 +05:30 [INF] GET /api/Dashboard/low-stock => 200 (16 ms)
+2026-07-28 09:16:45.387 +05:30 [INF] JWT Valid. User: nandhitha
+2026-07-28 09:16:45.389 +05:30 [INF] JWT Valid. User: nandhitha
+2026-07-28 09:16:45.389 +05:30 [INF] GET /api/Dashboard/top-products => 200 (24 ms)
+2026-07-28 09:16:45.393 +05:30 [INF] JWT Valid. User: nandhitha
+2026-07-28 09:16:45.402 +05:30 [INF] GET /api/Dashboard/recent-sales => 200 (37 ms)
+2026-07-28 09:16:45.403 +05:30 [INF] GET /api/Dashboard/monthly-sales => 200 (16 ms)
+2026-07-28 09:16:45.423 +05:30 [INF] GET /api/Dashboard/summary => 200 (58 ms)
+2026-07-28 09:16:45.443 +05:30 [INF] JWT Valid. User: nandhitha
+2026-07-28 09:16:45.449 +05:30 [INF] GET /api/Dashboard/monthly-purchases => 200 (9 ms)
+2026-07-28 09:16:45.878 +05:30 [INF] JWT Valid. User: nandhitha
+2026-07-28 09:16:45.878 +05:30 [INF] JWT Valid. User: nandhitha
+2026-07-28 09:16:45.878 +05:30 [INF] JWT Valid. User: nandhitha
+2026-07-28 09:16:45.882 +05:30 [INF] GET /api/Customers => 200 (7 ms)
+2026-07-28 09:16:45.884 +05:30 [INF] GET /api/suppliers => 200 (9 ms)
+2026-07-28 09:16:45.899 +05:30 [INF] GET /api/Dashboard/recent-activities => 200 (23 ms)
+2026-07-28 09:16:52.151 +05:30 [INF] JWT Valid. User: nandhitha
+2026-07-28 09:16:52.154 +05:30 [INF] GET /api/Roles => 200 (6 ms)
+2026-07-28 09:16:54.585 +05:30 [INF] JWT Valid. User: nandhitha
+2026-07-28 09:16:54.585 +05:30 [INF] JWT Valid. User: nandhitha
+2026-07-28 09:16:54.594 +05:30 [INF] GET /api/Users => 200 (12 ms)
+2026-07-28 09:16:54.595 +05:30 [INF] GET /api/Roles => 200 (14 ms)
+2026-07-28 09:16:57.530 +05:30 [INF] JWT Valid. User: nandhitha
+2026-07-28 09:16:57.534 +05:30 [INF] GET /api/Profile/me => 200 (5 ms)
+2026-07-28 09:16:57.926 +05:30 [INF] JWT Valid. User: nandhitha
+2026-07-28 09:16:57.931 +05:30 [INF] GET /api/Notifications/unread-count => 200 (8 ms)
+2026-07-28 09:17:12.805 +05:30 [INF] JWT Valid. User: nandhitha
+2026-07-28 09:17:12.809 +05:30 [INF] GET /api/Notifications/unread-count => 200 (6 ms)
+2026-07-28 09:17:17.824 +05:30 [INF] JWT Valid. User: nandhitha
+2026-07-28 09:17:17.828 +05:30 [INF] GET /api/Notifications/unread-count => 200 (7 ms)
+2026-07-28 09:17:18.155 +05:30 [INF] JWT Valid. User: nandhitha
+2026-07-28 09:17:18.158 +05:30 [INF] GET /api/Profile/me => 200 (5 ms)
+2026-07-28 09:17:23.148 +05:30 [INF] JWT Valid. User: nandhitha
+2026-07-28 09:17:23.148 +05:30 [INF] JWT Valid. User: nandhitha
+2026-07-28 09:17:23.153 +05:30 [INF] GET /api/categories/main => 200 (8 ms)
+2026-07-28 09:17:23.154 +05:30 [INF] GET /api/SubCategories => 200 (9 ms)
+2026-07-28 09:17:24.777 +05:30 [INF] JWT Valid. User: nandhitha
+2026-07-28 09:17:24.787 +05:30 [INF] GET /api/products => 200 (12 ms)
+2026-07-28 09:17:25.106 +05:30 [INF] JWT Valid. User: nandhitha
+2026-07-28 09:17:25.114 +05:30 [INF] GET /api/products => 200 (10 ms)
+2026-07-28 09:17:25.125 +05:30 [INF] JWT Valid. User: nandhitha
+2026-07-28 09:17:25.130 +05:30 [INF] GET /api/categories => 200 (7 ms)
+2026-07-28 09:17:25.134 +05:30 [INF] GET /uploads/products/dd8e9720-4a07-4c9a-93a8-3501a38469e4.png => 304 (0 ms)
+2026-07-28 09:17:25.148 +05:30 [INF] GET /uploads/products/93018dd2-4692-4605-93e1-7b6b68cc60aa.png => 304 (0 ms)
+2026-07-28 09:17:25.165 +05:30 [INF] GET /uploads/products/049036a4-fa8e-4711-b5c4-9a8eeafd8ba4.png => 304 (0 ms)
+2026-07-28 09:17:25.220 +05:30 [INF] GET /uploads/products/62fcc371-82b9-4ee5-b607-2f73d844ee52.png => 304 (0 ms)
+2026-07-28 09:17:25.695 +05:30 [INF] GET /uploads/products/8623904d-11a3-4cad-b6b8-55d5d5fa0318.png => 304 (0 ms)
+2026-07-28 09:17:26.758 +05:30 [INF] JWT Valid. User: nandhitha
+2026-07-28 09:17:26.761 +05:30 [INF] GET /api/Profile/me => 200 (5 ms)
+2026-07-28 09:17:27.239 +05:30 [INF] JWT Valid. User: nandhitha
+2026-07-28 09:17:27.245 +05:30 [INF] GET /api/Notifications/unread-count => 200 (9 ms)
+2026-07-28 09:17:27.768 +05:30 [INF] JWT Valid. User: nandhitha
+2026-07-28 09:17:27.775 +05:30 [INF] GET /api/attributes => 200 (11 ms)
+2026-07-28 09:17:28.379 +05:30 [INF] JWT Valid. User: nandhitha
+2026-07-28 09:17:28.385 +05:30 [INF] GET /api/attribute-values => 200 (9 ms)
+2026-07-28 09:17:30.534 +05:30 [INF] JWT Valid. User: nandhitha
+2026-07-28 09:17:30.648 +05:30 [INF] GET /api/productvariants => 200 (126 ms)
+2026-07-28 09:17:31.182 +05:30 [INF] JWT Valid. User: nandhitha
+2026-07-28 09:17:31.190 +05:30 [INF] GET /api/attributes => 200 (13 ms)
+2026-07-28 09:17:31.786 +05:30 [INF] JWT Valid. User: nandhitha
+2026-07-28 09:17:31.829 +05:30 [INF] GET /api/variant-attributes => 200 (48 ms)
+2026-07-28 09:17:32.345 +05:30 [INF] JWT Valid. User: nandhitha
+2026-07-28 09:17:32.352 +05:30 [INF] GET /api/stock => 200 (11 ms)
+2026-07-28 09:17:32.877 +05:30 [INF] JWT Valid. User: nandhitha
+2026-07-28 09:17:32.886 +05:30 [INF] GET /api/suppliers => 200 (13 ms)
+2026-07-28 09:17:34.801 +05:30 [INF] JWT Valid. User: nandhitha
+2026-07-28 09:17:34.809 +05:30 [INF] GET /api/Customers => 200 (11 ms)
+2026-07-28 09:17:35.299 +05:30 [INF] JWT Valid. User: nandhitha
+2026-07-28 09:17:35.392 +05:30 [INF] GET /api/Customers/summary => 200 (97 ms)
+2026-07-28 09:17:41.475 +05:30 [INF] JWT Valid. User: nandhitha
+2026-07-28 09:17:41.480 +05:30 [INF] GET /api/Users => 200 (8 ms)
+2026-07-28 09:17:41.962 +05:30 [INF] JWT Valid. User: nandhitha
+2026-07-28 09:17:42.220 +05:30 [INF] GET /api/PurchaseIndents => 200 (262 ms)
+2026-07-28 09:17:42.766 +05:30 [INF] JWT Valid. User: nandhitha
+2026-07-28 09:17:42.778 +05:30 [INF] GET /api/PurchaseIndents/dashboard => 200 (16 ms)
+2026-07-28 09:17:43.218 +05:30 [INF] JWT Valid. User: nandhitha
+2026-07-28 09:17:43.224 +05:30 [INF] GET /api/Profile/me => 200 (10 ms)
+2026-07-28 09:17:43.664 +05:30 [INF] JWT Valid. User: nandhitha
+2026-07-28 09:17:43.670 +05:30 [INF] GET /api/Notifications/unread-count => 200 (10 ms)
+2026-07-28 09:17:44.732 +05:30 [INF] JWT Valid. User: nandhitha
+2026-07-28 09:17:44.747 +05:30 [INF] GET /api/PurchaseOrders => 200 (19 ms)
+2026-07-28 09:17:47.125 +05:30 [INF] JWT Valid. User: nandhitha
+2026-07-28 09:17:47.411 +05:30 [INF] GET /api/PurchaseIndents => 200 (289 ms)
+2026-07-28 09:17:47.984 +05:30 [INF] JWT Valid. User: nandhitha
+2026-07-28 09:17:47.999 +05:30 [INF] GET /api/PurchaseIndents/dashboard => 200 (20 ms)
+2026-07-28 09:17:51.411 +05:30 [INF] JWT Valid. User: nandhitha
+2026-07-28 09:17:51.424 +05:30 [INF] GET /api/PurchaseOrders => 200 (17 ms)
+2026-07-28 09:17:53.398 +05:30 [INF] JWT Valid. User: nandhitha
+2026-07-28 09:17:53.524 +05:30 [INF] GET /api/GoodsReceipts => 200 (130 ms)
+2026-07-28 09:17:54.177 +05:30 [INF] JWT Valid. User: nandhitha
+2026-07-28 09:17:54.187 +05:30 [INF] GET /api/PurchaseOrders => 200 (14 ms)
+2026-07-28 09:17:54.698 +05:30 [INF] JWT Valid. User: nandhitha
+2026-07-28 09:17:54.708 +05:30 [INF] GET /api/productvariants => 200 (16 ms)
+2026-07-28 09:17:55.158 +05:30 [INF] JWT Valid. User: nandhitha
+2026-07-28 09:17:55.168 +05:30 [INF] GET /api/Warehouses => 200 (17 ms)
+2026-07-28 09:17:56.704 +05:30 [INF] JWT Valid. User: nandhitha
+2026-07-28 09:17:56.713 +05:30 [INF] GET /api/Profile/me => 200 (15 ms)
+2026-07-28 09:17:57.297 +05:30 [INF] JWT Valid. User: nandhitha
+2026-07-28 09:17:57.303 +05:30 [INF] GET /api/Notifications/unread-count => 200 (9 ms)
+2026-07-28 09:18:00.792 +05:30 [INF] JWT Valid. User: nandhitha
+2026-07-28 09:18:00.801 +05:30 [INF] GET /api/Invoices => 200 (12 ms)
+2026-07-28 09:18:12.642 +05:30 [INF] JWT Valid. User: nandhitha
+2026-07-28 09:18:12.647 +05:30 [INF] GET /api/Notifications/unread-count => 200 (8 ms)
+2026-07-28 09:18:24.177 +05:30 [INF] JWT Valid. User: nandhitha
+2026-07-28 09:18:24.181 +05:30 [INF] GET /api/Notifications/unread-count => 200 (6 ms)
+2026-07-28 09:18:24.722 +05:30 [INF] JWT Valid. User: nandhitha
+2026-07-28 09:18:24.727 +05:30 [INF] GET /api/Profile/me => 200 (10 ms)
+2026-07-28 09:18:26.694 +05:30 [INF] JWT Valid. User: nandhitha
+2026-07-28 09:18:26.698 +05:30 [INF] GET /api/Profile/me => 200 (6 ms)
+2026-07-28 09:18:27.185 +05:30 [INF] JWT Valid. User: nandhitha
+2026-07-28 09:18:27.191 +05:30 [INF] GET /api/Notifications/unread-count => 200 (10 ms)
+2026-07-28 09:18:28.063 +05:30 [INF] JWT Valid. User: nandhitha
+2026-07-28 09:18:28.079 +05:30 [INF] GET /api/SalesReturns => 200 (19 ms)
+2026-07-28 09:18:28.560 +05:30 [INF] JWT Valid. User: nandhitha
+2026-07-28 09:18:28.574 +05:30 [INF] GET /api/products => 200 (17 ms)
+2026-07-28 09:18:29.025 +05:30 [INF] JWT Valid. User: nandhitha
+2026-07-28 09:18:29.033 +05:30 [INF] GET /api/categories => 200 (11 ms)
+2026-07-28 09:18:29.499 +05:30 [INF] JWT Valid. User: nandhitha
+2026-07-28 09:18:29.506 +05:30 [INF] GET /api/brands => 200 (10 ms)
+2026-07-28 09:18:29.960 +05:30 [INF] JWT Valid. User: nandhitha
+2026-07-28 09:18:29.965 +05:30 [INF] GET /api/units => 200 (9 ms)
+2026-07-28 09:18:30.442 +05:30 [INF] JWT Valid. User: nandhitha
+2026-07-28 09:18:30.464 +05:30 [INF] GET /api/SalesReturns/12 => 200 (25 ms)
+2026-07-28 09:18:30.902 +05:30 [INF] JWT Valid. User: nandhitha
+2026-07-28 09:18:30.915 +05:30 [INF] GET /api/SalesReturns/11 => 200 (16 ms)
+2026-07-28 09:18:31.368 +05:30 [INF] JWT Valid. User: nandhitha
+2026-07-28 09:18:31.383 +05:30 [INF] GET /api/SalesReturns/10 => 200 (18 ms)
+2026-07-28 09:18:31.836 +05:30 [INF] JWT Valid. User: nandhitha
+2026-07-28 09:18:31.849 +05:30 [INF] GET /api/SalesReturns/9 => 200 (17 ms)
+2026-07-28 09:18:32.329 +05:30 [INF] JWT Valid. User: nandhitha
+2026-07-28 09:18:32.345 +05:30 [INF] GET /api/SalesReturns/8 => 200 (19 ms)
+2026-07-28 09:18:32.810 +05:30 [INF] JWT Valid. User: nandhitha
+2026-07-28 09:18:32.824 +05:30 [INF] GET /api/SalesReturns/7 => 200 (17 ms)
+2026-07-28 09:18:33.279 +05:30 [INF] JWT Valid. User: nandhitha
+2026-07-28 09:18:33.298 +05:30 [INF] GET /api/SalesReturns/6 => 200 (23 ms)
+2026-07-28 09:18:33.735 +05:30 [INF] JWT Valid. User: nandhitha
+2026-07-28 09:18:33.747 +05:30 [INF] GET /api/SalesReturns/5 => 200 (16 ms)
+2026-07-28 09:18:34.196 +05:30 [INF] JWT Valid. User: nandhitha
+2026-07-28 09:18:34.217 +05:30 [INF] GET /api/SalesReturns/4 => 200 (24 ms)
+2026-07-28 09:18:34.690 +05:30 [INF] JWT Valid. User: nandhitha
+2026-07-28 09:18:34.709 +05:30 [INF] GET /api/SalesReturns/3 => 200 (22 ms)
+2026-07-28 09:18:35.174 +05:30 [INF] JWT Valid. User: nandhitha
+2026-07-28 09:18:35.194 +05:30 [INF] GET /api/SalesReturns/2 => 200 (24 ms)
+2026-07-28 09:18:35.698 +05:30 [INF] JWT Valid. User: nandhitha
+2026-07-28 09:18:35.709 +05:30 [INF] GET /api/Invoices/9 => 200 (17 ms)
+2026-07-28 09:18:36.275 +05:30 [INF] JWT Valid. User: nandhitha
+2026-07-28 09:18:36.284 +05:30 [INF] GET /api/Invoices/8 => 200 (13 ms)
+2026-07-28 09:18:36.806 +05:30 [INF] JWT Valid. User: nandhitha
+2026-07-28 09:18:36.814 +05:30 [INF] GET /api/Invoices/10 => 200 (10 ms)
+2026-07-28 09:18:37.318 +05:30 [INF] JWT Valid. User: nandhitha
+2026-07-28 09:18:37.328 +05:30 [INF] GET /api/Invoices/19 => 200 (14 ms)
+2026-07-28 09:18:37.796 +05:30 [INF] JWT Valid. User: nandhitha
+2026-07-28 09:18:37.807 +05:30 [INF] GET /api/Invoices/7 => 200 (14 ms)
+2026-07-28 09:18:38.262 +05:30 [INF] JWT Valid. User: nandhitha
+2026-07-28 09:18:38.271 +05:30 [INF] GET /api/Invoices/18 => 200 (12 ms)
+2026-07-28 09:18:38.720 +05:30 [INF] JWT Valid. User: nandhitha
+2026-07-28 09:18:38.728 +05:30 [INF] GET /api/Invoices/17 => 200 (12 ms)
+2026-07-28 09:18:39.198 +05:30 [INF] JWT Valid. User: nandhitha
+2026-07-28 09:18:39.207 +05:30 [INF] GET /api/Invoices/16 => 200 (13 ms)
+2026-07-28 09:18:39.668 +05:30 [INF] JWT Valid. User: nandhitha
+2026-07-28 09:18:39.675 +05:30 [INF] GET /api/Invoices/3 => 200 (10 ms)
+2026-07-28 09:18:40.141 +05:30 [INF] JWT Valid. User: nandhitha
+2026-07-28 09:18:40.153 +05:30 [INF] GET /api/Invoices/1 => 200 (17 ms)
+2026-07-28 09:18:40.620 +05:30 [INF] JWT Valid. User: nandhitha
+2026-07-28 09:18:40.629 +05:30 [INF] GET /api/Invoices/8 => 200 (12 ms)
+2026-07-28 09:18:41.157 +05:30 [INF] JWT Valid. User: nandhitha
+2026-07-28 09:18:41.171 +05:30 [INF] GET /api/DamageInventory => 200 (17 ms)
+2026-07-28 09:18:41.952 +05:30 [INF] JWT Valid. User: nandhitha
+2026-07-28 09:18:41.956 +05:30 [INF] GET /api/Profile/me => 200 (7 ms)
+2026-07-28 09:18:42.435 +05:30 [INF] JWT Valid. User: nandhitha
+2026-07-28 09:18:42.440 +05:30 [INF] GET /api/Notifications/unread-count => 200 (9 ms)
+2026-07-28 09:18:43.977 +05:30 [INF] JWT Valid. User: nandhitha
+2026-07-28 09:18:43.984 +05:30 [INF] GET /api/Customers => 200 (10 ms)
+2026-07-28 09:18:44.419 +05:30 [INF] JWT Valid. User: nandhitha
+2026-07-28 09:18:44.429 +05:30 [INF] GET /api/Invoices => 200 (14 ms)
+2026-07-28 09:18:44.893 +05:30 [INF] JWT Valid. User: nandhitha
+2026-07-28 09:18:44.910 +05:30 [INF] GET /api/products => 200 (20 ms)
+2026-07-28 09:18:45.388 +05:30 [INF] JWT Valid. User: nandhitha
+2026-07-28 09:18:45.395 +05:30 [INF] GET /api/categories => 200 (10 ms)
+2026-07-28 09:18:45.865 +05:30 [INF] JWT Valid. User: nandhitha
+2026-07-28 09:18:45.871 +05:30 [INF] GET /api/brands => 200 (9 ms)
+2026-07-28 09:18:46.329 +05:30 [INF] JWT Valid. User: nandhitha
+2026-07-28 09:18:46.336 +05:30 [INF] GET /api/units => 200 (9 ms)
+2026-07-28 09:18:48.800 +05:30 [INF] JWT Valid. User: nandhitha
+2026-07-28 09:18:48.811 +05:30 [INF] GET /api/SalesReturns => 200 (19 ms)
+2026-07-28 09:18:49.406 +05:30 [INF] JWT Valid. User: nandhitha
+2026-07-28 09:18:49.423 +05:30 [INF] GET /api/products => 200 (21 ms)
+2026-07-28 09:18:49.892 +05:30 [INF] JWT Valid. User: nandhitha
+2026-07-28 09:18:49.900 +05:30 [INF] GET /api/categories => 200 (11 ms)
+2026-07-28 09:18:50.359 +05:30 [INF] JWT Valid. User: nandhitha
+2026-07-28 09:18:50.366 +05:30 [INF] GET /api/brands => 200 (10 ms)
+2026-07-28 09:18:50.846 +05:30 [INF] JWT Valid. User: nandhitha
+2026-07-28 09:18:50.850 +05:30 [INF] GET /api/units => 200 (8 ms)
+2026-07-28 09:18:51.307 +05:30 [INF] JWT Valid. User: nandhitha
+2026-07-28 09:18:51.320 +05:30 [INF] GET /api/SalesReturns/12 => 200 (17 ms)
+2026-07-28 09:18:51.764 +05:30 [INF] JWT Valid. User: nandhitha
+2026-07-28 09:18:51.783 +05:30 [INF] GET /api/SalesReturns/11 => 200 (24 ms)
+2026-07-28 09:18:52.232 +05:30 [INF] JWT Valid. User: nandhitha
+2026-07-28 09:18:52.251 +05:30 [INF] GET /api/SalesReturns/10 => 200 (23 ms)
+2026-07-28 09:18:52.714 +05:30 [INF] JWT Valid. User: nandhitha
+2026-07-28 09:18:52.735 +05:30 [INF] GET /api/SalesReturns/9 => 200 (24 ms)
+2026-07-28 09:18:53.163 +05:30 [INF] JWT Valid. User: nandhitha
+2026-07-28 09:18:53.177 +05:30 [INF] GET /api/SalesReturns/8 => 200 (19 ms)
+2026-07-28 09:18:53.603 +05:30 [INF] JWT Valid. User: nandhitha
+2026-07-28 09:18:53.620 +05:30 [INF] GET /api/SalesReturns/7 => 200 (21 ms)
+2026-07-28 09:18:54.064 +05:30 [INF] JWT Valid. User: nandhitha
+2026-07-28 09:18:54.085 +05:30 [INF] GET /api/SalesReturns/6 => 200 (25 ms)
+2026-07-28 09:18:54.538 +05:30 [INF] JWT Valid. User: nandhitha
+2026-07-28 09:18:54.557 +05:30 [INF] GET /api/SalesReturns/5 => 200 (22 ms)
+2026-07-28 09:18:55.018 +05:30 [INF] JWT Valid. User: nandhitha
+2026-07-28 09:18:55.038 +05:30 [INF] GET /api/SalesReturns/4 => 200 (23 ms)
+2026-07-28 09:18:55.510 +05:30 [INF] JWT Valid. User: nandhitha
+2026-07-28 09:18:55.524 +05:30 [INF] GET /api/SalesReturns/3 => 200 (18 ms)
+2026-07-28 09:18:55.995 +05:30 [INF] JWT Valid. User: nandhitha
+2026-07-28 09:18:56.008 +05:30 [INF] GET /api/SalesReturns/2 => 200 (18 ms)
+2026-07-28 09:18:56.451 +05:30 [INF] JWT Valid. User: nandhitha
+2026-07-28 09:18:56.458 +05:30 [INF] GET /api/Invoices/9 => 200 (10 ms)
+2026-07-28 09:18:56.924 +05:30 [INF] JWT Valid. User: nandhitha
+2026-07-28 09:18:56.933 +05:30 [INF] GET /api/Invoices/8 => 200 (12 ms)
+2026-07-28 09:18:57.425 +05:30 [INF] JWT Valid. User: nandhitha
+2026-07-28 09:18:57.433 +05:30 [INF] GET /api/Invoices/10 => 200 (11 ms)
+2026-07-28 09:18:57.892 +05:30 [INF] JWT Valid. User: nandhitha
+2026-07-28 09:18:57.900 +05:30 [INF] GET /api/Invoices/19 => 200 (12 ms)
+2026-07-28 09:18:58.359 +05:30 [INF] JWT Valid. User: nandhitha
+2026-07-28 09:18:58.370 +05:30 [INF] GET /api/Invoices/7 => 200 (15 ms)
+2026-07-28 09:18:58.927 +05:30 [INF] JWT Valid. User: nandhitha
+2026-07-28 09:18:58.934 +05:30 [INF] GET /api/Invoices/18 => 200 (10 ms)
+2026-07-28 09:18:59.423 +05:30 [INF] JWT Valid. User: nandhitha
+2026-07-28 09:18:59.432 +05:30 [INF] GET /api/Invoices/17 => 200 (12 ms)
+2026-07-28 09:18:59.891 +05:30 [INF] JWT Valid. User: nandhitha
+2026-07-28 09:18:59.900 +05:30 [INF] GET /api/Invoices/16 => 200 (12 ms)
+2026-07-28 09:19:00.350 +05:30 [INF] JWT Valid. User: nandhitha
+2026-07-28 09:19:00.358 +05:30 [INF] GET /api/Invoices/3 => 200 (11 ms)
+2026-07-28 09:19:01.138 +05:30 [INF] JWT Valid. User: nandhitha
+2026-07-28 09:19:01.147 +05:30 [INF] GET /api/Invoices/1 => 200 (12 ms)
+2026-07-28 09:19:01.600 +05:30 [INF] JWT Valid. User: nandhitha
+2026-07-28 09:19:01.603 +05:30 [INF] GET /api/Profile/me => 200 (6 ms)
+2026-07-28 09:19:02.058 +05:30 [INF] JWT Valid. User: nandhitha
+2026-07-28 09:19:02.062 +05:30 [INF] GET /api/Notifications/unread-count => 200 (8 ms)
+2026-07-28 09:19:02.488 +05:30 [INF] JWT Valid. User: nandhitha
+2026-07-28 09:19:02.499 +05:30 [INF] GET /api/Invoices/8 => 200 (14 ms)
+2026-07-28 09:19:09.500 +05:30 [INF] JWT Valid. User: nandhitha
+2026-07-28 09:19:09.508 +05:30 [INF] GET /api/Damages => 200 (12 ms)
+2026-07-28 09:19:09.965 +05:30 [INF] JWT Valid. User: nandhitha
+2026-07-28 09:19:09.978 +05:30 [INF] GET /api/products => 200 (16 ms)
+2026-07-28 09:19:10.443 +05:30 [INF] JWT Valid. User: nandhitha
+2026-07-28 09:19:10.449 +05:30 [INF] GET /api/categories => 200 (9 ms)
+2026-07-28 09:19:10.912 +05:30 [INF] JWT Valid. User: nandhitha
+2026-07-28 09:19:10.917 +05:30 [INF] GET /api/brands => 200 (8 ms)
+2026-07-28 09:19:11.360 +05:30 [INF] JWT Valid. User: nandhitha
+2026-07-28 09:19:11.365 +05:30 [INF] GET /api/units => 200 (7 ms)
+2026-07-28 09:19:12.095 +05:30 [INF] JWT Valid. User: nandhitha
+2026-07-28 09:19:12.104 +05:30 [INF] GET /api/SalesReturns => 200 (12 ms)
+2026-07-28 09:19:12.558 +05:30 [INF] JWT Valid. User: nandhitha
+2026-07-28 09:19:12.563 +05:30 [INF] GET /api/Inspections => 200 (8 ms)
+2026-07-28 09:19:13.017 +05:30 [INF] JWT Valid. User: nandhitha
+2026-07-28 09:19:13.022 +05:30 [INF] GET /api/Profile/me => 200 (8 ms)
+2026-07-28 09:19:13.482 +05:30 [INF] JWT Valid. User: nandhitha
+2026-07-28 09:19:13.489 +05:30 [INF] GET /api/Notifications/unread-count => 200 (12 ms)
+2026-07-28 09:19:13.946 +05:30 [INF] JWT Valid. User: nandhitha
+2026-07-28 09:19:13.966 +05:30 [INF] GET /api/SalesReturns/12 => 200 (24 ms)
+2026-07-28 09:19:14.418 +05:30 [INF] JWT Valid. User: nandhitha
+2026-07-28 09:19:14.435 +05:30 [INF] GET /api/SalesReturns/11 => 200 (23 ms)
+2026-07-28 09:19:14.881 +05:30 [INF] JWT Valid. User: nandhitha
+2026-07-28 09:19:14.897 +05:30 [INF] GET /api/SalesReturns/10 => 200 (18 ms)
+2026-07-28 09:19:15.629 +05:30 [INF] JWT Valid. User: nandhitha
+2026-07-28 09:19:15.648 +05:30 [INF] GET /api/SalesReturns/9 => 200 (21 ms)
+2026-07-28 09:19:16.094 +05:30 [INF] JWT Valid. User: nandhitha
+2026-07-28 09:19:16.112 +05:30 [INF] GET /api/SalesReturns/8 => 200 (22 ms)
+2026-07-28 09:19:16.606 +05:30 [INF] JWT Valid. User: nandhitha
+2026-07-28 09:19:16.627 +05:30 [INF] GET /api/SalesReturns/7 => 200 (26 ms)
+2026-07-28 09:19:17.093 +05:30 [INF] JWT Valid. User: nandhitha
+2026-07-28 09:19:17.110 +05:30 [INF] GET /api/SalesReturns/6 => 200 (21 ms)
+2026-07-28 09:19:17.576 +05:30 [INF] JWT Valid. User: nandhitha
+2026-07-28 09:19:17.598 +05:30 [INF] GET /api/SalesReturns/5 => 200 (26 ms)
+2026-07-28 09:19:18.095 +05:30 [INF] JWT Valid. User: nandhitha
+2026-07-28 09:19:18.114 +05:30 [INF] GET /api/SalesReturns/4 => 200 (22 ms)
+2026-07-28 09:19:18.562 +05:30 [INF] JWT Valid. User: nandhitha
+2026-07-28 09:19:18.580 +05:30 [INF] GET /api/SalesReturns/3 => 200 (21 ms)
+2026-07-28 09:19:19.048 +05:30 [INF] JWT Valid. User: nandhitha
+2026-07-28 09:19:19.066 +05:30 [INF] GET /api/SalesReturns/2 => 200 (21 ms)
+2026-07-28 09:19:19.516 +05:30 [INF] JWT Valid. User: nandhitha
+2026-07-28 09:19:19.527 +05:30 [INF] GET /api/Invoices/9 => 200 (13 ms)
+2026-07-28 09:19:19.998 +05:30 [INF] JWT Valid. User: nandhitha
+2026-07-28 09:19:20.008 +05:30 [INF] GET /api/Invoices/8 => 200 (14 ms)
+2026-07-28 09:19:20.460 +05:30 [INF] JWT Valid. User: nandhitha
+2026-07-28 09:19:20.468 +05:30 [INF] GET /api/Invoices/10 => 200 (10 ms)
+2026-07-28 09:19:20.914 +05:30 [INF] JWT Valid. User: nandhitha
+2026-07-28 09:19:20.925 +05:30 [INF] GET /api/Invoices/19 => 200 (16 ms)
+2026-07-28 09:19:21.380 +05:30 [INF] JWT Valid. User: nandhitha
+2026-07-28 09:19:21.388 +05:30 [INF] GET /api/Invoices/7 => 200 (11 ms)
+2026-07-28 09:19:21.856 +05:30 [INF] JWT Valid. User: nandhitha
+2026-07-28 09:19:21.864 +05:30 [INF] GET /api/Invoices/18 => 200 (11 ms)
+2026-07-28 09:19:22.337 +05:30 [INF] JWT Valid. User: nandhitha
+2026-07-28 09:19:22.345 +05:30 [INF] GET /api/Invoices/17 => 200 (12 ms)
+2026-07-28 09:19:22.827 +05:30 [INF] JWT Valid. User: nandhitha
+2026-07-28 09:19:22.836 +05:30 [INF] GET /api/Invoices/16 => 200 (13 ms)
+2026-07-28 09:19:23.293 +05:30 [INF] JWT Valid. User: nandhitha
+2026-07-28 09:19:23.301 +05:30 [INF] GET /api/Invoices/3 => 200 (12 ms)
+2026-07-28 09:19:23.784 +05:30 [INF] JWT Valid. User: nandhitha
+2026-07-28 09:19:23.791 +05:30 [INF] GET /api/Invoices/1 => 200 (10 ms)
+2026-07-28 09:19:24.242 +05:30 [INF] JWT Valid. User: nandhitha
+2026-07-28 09:19:24.249 +05:30 [INF] GET /api/Invoices/8 => 200 (10 ms)
+2026-07-28 09:19:26.683 +05:30 [INF] JWT Valid. User: nandhitha
+2026-07-28 09:19:26.688 +05:30 [INF] GET /api/Profile/me => 200 (8 ms)
+2026-07-28 09:19:26.756 +05:30 [INF] JWT Valid. User: nandhitha
+2026-07-28 09:19:26.759 +05:30 [INF] GET /api/Notifications/unread-count => 200 (5 ms)
+2026-07-28 09:19:27.221 +05:30 [INF] JWT Valid. User: nandhitha
+2026-07-28 09:19:27.230 +05:30 [INF] GET /api/DamageInventory => 200 (12 ms)
+2026-07-28 09:19:38.533 +05:30 [INF] JWT Valid. User: nandhitha
+2026-07-28 09:19:38.538 +05:30 [INF] GET /api/Profile/me => 200 (9 ms)
+2026-07-28 09:19:38.540 +05:30 [INF] JWT Valid. User: nandhitha
+2026-07-28 09:19:38.544 +05:30 [INF] GET /api/Notifications/unread-count => 200 (8 ms)
+2026-07-28 09:19:42.338 +05:30 [INF] JWT Valid. User: nandhitha
+2026-07-28 09:19:42.343 +05:30 [INF] GET /api/Notifications/unread-count => 200 (8 ms)
+2026-07-28 09:19:57.760 +05:30 [INF] JWT Valid. User: nandhitha
+2026-07-28 09:19:57.766 +05:30 [INF] GET /api/Notifications/unread-count => 200 (9 ms)
+2026-07-28 09:20:12.339 +05:30 [INF] JWT Valid. User: nandhitha
+2026-07-28 09:20:12.344 +05:30 [INF] GET /api/Notifications/unread-count => 200 (10 ms)
+2026-07-28 09:20:27.718 +05:30 [INF] JWT Valid. User: nandhitha
+2026-07-28 09:20:27.723 +05:30 [INF] GET /api/Notifications/unread-count => 200 (8 ms)
+2026-07-28 09:20:41.244 +05:30 [INF] JWT Valid. User: nandhitha
+2026-07-28 09:20:41.251 +05:30 [INF] GET /api/Notifications/unread-count => 200 (12 ms)
+2026-07-28 09:20:41.503 +05:30 [INF] JWT Valid. User: nandhitha
+2026-07-28 09:20:41.513 +05:30 [INF] GET /api/Profile/me => 200 (15 ms)
+2026-07-28 09:20:41.765 +05:30 [INF] JWT Valid. User: nandhitha
+2026-07-28 09:20:41.767 +05:30 [INF] GET /api/Notifications/unread-count => 200 (6 ms)
+2026-07-28 09:20:47.345 +05:30 [INF] JWT Valid. User: nandhitha
+2026-07-28 09:20:47.353 +05:30 [INF] GET /api/SalesReturns => 200 (13 ms)
+2026-07-28 09:20:47.378 +05:30 [INF] JWT Valid. User: nandhitha
+2026-07-28 09:20:47.383 +05:30 [INF] GET /api/CreditNotes => 200 (39 ms)
+2026-07-28 09:20:47.547 +05:30 [INF] JWT Valid. User: nandhitha
+2026-07-28 09:20:47.566 +05:30 [INF] GET /api/SalesReturns/12 => 200 (22 ms)
+2026-07-28 09:20:47.567 +05:30 [INF] JWT Valid. User: nandhitha
+2026-07-28 09:20:47.575 +05:30 [INF] GET /api/Customers => 200 (11 ms)
+2026-07-28 09:20:47.640 +05:30 [INF] JWT Valid. User: nandhitha
+2026-07-28 09:20:47.655 +05:30 [INF] GET /api/SalesReturns/11 => 200 (17 ms)
+2026-07-28 09:20:47.907 +05:30 [INF] JWT Valid. User: nandhitha
+2026-07-28 09:20:47.919 +05:30 [INF] GET /api/SalesReturns/9 => 200 (15 ms)
+2026-07-28 09:20:47.919 +05:30 [INF] JWT Valid. User: nandhitha
+2026-07-28 09:20:47.934 +05:30 [INF] JWT Valid. User: nandhitha
+2026-07-28 09:20:47.936 +05:30 [INF] GET /api/SalesReturns/10 => 200 (19 ms)
+2026-07-28 09:20:47.947 +05:30 [INF] GET /api/SalesReturns/8 => 200 (15 ms)
+2026-07-28 09:20:48.043 +05:30 [INF] JWT Valid. User: nandhitha
+2026-07-28 09:20:48.058 +05:30 [INF] GET /api/SalesReturns/7 => 200 (18 ms)
+2026-07-28 09:20:48.058 +05:30 [INF] JWT Valid. User: nandhitha
+2026-07-28 09:20:48.072 +05:30 [INF] GET /api/SalesReturns/6 => 200 (18 ms)
+2026-07-28 09:20:48.128 +05:30 [INF] JWT Valid. User: nandhitha
+2026-07-28 09:20:48.143 +05:30 [INF] GET /api/SalesReturns/5 => 200 (19 ms)
+2026-07-28 09:20:48.373 +05:30 [INF] JWT Valid. User: nandhitha
+2026-07-28 09:20:48.384 +05:30 [INF] JWT Valid. User: nandhitha
+2026-07-28 09:20:48.388 +05:30 [INF] GET /api/SalesReturns/4 => 200 (19 ms)
+2026-07-28 09:20:48.398 +05:30 [INF] GET /api/SalesReturns/3 => 200 (16 ms)
+2026-07-28 09:20:48.415 +05:30 [INF] JWT Valid. User: nandhitha
+2026-07-28 09:20:48.430 +05:30 [INF] GET /api/SalesReturns/2 => 200 (18 ms)
+2026-07-28 09:20:48.504 +05:30 [INF] JWT Valid. User: nandhitha
+2026-07-28 09:20:48.513 +05:30 [INF] GET /api/Invoices/9 => 200 (11 ms)
+2026-07-28 09:20:48.515 +05:30 [INF] JWT Valid. User: nandhitha
+2026-07-28 09:20:48.522 +05:30 [INF] GET /api/Invoices/8 => 200 (9 ms)
+2026-07-28 09:20:48.592 +05:30 [INF] JWT Valid. User: nandhitha
+2026-07-28 09:20:48.599 +05:30 [INF] GET /api/Invoices/19 => 200 (11 ms)
+2026-07-28 09:20:48.847 +05:30 [INF] JWT Valid. User: nandhitha
+2026-07-28 09:20:48.854 +05:30 [INF] GET /api/Invoices/10 => 200 (11 ms)
+2026-07-28 09:20:48.855 +05:30 [INF] JWT Valid. User: nandhitha
+2026-07-28 09:20:48.864 +05:30 [INF] GET /api/Invoices/7 => 200 (13 ms)
+2026-07-28 09:20:48.898 +05:30 [INF] JWT Valid. User: nandhitha
+2026-07-28 09:20:48.907 +05:30 [INF] GET /api/Invoices/18 => 200 (12 ms)
+2026-07-28 09:20:48.968 +05:30 [INF] JWT Valid. User: nandhitha
+2026-07-28 09:20:48.978 +05:30 [INF] GET /api/Invoices/17 => 200 (14 ms)
+2026-07-28 09:20:48.987 +05:30 [INF] JWT Valid. User: nandhitha
+2026-07-28 09:20:48.995 +05:30 [INF] GET /api/Invoices/16 => 200 (11 ms)
+2026-07-28 09:20:49.065 +05:30 [INF] JWT Valid. User: nandhitha
+2026-07-28 09:20:49.074 +05:30 [INF] GET /api/Invoices/3 => 200 (11 ms)
+2026-07-28 09:20:49.339 +05:30 [INF] JWT Valid. User: nandhitha
+2026-07-28 09:20:49.347 +05:30 [INF] GET /api/Invoices/1 => 200 (10 ms)
+2026-07-28 09:20:49.354 +05:30 [INF] JWT Valid. User: nandhitha
+2026-07-28 09:20:49.361 +05:30 [INF] GET /api/Invoices/8 => 200 (10 ms)
+2026-07-28 09:20:56.711 +05:30 [INF] JWT Valid. User: nandhitha
+2026-07-28 09:20:56.716 +05:30 [INF] GET /api/Profile/me => 200 (9 ms)
+2026-07-28 09:20:56.774 +05:30 [INF] JWT Valid. User: nandhitha
+2026-07-28 09:20:56.779 +05:30 [INF] GET /api/Notifications/unread-count => 200 (10 ms)
+2026-07-28 09:21:04.693 +05:30 [INF] JWT Valid. User: nandhitha
+2026-07-28 09:21:04.910 +05:30 [INF] POST /api/CreditNotes => 200 (220 ms)
+2026-07-28 09:21:05.600 +05:30 [INF] JWT Valid. User: nandhitha
+2026-07-28 09:21:05.604 +05:30 [INF] GET /api/CreditNotes => 200 (8 ms)
+2026-07-28 09:21:05.613 +05:30 [INF] JWT Valid. User: nandhitha
+2026-07-28 09:21:05.625 +05:30 [INF] GET /api/SalesReturns => 200 (15 ms)
+2026-07-28 09:21:05.625 +05:30 [INF] JWT Valid. User: nandhitha
+2026-07-28 09:21:05.631 +05:30 [INF] GET /api/Customers => 200 (8 ms)
+2026-07-28 09:21:05.845 +05:30 [INF] JWT Valid. User: nandhitha
+2026-07-28 09:21:05.861 +05:30 [INF] GET /api/SalesReturns/12 => 200 (20 ms)
+2026-07-28 09:21:06.114 +05:30 [INF] JWT Valid. User: nandhitha
+2026-07-28 09:21:06.129 +05:30 [INF] JWT Valid. User: nandhitha
+2026-07-28 09:21:06.132 +05:30 [INF] GET /api/SalesReturns/11 => 200 (21 ms)
+2026-07-28 09:21:06.139 +05:30 [INF] JWT Valid. User: nandhitha
+2026-07-28 09:21:06.146 +05:30 [INF] GET /api/SalesReturns/10 => 200 (20 ms)
+2026-07-28 09:21:06.148 +05:30 [INF] JWT Valid. User: nandhitha
+2026-07-28 09:21:06.156 +05:30 [INF] GET /api/SalesReturns/9 => 200 (23 ms)
+2026-07-28 09:21:06.166 +05:30 [INF] JWT Valid. User: nandhitha
+2026-07-28 09:21:06.166 +05:30 [INF] GET /api/SalesReturns/8 => 200 (21 ms)
+2026-07-28 09:21:06.179 +05:30 [INF] GET /api/SalesReturns/7 => 200 (16 ms)
+2026-07-28 09:21:06.309 +05:30 [INF] JWT Valid. User: nandhitha
+2026-07-28 09:21:06.325 +05:30 [INF] GET /api/SalesReturns/6 => 200 (20 ms)
+2026-07-28 09:21:06.580 +05:30 [INF] JWT Valid. User: nandhitha
+2026-07-28 09:21:06.595 +05:30 [INF] GET /api/SalesReturns/5 => 200 (18 ms)
+2026-07-28 09:21:06.607 +05:30 [INF] JWT Valid. User: nandhitha
+2026-07-28 09:21:06.612 +05:30 [INF] JWT Valid. User: nandhitha
+2026-07-28 09:21:06.627 +05:30 [INF] GET /api/SalesReturns/4 => 200 (26 ms)
+2026-07-28 09:21:06.631 +05:30 [INF] GET /api/SalesReturns/3 => 200 (21 ms)
+2026-07-28 09:21:06.632 +05:30 [INF] JWT Valid. User: nandhitha
+2026-07-28 09:21:06.644 +05:30 [INF] JWT Valid. User: nandhitha
+2026-07-28 09:21:06.653 +05:30 [INF] GET /api/Invoices/9 => 200 (13 ms)
+2026-07-28 09:21:06.657 +05:30 [INF] GET /api/SalesReturns/2 => 200 (28 ms)
+2026-07-28 09:21:06.763 +05:30 [INF] JWT Valid. User: nandhitha
+2026-07-28 09:21:06.773 +05:30 [INF] GET /api/Invoices/8 => 200 (11 ms)
+2026-07-28 09:21:07.037 +05:30 [INF] JWT Valid. User: nandhitha
+2026-07-28 09:21:07.044 +05:30 [INF] GET /api/Invoices/10 => 200 (9 ms)
+2026-07-28 09:21:07.075 +05:30 [INF] JWT Valid. User: nandhitha
+2026-07-28 09:21:07.083 +05:30 [INF] JWT Valid. User: nandhitha
+2026-07-28 09:21:07.083 +05:30 [INF] GET /api/Invoices/19 => 200 (11 ms)
+2026-07-28 09:21:07.090 +05:30 [INF] GET /api/Invoices/7 => 200 (11 ms)
+2026-07-28 09:21:07.126 +05:30 [INF] JWT Valid. User: nandhitha
+2026-07-28 09:21:07.136 +05:30 [INF] GET /api/Invoices/18 => 200 (13 ms)
+2026-07-28 09:21:07.136 +05:30 [INF] JWT Valid. User: nandhitha
+2026-07-28 09:21:07.144 +05:30 [INF] GET /api/Invoices/17 => 200 (13 ms)
+2026-07-28 09:21:07.244 +05:30 [INF] JWT Valid. User: nandhitha
+2026-07-28 09:21:07.253 +05:30 [INF] GET /api/Invoices/16 => 200 (12 ms)
+2026-07-28 09:21:07.486 +05:30 [INF] JWT Valid. User: nandhitha
+2026-07-28 09:21:07.494 +05:30 [INF] GET /api/Invoices/3 => 200 (11 ms)
+2026-07-28 09:21:07.519 +05:30 [INF] JWT Valid. User: nandhitha
+2026-07-28 09:21:07.527 +05:30 [INF] GET /api/Invoices/1 => 200 (11 ms)
+2026-07-28 09:21:07.539 +05:30 [INF] JWT Valid. User: nandhitha
+2026-07-28 09:21:07.545 +05:30 [INF] GET /api/Invoices/8 => 200 (11 ms)
+2026-07-28 09:21:11.699 +05:30 [INF] JWT Valid. User: nandhitha
+2026-07-28 09:21:11.704 +05:30 [INF] GET /api/Profile/me => 200 (8 ms)
+2026-07-28 09:21:11.782 +05:30 [INF] JWT Valid. User: nandhitha
+2026-07-28 09:21:11.786 +05:30 [INF] GET /api/Notifications/unread-count => 200 (7 ms)
+2026-07-28 09:21:14.877 +05:30 [INF] JWT Valid. User: nandhitha
+2026-07-28 09:21:14.885 +05:30 [INF] GET /api/Refunds => 200 (12 ms)
+2026-07-28 09:21:14.970 +05:30 [INF] JWT Valid. User: nandhitha
+2026-07-28 09:21:14.977 +05:30 [INF] GET /api/SalesReturns => 200 (10 ms)
+2026-07-28 09:21:15.500 +05:30 [INF] JWT Valid. User: nandhitha
+2026-07-28 09:21:15.516 +05:30 [INF] JWT Valid. User: nandhitha
+2026-07-28 09:21:15.522 +05:30 [INF] GET /api/SalesReturns/12 => 200 (29 ms)
+2026-07-28 09:21:15.525 +05:30 [INF] JWT Valid. User: nandhitha
+2026-07-28 09:21:15.535 +05:30 [INF] GET /api/SalesReturns/11 => 200 (26 ms)
+2026-07-28 09:21:15.540 +05:30 [INF] JWT Valid. User: nandhitha
+2026-07-28 09:21:15.543 +05:30 [INF] GET /api/SalesReturns/10 => 200 (21 ms)
+2026-07-28 09:21:15.543 +05:30 [INF] JWT Valid. User: nandhitha
+2026-07-28 09:21:15.556 +05:30 [INF] GET /api/SalesReturns/9 => 200 (19 ms)
+2026-07-28 09:21:15.558 +05:30 [INF] JWT Valid. User: nandhitha
+2026-07-28 09:21:15.559 +05:30 [INF] GET /api/SalesReturns/8 => 200 (18 ms)
+2026-07-28 09:21:15.572 +05:30 [INF] GET /api/SalesReturns/7 => 200 (16 ms)
+2026-07-28 09:21:15.958 +05:30 [INF] JWT Valid. User: nandhitha
+2026-07-28 09:21:15.974 +05:30 [INF] GET /api/SalesReturns/6 => 200 (20 ms)
+2026-07-28 09:21:15.977 +05:30 [INF] JWT Valid. User: nandhitha
+2026-07-28 09:21:15.994 +05:30 [INF] JWT Valid. User: nandhitha
+2026-07-28 09:21:15.994 +05:30 [INF] GET /api/SalesReturns/4 => 200 (19 ms)
+2026-07-28 09:21:16.009 +05:30 [INF] JWT Valid. User: nandhitha
+2026-07-28 09:21:16.011 +05:30 [INF] GET /api/SalesReturns/5 => 200 (20 ms)
+2026-07-28 09:21:16.026 +05:30 [INF] JWT Valid. User: nandhitha
+2026-07-28 09:21:16.026 +05:30 [INF] GET /api/SalesReturns/3 => 200 (21 ms)
+2026-07-28 09:21:16.041 +05:30 [INF] JWT Valid. User: nandhitha
+2026-07-28 09:21:16.043 +05:30 [INF] GET /api/SalesReturns/2 => 200 (22 ms)
+2026-07-28 09:21:16.048 +05:30 [INF] GET /api/Invoices/9 => 200 (9 ms)
+2026-07-28 09:21:16.441 +05:30 [INF] JWT Valid. User: nandhitha
+2026-07-28 09:21:16.448 +05:30 [INF] JWT Valid. User: nandhitha
+2026-07-28 09:21:16.449 +05:30 [INF] GET /api/Invoices/8 => 200 (11 ms)
+2026-07-28 09:21:16.453 +05:30 [INF] GET /api/Invoices/10 => 200 (10 ms)
+2026-07-28 09:21:16.459 +05:30 [INF] JWT Valid. User: nandhitha
+2026-07-28 09:21:16.467 +05:30 [INF] GET /api/Invoices/19 => 200 (10 ms)
+2026-07-28 09:21:16.498 +05:30 [INF] JWT Valid. User: nandhitha
+2026-07-28 09:21:16.505 +05:30 [INF] GET /api/Invoices/7 => 200 (11 ms)
+2026-07-28 09:21:16.508 +05:30 [INF] JWT Valid. User: nandhitha
+2026-07-28 09:21:16.516 +05:30 [INF] GET /api/Invoices/18 => 200 (10 ms)
+2026-07-28 09:21:16.519 +05:30 [INF] JWT Valid. User: nandhitha
+2026-07-28 09:21:16.524 +05:30 [INF] GET /api/Invoices/16 => 200 (9 ms)
+2026-07-28 09:21:16.912 +05:30 [INF] JWT Valid. User: nandhitha
+2026-07-28 09:21:16.922 +05:30 [INF] GET /api/Invoices/17 => 200 (14 ms)
+2026-07-28 09:21:16.923 +05:30 [INF] JWT Valid. User: nandhitha
+2026-07-28 09:21:16.930 +05:30 [INF] JWT Valid. User: nandhitha
+2026-07-28 09:21:16.930 +05:30 [INF] GET /api/Invoices/3 => 200 (12 ms)
+2026-07-28 09:21:16.937 +05:30 [INF] GET /api/Invoices/1 => 200 (11 ms)
+2026-07-28 09:21:16.975 +05:30 [INF] JWT Valid. User: nandhitha
+2026-07-28 09:21:16.985 +05:30 [INF] GET /api/Invoices/8 => 200 (13 ms)
+2026-07-28 09:21:26.713 +05:30 [INF] JWT Valid. User: nandhitha
+2026-07-28 09:21:26.718 +05:30 [INF] GET /api/Profile/me => 200 (7 ms)
+2026-07-28 09:21:26.753 +05:30 [INF] JWT Valid. User: nandhitha
+2026-07-28 09:21:26.757 +05:30 [INF] GET /api/Notifications/unread-count => 200 (6 ms)
+2026-07-28 09:21:27.695 +05:30 [INF] JWT Valid. User: nandhitha
+2026-07-28 09:21:27.706 +05:30 [INF] POST /api/Refunds => 405 (15 ms)
+2026-07-28 09:21:38.139 +05:30 [INF] JWT Valid. User: nandhitha
+2026-07-28 09:21:38.148 +05:30 [INF] POST /api/Refunds => 405 (13 ms)
+2026-07-28 09:21:41.429 +05:30 [INF] JWT Valid. User: nandhitha
+2026-07-28 09:21:41.433 +05:30 [INF] GET /api/Profile/me => 200 (8 ms)
+2026-07-28 09:21:41.820 +05:30 [INF] JWT Valid. User: nandhitha
+2026-07-28 09:21:41.825 +05:30 [INF] GET /api/Notifications/unread-count => 200 (7 ms)
+2026-07-28 09:21:51.857 +05:30 [INF] JWT Valid. User: nandhitha
+2026-07-28 09:21:51.860 +05:30 [INF] POST /api/Refunds => 405 (8 ms)
+2026-07-28 09:21:56.405 +05:30 [INF] JWT Valid. User: nandhitha
+2026-07-28 09:21:56.410 +05:30 [INF] GET /api/Profile/me => 200 (8 ms)
+2026-07-28 09:21:56.775 +05:30 [INF] JWT Valid. User: nandhitha
+2026-07-28 09:21:56.784 +05:30 [INF] GET /api/Notifications/unread-count => 200 (14 ms)
+2026-07-28 09:22:11.721 +05:30 [INF] JWT Valid. User: nandhitha
+2026-07-28 09:22:11.730 +05:30 [INF] GET /api/Profile/me => 200 (15 ms)
+2026-07-28 09:22:11.759 +05:30 [INF] JWT Valid. User: nandhitha
+2026-07-28 09:22:11.765 +05:30 [INF] GET /api/Notifications/unread-count => 200 (10 ms)
+2026-07-28 09:22:14.532 +05:30 [INF] JWT Valid. User: nandhitha
+2026-07-28 09:22:14.536 +05:30 [INF] POST /api/Refunds => 405 (11 ms)
+2026-07-28 09:22:26.745 +05:30 [INF] JWT Valid. User: nandhitha
+2026-07-28 09:22:26.750 +05:30 [INF] GET /api/Profile/me => 200 (10 ms)
+2026-07-28 09:22:26.938 +05:30 [INF] JWT Valid. User: nandhitha
+2026-07-28 09:22:26.945 +05:30 [INF] GET /api/Notifications/unread-count => 200 (11 ms)
+2026-07-28 09:22:35.441 +05:30 [INF] JWT Valid. User: nandhitha
+2026-07-28 09:22:35.444 +05:30 [INF] POST /api/Refunds => 405 (20 ms)
+2026-07-28 09:22:41.713 +05:30 [INF] JWT Valid. User: nandhitha
+2026-07-28 09:22:41.719 +05:30 [INF] GET /api/Profile/me => 200 (8 ms)
+2026-07-28 09:22:42.070 +05:30 [INF] JWT Valid. User: nandhitha
+2026-07-28 09:22:42.074 +05:30 [INF] GET /api/Notifications/unread-count => 200 (8 ms)
+2026-07-28 09:22:56.724 +05:30 [INF] JWT Valid. User: nandhitha
+2026-07-28 09:22:56.730 +05:30 [INF] GET /api/Profile/me => 200 (10 ms)
+2026-07-28 09:22:56.754 +05:30 [INF] JWT Valid. User: nandhitha
+2026-07-28 09:22:56.758 +05:30 [INF] GET /api/Notifications/unread-count => 200 (6 ms)
+2026-07-28 09:23:12.392 +05:30 [INF] JWT Valid. User: nandhitha
+2026-07-28 09:23:12.395 +05:30 [INF] GET /api/Notifications/unread-count => 200 (10 ms)
+2026-07-28 09:23:24.801 +05:30 [INF] JWT Valid. User: nandhitha
+2026-07-28 09:23:24.806 +05:30 [INF] GET /api/Profile/me => 200 (23 ms)
+2026-07-28 09:23:26.399 +05:30 [INF] JWT Valid. User: nandhitha
+2026-07-28 09:23:26.404 +05:30 [INF] GET /api/Profile/me => 200 (8 ms)
+2026-07-28 09:23:26.769 +05:30 [INF] JWT Valid. User: nandhitha
+2026-07-28 09:23:26.775 +05:30 [INF] GET /api/Notifications/unread-count => 200 (11 ms)
+2026-07-28 09:23:34.973 +05:30 [INF] JWT Valid. User: nandhitha
+2026-07-28 09:23:34.979 +05:30 [INF] GET /api/Notifications/unread-count => 200 (9 ms)
+2026-07-28 09:23:34.987 +05:30 [INF] JWT Valid. User: nandhitha
+2026-07-28 09:23:34.992 +05:30 [INF] GET /api/Profile/me => 200 (23 ms)
+2026-07-28 09:23:37.106 +05:30 [INF] JWT Valid. User: nandhitha
+2026-07-28 09:23:37.122 +05:30 [INF] GET /api/Reports/returns => 200 (19 ms)
+2026-07-28 09:23:37.443 +05:30 [INF] JWT Valid. User: nandhitha
+2026-07-28 09:23:37.450 +05:30 [INF] GET /api/Reports/exchanges => 200 (12 ms)
+2026-07-28 09:23:37.460 +05:30 [INF] JWT Valid. User: nandhitha
+2026-07-28 09:23:37.465 +05:30 [INF] GET /api/Reports/damages => 200 (8 ms)
+2026-07-28 09:23:37.476 +05:30 [INF] JWT Valid. User: nandhitha
+2026-07-28 09:23:37.485 +05:30 [INF] GET /api/SalesReturns => 200 (12 ms)
+2026-07-28 09:23:37.492 +05:30 [INF] JWT Valid. User: nandhitha
+2026-07-28 09:23:37.495 +05:30 [INF] JWT Valid. User: nandhitha
+2026-07-28 09:23:37.496 +05:30 [INF] GET /api/Damages => 200 (7 ms)
+2026-07-28 09:23:37.503 +05:30 [INF] GET /api/Exchanges => 200 (10 ms)
+2026-07-28 09:23:37.950 +05:30 [INF] JWT Valid. User: nandhitha
+2026-07-28 09:23:37.969 +05:30 [INF] GET /api/SalesReturns/12 => 200 (24 ms)
+2026-07-28 09:23:37.972 +05:30 [INF] JWT Valid. User: nandhitha
+2026-07-28 09:23:37.975 +05:30 [INF] JWT Valid. User: nandhitha
+2026-07-28 09:23:37.981 +05:30 [INF] JWT Valid. User: nandhitha
+2026-07-28 09:23:37.993 +05:30 [INF] GET /api/SalesReturns/11 => 200 (33 ms)
+2026-07-28 09:23:37.996 +05:30 [INF] JWT Valid. User: nandhitha
+2026-07-28 09:23:38.003 +05:30 [INF] GET /api/SalesReturns/9 => 200 (25 ms)
+2026-07-28 09:23:38.010 +05:30 [INF] GET /api/SalesReturns/10 => 200 (43 ms)
+2026-07-28 09:23:38.012 +05:30 [INF] JWT Valid. User: nandhitha
+2026-07-28 09:23:38.017 +05:30 [INF] GET /api/SalesReturns/8 => 200 (25 ms)
+2026-07-28 09:23:38.030 +05:30 [INF] GET /api/SalesReturns/7 => 200 (20 ms)
+2026-07-28 09:23:38.420 +05:30 [INF] JWT Valid. User: nandhitha
+2026-07-28 09:23:38.436 +05:30 [INF] GET /api/SalesReturns/6 => 200 (19 ms)
+2026-07-28 09:23:38.455 +05:30 [INF] JWT Valid. User: nandhitha
+2026-07-28 09:23:38.471 +05:30 [INF] JWT Valid. User: nandhitha
+2026-07-28 09:23:38.475 +05:30 [INF] GET /api/SalesReturns/5 => 200 (36 ms)
+2026-07-28 09:23:38.476 +05:30 [INF] JWT Valid. User: nandhitha
+2026-07-28 09:23:38.486 +05:30 [INF] GET /api/SalesReturns/4 => 200 (20 ms)
+2026-07-28 09:23:38.492 +05:30 [INF] JWT Valid. User: nandhitha
+2026-07-28 09:23:38.496 +05:30 [INF] GET /api/SalesReturns/3 => 200 (22 ms)
+2026-07-28 09:23:38.511 +05:30 [INF] GET /api/SalesReturns/2 => 200 (22 ms)
+2026-07-28 09:23:38.513 +05:30 [INF] JWT Valid. User: nandhitha
+2026-07-28 09:23:38.523 +05:30 [INF] GET /api/Invoices/9 => 200 (15 ms)
+2026-07-28 09:23:38.908 +05:30 [INF] JWT Valid. User: nandhitha
+2026-07-28 09:23:38.929 +05:30 [INF] GET /api/Invoices/8 => 200 (43 ms)
+2026-07-28 09:23:38.940 +05:30 [INF] JWT Valid. User: nandhitha
+2026-07-28 09:23:38.948 +05:30 [INF] GET /api/Invoices/19 => 200 (13 ms)
+2026-07-28 09:23:38.970 +05:30 [INF] JWT Valid. User: nandhitha
+2026-07-28 09:23:38.978 +05:30 [INF] GET /api/Invoices/7 => 200 (12 ms)
+2026-07-28 09:23:38.988 +05:30 [INF] JWT Valid. User: nandhitha
+2026-07-28 09:23:38.991 +05:30 [INF] JWT Valid. User: nandhitha
+2026-07-28 09:23:38.994 +05:30 [INF] GET /api/Invoices/18 => 200 (13 ms)
+2026-07-28 09:23:38.999 +05:30 [INF] GET /api/Invoices/10 => 200 (10 ms)
+2026-07-28 09:23:39.003 +05:30 [INF] JWT Valid. User: nandhitha
+2026-07-28 09:23:39.007 +05:30 [INF] GET /api/Invoices/17 => 200 (10 ms)
+2026-07-28 09:23:39.411 +05:30 [INF] JWT Valid. User: nandhitha
+2026-07-28 09:23:39.419 +05:30 [INF] JWT Valid. User: nandhitha
+2026-07-28 09:23:39.423 +05:30 [INF] GET /api/Invoices/16 => 200 (18 ms)
+2026-07-28 09:23:39.430 +05:30 [INF] GET /api/Invoices/3 => 200 (19 ms)
+2026-07-28 09:23:39.455 +05:30 [INF] JWT Valid. User: nandhitha
+2026-07-28 09:23:39.463 +05:30 [INF] GET /api/Invoices/1 => 200 (13 ms)
+2026-07-28 09:23:39.479 +05:30 [INF] JWT Valid. User: nandhitha
+2026-07-28 09:23:39.488 +05:30 [INF] GET /api/Invoices/8 => 200 (12 ms)
+2026-07-28 09:23:41.768 +05:30 [INF] JWT Valid. User: nandhitha
+2026-07-28 09:23:41.773 +05:30 [INF] GET /api/Notifications/unread-count => 200 (8 ms)
+2026-07-28 09:23:41.794 +05:30 [INF] JWT Valid. User: nandhitha
+2026-07-28 09:23:41.798 +05:30 [INF] GET /api/Profile/me => 200 (33 ms)
+2026-07-28 09:23:57.504 +05:30 [INF] JWT Valid. User: nandhitha
+2026-07-28 09:23:57.508 +05:30 [INF] GET /api/Notifications/unread-count => 200 (6 ms)
+2026-07-28 09:24:12.753 +05:30 [INF] JWT Valid. User: nandhitha
+2026-07-28 09:24:12.758 +05:30 [INF] GET /api/Notifications/unread-count => 200 (8 ms)
+2026-07-28 09:24:27.363 +05:30 [INF] JWT Valid. User: nandhitha
+2026-07-28 09:24:27.367 +05:30 [INF] GET /api/Notifications/unread-count => 200 (7 ms)
+2026-07-28 09:24:42.730 +05:30 [INF] JWT Valid. User: nandhitha
+2026-07-28 09:24:42.736 +05:30 [INF] GET /api/Notifications/unread-count => 200 (11 ms)
+2026-07-28 09:25:01.875 +05:30 [INF] JWT Valid. User: nandhitha
+2026-07-28 09:25:01.881 +05:30 [INF] GET /api/Notifications/unread-count => 200 (8 ms)
+2026-07-28 09:25:02.643 +05:30 [INF] JWT Valid. User: nandhitha
+2026-07-28 09:25:02.648 +05:30 [INF] GET /api/Profile/me => 200 (9 ms)
+2026-07-28 09:25:03.014 +05:30 [INF] JWT Valid. User: nandhitha
+2026-07-28 09:25:03.016 +05:30 [INF] GET /api/Notifications/unread-count => 200 (5 ms)
+2026-07-28 09:25:11.744 +05:30 [INF] JWT Valid. User: nandhitha
+2026-07-28 09:25:11.750 +05:30 [INF] GET /api/Profile/me => 200 (11 ms)
+2026-07-28 09:25:11.857 +05:30 [INF] JWT Valid. User: nandhitha
+2026-07-28 09:25:11.862 +05:30 [INF] GET /api/Notifications/unread-count => 200 (8 ms)
+2026-07-28 12:41:49.636 +05:30 [INF] Refresh Token Cleanup Service Started.
+2026-07-28 12:41:49.854 +05:30 [INF] IMS Backend started successfully. Swagger: https://localhost:7276/swagger
+2026-07-28 12:41:50.183 +05:30 [INF] GET /swagger/index.html => 200 (80 ms)
+2026-07-28 12:41:50.463 +05:30 [INF] GET /swagger/v1/swagger.json => 200 (103 ms)
+2026-07-28 12:47:27.668 +05:30 [INF] Refresh Token Cleanup Service Started.
+2026-07-28 12:47:27.984 +05:30 [INF] IMS Backend started successfully. Swagger: https://localhost:7276/swagger
+2026-07-28 12:47:31.663 +05:30 [INF] GET /swagger/index.html => 200 (116 ms)
+2026-07-28 12:47:31.998 +05:30 [INF] GET /swagger/v1/swagger.json => 200 (204 ms)
+2026-07-28 12:47:35.183 +05:30 [INF] GET /swagger/index.html => 200 (5 ms)
+2026-07-28 12:47:35.736 +05:30 [INF] GET /swagger/v1/swagger.json => 200 (286 ms)
+2026-07-28 12:49:05.935 +05:30 [INF] POST /api/auth/login => 200 (2093 ms)
+2026-07-28 12:50:08.390 +05:30 [INF] JWT Valid. User: SK
+2026-07-28 12:50:08.540 +05:30 [INF] POST /api/Refunds => 200 (328 ms)
+2026-07-28 13:02:49.155 +05:30 [INF] GET /uploads/products/8623904d-11a3-4cad-b6b8-55d5d5fa0318.png => 200 (24 ms)
+2026-07-28 13:02:49.241 +05:30 [WRN] JWT Challenge. Path: /favicon.ico. Error: null
+2026-07-28 13:02:49.245 +05:30 [INF] GET /favicon.ico => 401 (15 ms)
+2026-07-28 13:09:04.280 +05:30 [INF] JWT Valid. User: SK
+2026-07-28 13:09:04.505 +05:30 [INF] GET /api/DamageInventory => 200 (280 ms)
+2026-07-28 13:18:29.967 +05:30 [INF] Refresh Token Cleanup Service Started.
+2026-07-28 13:18:30.188 +05:30 [INF] IMS Backend started successfully. Swagger: https://localhost:7276/swagger
+2026-07-28 13:18:30.493 +05:30 [INF] GET /swagger/index.html => 200 (65 ms)
+2026-07-28 13:18:30.800 +05:30 [INF] GET /swagger/v1/swagger.json => 200 (142 ms)
+2026-07-28 13:18:39.356 +05:30 [INF] GET /swagger/index.html => 200 (4 ms)
+2026-07-28 13:18:39.781 +05:30 [INF] GET /swagger/v1/swagger.json => 200 (220 ms)
+2026-07-28 13:19:22.551 +05:30 [INF] GET /swagger/v1/swagger.json => 200 (262 ms)
+2026-07-28 14:54:36.907 +05:30 [INF] GET /swagger/v1/swagger.json => 200 (105 ms)
+2026-07-28 14:55:15.029 +05:30 [INF] POST /api/auth/login => 200 (2217 ms)
+2026-07-28 14:55:56.631 +05:30 [INF] JWT Valid. User: SK
+2026-07-28 14:55:56.940 +05:30 [INF] GET /api/DamageInventory => 200 (519 ms)
+2026-07-28 15:18:09.257 +05:30 [INF] Refresh Token Cleanup Service Started.
+2026-07-28 15:18:09.630 +05:30 [INF] IMS Backend started successfully. Swagger: https://localhost:7276/swagger
+2026-07-28 15:28:48.769 +05:30 [INF] Refresh Token Cleanup Service Started.
+2026-07-28 15:28:48.916 +05:30 [INF] IMS Backend started successfully. Swagger: https://localhost:7276/swagger
+2026-07-28 15:28:49.736 +05:30 [INF] GET /swagger/index.html => 200 (163 ms)
+2026-07-28 15:28:50.049 +05:30 [INF] GET /swagger/v1/swagger.json => 200 (193 ms)
+2026-07-28 15:29:51.295 +05:30 [INF] POST /api/auth/login => 200 (1742 ms)
+2026-07-28 15:30:44.546 +05:30 [INF] JWT Valid. User: SK
+2026-07-28 15:30:44.833 +05:30 [INF] GET /api/DamageInventory => 200 (437 ms)
+2026-07-28 19:51:30.414 +05:30 [INF] Refresh Token Cleanup Service Started.
+2026-07-28 19:51:30.656 +05:30 [INF] IMS Backend started successfully. Swagger: https://localhost:7276/swagger
+2026-07-28 19:51:38.930 +05:30 [INF] Refresh Token Cleanup Service Started.
+2026-07-28 19:51:39.146 +05:30 [INF] IMS Backend started successfully. Swagger: https://localhost:7276/swagger
+2026-07-28 19:51:39.554 +05:30 [INF] GET /swagger/index.html => 200 (130 ms)
+2026-07-28 19:51:40.018 +05:30 [INF] GET /swagger/v1/swagger.json => 200 (283 ms)

@@ -1,0 +1,9 @@
+2026-08-01 20:45:50.848 +05:30 [INF] Refresh Token Cleanup Service Started.
+2026-08-01 20:45:51.991 +05:30 [INF] IMS Backend started successfully. Swagger: http://localhost:5237/swagger
+2026-08-01 20:46:02.987 +05:30 [INF] GET /swagger/index.html => 200 (1106 ms)
+2026-08-01 20:46:05.960 +05:30 [INF] GET /swagger/v1/swagger.json => 200 (396 ms)
+2026-08-01 20:46:55.082 +05:30 [WRN] The query uses the 'First'/'FirstOrDefault' operator without 'OrderBy' and filter operators. This may lead to unpredictable results.
+2026-08-01 20:46:55.880 +05:30 [INF] POST /api/auth/login => 200 (2154 ms)
+2026-08-01 20:47:52.872 +05:30 [INF] GET /swagger/index.html => 200 (2 ms)
+2026-08-01 20:47:54.725 +05:30 [INF] GET /swagger/v1/swagger.json => 200 (190 ms)
+2026-08-01 20:48:14.053 +05:30 [INF] POST /api/auth/login => 200 (599 ms)
