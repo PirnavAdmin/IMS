@@ -1,0 +1,782 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "C:\\Users\\ADMIN\\Downloads\\IMS-BACKEND AUG18TH FINAL (1)\\IMS-BACKEND\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{DEE09068-E511-4D6E-9897-0AD873ABD6F9}|IMSBackend.csproj|c:\\users\\admin\\downloads\\ims-backend aug18th final (1)\\ims-backend\\controllers\\reportscontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{DEE09068-E511-4D6E-9897-0AD873ABD6F9}|IMSBackend.csproj|solutionrelative:controllers\\reportscontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{DEE09068-E511-4D6E-9897-0AD873ABD6F9}|IMSBackend.csproj|c:\\users\\admin\\downloads\\ims-backend aug18th final (1)\\ims-backend\\appsettings.development.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}",
+      "RelativeMoniker": "D:0:0:{DEE09068-E511-4D6E-9897-0AD873ABD6F9}|IMSBackend.csproj|solutionrelative:appsettings.development.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{DEE09068-E511-4D6E-9897-0AD873ABD6F9}|IMSBackend.csproj|c:\\users\\admin\\downloads\\ims-backend aug18th final (1)\\ims-backend\\appsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}",
+      "RelativeMoniker": "D:0:0:{DEE09068-E511-4D6E-9897-0AD873ABD6F9}|IMSBackend.csproj|solutionrelative:appsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{DEE09068-E511-4D6E-9897-0AD873ABD6F9}|IMSBackend.csproj|c:\\users\\admin\\downloads\\ims-backend aug18th final (1)\\ims-backend\\controllers\\invoicescontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{DEE09068-E511-4D6E-9897-0AD873ABD6F9}|IMSBackend.csproj|solutionrelative:controllers\\invoicescontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{DEE09068-E511-4D6E-9897-0AD873ABD6F9}|IMSBackend.csproj|c:\\users\\admin\\downloads\\ims-backend aug18th final (1)\\ims-backend\\controllers\\permissionscontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{DEE09068-E511-4D6E-9897-0AD873ABD6F9}|IMSBackend.csproj|solutionrelative:controllers\\permissionscontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{DEE09068-E511-4D6E-9897-0AD873ABD6F9}|IMSBackend.csproj|c:\\users\\admin\\downloads\\ims-backend aug18th final (1)\\ims-backend\\dtos\\invoicedto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{DEE09068-E511-4D6E-9897-0AD873ABD6F9}|IMSBackend.csproj|solutionrelative:dtos\\invoicedto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{DEE09068-E511-4D6E-9897-0AD873ABD6F9}|IMSBackend.csproj|c:\\users\\admin\\downloads\\ims-backend aug18th final (1)\\ims-backend\\controllers\\authcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{DEE09068-E511-4D6E-9897-0AD873ABD6F9}|IMSBackend.csproj|solutionrelative:controllers\\authcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{DEE09068-E511-4D6E-9897-0AD873ABD6F9}|IMSBackend.csproj|c:\\users\\admin\\downloads\\ims-backend aug18th final (1)\\ims-backend\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{DEE09068-E511-4D6E-9897-0AD873ABD6F9}|IMSBackend.csproj|solutionrelative:program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{DEE09068-E511-4D6E-9897-0AD873ABD6F9}|IMSBackend.csproj|c:\\users\\admin\\downloads\\ims-backend aug18th final (1)\\ims-backend\\controllers\\purchaseindentscontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{DEE09068-E511-4D6E-9897-0AD873ABD6F9}|IMSBackend.csproj|solutionrelative:controllers\\purchaseindentscontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{DEE09068-E511-4D6E-9897-0AD873ABD6F9}|IMSBackend.csproj|c:\\users\\admin\\downloads\\ims-backend aug18th final (1)\\ims-backend\\controllers\\userscontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{DEE09068-E511-4D6E-9897-0AD873ABD6F9}|IMSBackend.csproj|solutionrelative:controllers\\userscontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{DEE09068-E511-4D6E-9897-0AD873ABD6F9}|IMSBackend.csproj|c:\\users\\admin\\downloads\\ims-backend aug18th final (1)\\ims-backend\\models\\role.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{DEE09068-E511-4D6E-9897-0AD873ABD6F9}|IMSBackend.csproj|solutionrelative:models\\role.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{DEE09068-E511-4D6E-9897-0AD873ABD6F9}|IMSBackend.csproj|c:\\users\\admin\\downloads\\ims-backend aug18th final (1)\\ims-backend\\controllers\\salesreturnscontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{DEE09068-E511-4D6E-9897-0AD873ABD6F9}|IMSBackend.csproj|solutionrelative:controllers\\salesreturnscontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{DEE09068-E511-4D6E-9897-0AD873ABD6F9}|IMSBackend.csproj|c:\\users\\admin\\downloads\\ims-backend aug18th final (1)\\ims-backend\\controllers\\rolescontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{DEE09068-E511-4D6E-9897-0AD873ABD6F9}|IMSBackend.csproj|solutionrelative:controllers\\rolescontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{DEE09068-E511-4D6E-9897-0AD873ABD6F9}|IMSBackend.csproj|c:\\users\\admin\\downloads\\ims-backend aug18th final (1)\\ims-backend\\controllers\\purchasereturnscontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{DEE09068-E511-4D6E-9897-0AD873ABD6F9}|IMSBackend.csproj|solutionrelative:controllers\\purchasereturnscontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{DEE09068-E511-4D6E-9897-0AD873ABD6F9}|IMSBackend.csproj|c:\\users\\admin\\downloads\\ims-backend aug18th final (1)\\ims-backend\\services\\permissionservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{DEE09068-E511-4D6E-9897-0AD873ABD6F9}|IMSBackend.csproj|solutionrelative:services\\permissionservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{DEE09068-E511-4D6E-9897-0AD873ABD6F9}|IMSBackend.csproj|c:\\users\\admin\\downloads\\ims-backend aug18th final (1)\\ims-backend\\controllers\\barcodecontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{DEE09068-E511-4D6E-9897-0AD873ABD6F9}|IMSBackend.csproj|solutionrelative:controllers\\barcodecontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{DEE09068-E511-4D6E-9897-0AD873ABD6F9}|IMSBackend.csproj|c:\\users\\admin\\downloads\\ims-backend aug18th final (1)\\ims-backend\\controllers\\profilecontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{DEE09068-E511-4D6E-9897-0AD873ABD6F9}|IMSBackend.csproj|solutionrelative:controllers\\profilecontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{DEE09068-E511-4D6E-9897-0AD873ABD6F9}|IMSBackend.csproj|c:\\users\\admin\\downloads\\ims-backend aug18th final (1)\\ims-backend\\dtos\\updateuserdto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{DEE09068-E511-4D6E-9897-0AD873ABD6F9}|IMSBackend.csproj|solutionrelative:dtos\\updateuserdto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{DEE09068-E511-4D6E-9897-0AD873ABD6F9}|IMSBackend.csproj|c:\\users\\admin\\downloads\\ims-backend aug18th final (1)\\ims-backend\\dtos\\createuserdto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{DEE09068-E511-4D6E-9897-0AD873ABD6F9}|IMSBackend.csproj|solutionrelative:dtos\\createuserdto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{DEE09068-E511-4D6E-9897-0AD873ABD6F9}|IMSBackend.csproj|c:\\users\\admin\\downloads\\ims-backend aug18th final (1)\\ims-backend\\dtos\\updateprofiledto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{DEE09068-E511-4D6E-9897-0AD873ABD6F9}|IMSBackend.csproj|solutionrelative:dtos\\updateprofiledto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{DEE09068-E511-4D6E-9897-0AD873ABD6F9}|IMSBackend.csproj|c:\\users\\admin\\downloads\\ims-backend aug18th final (1)\\ims-backend\\dtos\\registerdto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{DEE09068-E511-4D6E-9897-0AD873ABD6F9}|IMSBackend.csproj|solutionrelative:dtos\\registerdto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{DEE09068-E511-4D6E-9897-0AD873ABD6F9}|IMSBackend.csproj|c:\\users\\admin\\downloads\\ims-backend aug18th final (1)\\ims-backend\\dtos\\suppliercontactdto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{DEE09068-E511-4D6E-9897-0AD873ABD6F9}|IMSBackend.csproj|solutionrelative:dtos\\suppliercontactdto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{DEE09068-E511-4D6E-9897-0AD873ABD6F9}|IMSBackend.csproj|c:\\users\\admin\\downloads\\ims-backend aug18th final (1)\\ims-backend\\dtos\\customerdto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{DEE09068-E511-4D6E-9897-0AD873ABD6F9}|IMSBackend.csproj|solutionrelative:dtos\\customerdto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{DEE09068-E511-4D6E-9897-0AD873ABD6F9}|IMSBackend.csproj|c:\\users\\admin\\downloads\\ims-backend aug18th final (1)\\ims-backend\\controllers\\productvariantcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{DEE09068-E511-4D6E-9897-0AD873ABD6F9}|IMSBackend.csproj|solutionrelative:controllers\\productvariantcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{DEE09068-E511-4D6E-9897-0AD873ABD6F9}|IMSBackend.csproj|c:\\users\\admin\\downloads\\ims-backend aug18th final (1)\\ims-backend\\models\\invoice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{DEE09068-E511-4D6E-9897-0AD873ABD6F9}|IMSBackend.csproj|solutionrelative:models\\invoice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{DEE09068-E511-4D6E-9897-0AD873ABD6F9}|IMSBackend.csproj|c:\\users\\admin\\downloads\\ims-backend aug18th final (1)\\ims-backend\\dtos\\variantattributevaluedto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{DEE09068-E511-4D6E-9897-0AD873ABD6F9}|IMSBackend.csproj|solutionrelative:dtos\\variantattributevaluedto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{DEE09068-E511-4D6E-9897-0AD873ABD6F9}|IMSBackend.csproj|c:\\users\\admin\\downloads\\ims-backend aug18th final (1)\\ims-backend\\dtos\\productvariantcreatedto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{DEE09068-E511-4D6E-9897-0AD873ABD6F9}|IMSBackend.csproj|solutionrelative:dtos\\productvariantcreatedto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{DEE09068-E511-4D6E-9897-0AD873ABD6F9}|IMSBackend.csproj|c:\\users\\admin\\downloads\\ims-backend aug18th final (1)\\ims-backend\\controllers\\variantattributevaluecontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{DEE09068-E511-4D6E-9897-0AD873ABD6F9}|IMSBackend.csproj|solutionrelative:controllers\\variantattributevaluecontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{DEE09068-E511-4D6E-9897-0AD873ABD6F9}|IMSBackend.csproj|c:\\users\\admin\\downloads\\ims-backend aug18th final (1)\\ims-backend\\models\\attributevalue.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{DEE09068-E511-4D6E-9897-0AD873ABD6F9}|IMSBackend.csproj|solutionrelative:models\\attributevalue.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{DEE09068-E511-4D6E-9897-0AD873ABD6F9}|IMSBackend.csproj|c:\\users\\admin\\downloads\\ims-backend aug18th final (1)\\ims-backend\\models\\productvariant.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{DEE09068-E511-4D6E-9897-0AD873ABD6F9}|IMSBackend.csproj|solutionrelative:models\\productvariant.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{DEE09068-E511-4D6E-9897-0AD873ABD6F9}|IMSBackend.csproj|c:\\users\\admin\\downloads\\ims-backend aug18th final (1)\\ims-backend\\controllers\\stockaudititemcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{DEE09068-E511-4D6E-9897-0AD873ABD6F9}|IMSBackend.csproj|solutionrelative:controllers\\stockaudititemcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{DEE09068-E511-4D6E-9897-0AD873ABD6F9}|IMSBackend.csproj|c:\\users\\admin\\downloads\\ims-backend aug18th final (1)\\ims-backend\\controllers\\purchaseorderscontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{DEE09068-E511-4D6E-9897-0AD873ABD6F9}|IMSBackend.csproj|solutionrelative:controllers\\purchaseorderscontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{DEE09068-E511-4D6E-9897-0AD873ABD6F9}|IMSBackend.csproj|c:\\users\\admin\\downloads\\ims-backend aug18th final (1)\\ims-backend\\controllers\\stockauditcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{DEE09068-E511-4D6E-9897-0AD873ABD6F9}|IMSBackend.csproj|solutionrelative:controllers\\stockauditcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{DEE09068-E511-4D6E-9897-0AD873ABD6F9}|IMSBackend.csproj|c:\\users\\admin\\downloads\\ims-backend aug18th final (1)\\ims-backend\\dtos\\stockauditdto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{DEE09068-E511-4D6E-9897-0AD873ABD6F9}|IMSBackend.csproj|solutionrelative:dtos\\stockauditdto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{DEE09068-E511-4D6E-9897-0AD873ABD6F9}|IMSBackend.csproj|c:\\users\\admin\\downloads\\ims-backend aug18th final (1)\\ims-backend\\controllers\\stocktransfercontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{DEE09068-E511-4D6E-9897-0AD873ABD6F9}|IMSBackend.csproj|solutionrelative:controllers\\stocktransfercontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{DEE09068-E511-4D6E-9897-0AD873ABD6F9}|IMSBackend.csproj|c:\\users\\admin\\downloads\\ims-backend aug18th final (1)\\ims-backend\\controllers\\customerscontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{DEE09068-E511-4D6E-9897-0AD873ABD6F9}|IMSBackend.csproj|solutionrelative:controllers\\customerscontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{DEE09068-E511-4D6E-9897-0AD873ABD6F9}|IMSBackend.csproj|c:\\users\\admin\\downloads\\ims-backend aug18th final (1)\\ims-backend\\controllers\\goodsreceiptscontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{DEE09068-E511-4D6E-9897-0AD873ABD6F9}|IMSBackend.csproj|solutionrelative:controllers\\goodsreceiptscontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{DEE09068-E511-4D6E-9897-0AD873ABD6F9}|IMSBackend.csproj|c:\\users\\admin\\downloads\\ims-backend aug18th final (1)\\ims-backend\\dtos\\goodsreceiptresponsedto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{DEE09068-E511-4D6E-9897-0AD873ABD6F9}|IMSBackend.csproj|solutionrelative:dtos\\goodsreceiptresponsedto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{DEE09068-E511-4D6E-9897-0AD873ABD6F9}|IMSBackend.csproj|c:\\users\\admin\\downloads\\ims-backend aug18th final (1)\\ims-backend\\models\\purchasereturnitem.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{DEE09068-E511-4D6E-9897-0AD873ABD6F9}|IMSBackend.csproj|solutionrelative:models\\purchasereturnitem.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{DEE09068-E511-4D6E-9897-0AD873ABD6F9}|IMSBackend.csproj|c:\\users\\admin\\downloads\\ims-backend aug18th final (1)\\ims-backend\\controllers\\supplierscontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{DEE09068-E511-4D6E-9897-0AD873ABD6F9}|IMSBackend.csproj|solutionrelative:controllers\\supplierscontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{DEE09068-E511-4D6E-9897-0AD873ABD6F9}|IMSBackend.csproj|c:\\users\\admin\\downloads\\ims-backend aug18th final (1)\\ims-backend\\dtos\\verifyemailotpdto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{DEE09068-E511-4D6E-9897-0AD873ABD6F9}|IMSBackend.csproj|solutionrelative:dtos\\verifyemailotpdto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{DEE09068-E511-4D6E-9897-0AD873ABD6F9}|IMSBackend.csproj|c:\\users\\admin\\downloads\\ims-backend aug18th final (1)\\ims-backend\\models\\purchasereturn.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{DEE09068-E511-4D6E-9897-0AD873ABD6F9}|IMSBackend.csproj|solutionrelative:models\\purchasereturn.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{DEE09068-E511-4D6E-9897-0AD873ABD6F9}|IMSBackend.csproj|c:\\users\\admin\\downloads\\ims-backend aug18th final (1)\\ims-backend\\models\\invoiceitem.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{DEE09068-E511-4D6E-9897-0AD873ABD6F9}|IMSBackend.csproj|solutionrelative:models\\invoiceitem.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{DEE09068-E511-4D6E-9897-0AD873ABD6F9}|IMSBackend.csproj|c:\\users\\admin\\downloads\\ims-backend aug18th final (1)\\ims-backend\\models\\purchaseindentitem.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{DEE09068-E511-4D6E-9897-0AD873ABD6F9}|IMSBackend.csproj|solutionrelative:models\\purchaseindentitem.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{DEE09068-E511-4D6E-9897-0AD873ABD6F9}|IMSBackend.csproj|c:\\users\\admin\\downloads\\ims-backend aug18th final (1)\\ims-backend\\imsbackend.csproj.lscache||{8B382828-6202-11D1-8870-0000F87579D2}",
+      "RelativeMoniker": "D:0:0:{DEE09068-E511-4D6E-9897-0AD873ABD6F9}|IMSBackend.csproj|solutionrelative:imsbackend.csproj.lscache||{8B382828-6202-11D1-8870-0000F87579D2}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{DEE09068-E511-4D6E-9897-0AD873ABD6F9}|IMSBackend.csproj|c:\\users\\admin\\downloads\\ims-backend aug18th final (1)\\ims-backend\\data\\appdbcontext.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{DEE09068-E511-4D6E-9897-0AD873ABD6F9}|IMSBackend.csproj|solutionrelative:data\\appdbcontext.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{DEE09068-E511-4D6E-9897-0AD873ABD6F9}|IMSBackend.csproj|c:\\users\\admin\\downloads\\ims-backend aug18th final (1)\\ims-backend\\models\\refreshtoken.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{DEE09068-E511-4D6E-9897-0AD873ABD6F9}|IMSBackend.csproj|solutionrelative:models\\refreshtoken.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 1,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedHeight": 282,
+          "SelectedChildIndex": 2,
+          "Children": [
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{cce594b6-0c39-4442-ba28-10c64ac7e89f}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:1:0:{d212f56b-c48a-434c-a121-1c5d80b59b9f}"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "ReportsController.cs",
+              "DocumentMoniker": "C:\\Users\\ADMIN\\Downloads\\IMS-BACKEND AUG18TH FINAL (1)\\IMS-BACKEND\\Controllers\\ReportsController.cs",
+              "RelativeDocumentMoniker": "Controllers\\ReportsController.cs",
+              "ToolTip": "C:\\Users\\ADMIN\\Downloads\\IMS-BACKEND AUG18TH FINAL (1)\\IMS-BACKEND\\Controllers\\ReportsController.cs",
+              "RelativeToolTip": "Controllers\\ReportsController.cs",
+              "ViewState": "AgIAAPYGAAAAAAAAAAA3wAIHAAA3AAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-08-19T03:44:34.725Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 8,
+              "Title": "PurchaseIndentsController.cs",
+              "DocumentMoniker": "C:\\Users\\ADMIN\\Downloads\\IMS-BACKEND AUG18TH FINAL (1)\\IMS-BACKEND\\Controllers\\PurchaseIndentsController.cs",
+              "RelativeDocumentMoniker": "Controllers\\PurchaseIndentsController.cs",
+              "ToolTip": "C:\\Users\\ADMIN\\Downloads\\IMS-BACKEND AUG18TH FINAL (1)\\IMS-BACKEND\\Controllers\\PurchaseIndentsController.cs",
+              "RelativeToolTip": "Controllers\\PurchaseIndentsController.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAMoEAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-08-09T21:07:23.304Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 4,
+              "Title": "PermissionsController.cs",
+              "DocumentMoniker": "C:\\Users\\ADMIN\\Downloads\\IMS-BACKEND AUG18TH FINAL (1)\\IMS-BACKEND\\Controllers\\PermissionsController.cs",
+              "RelativeDocumentMoniker": "Controllers\\PermissionsController.cs",
+              "ToolTip": "C:\\Users\\ADMIN\\Downloads\\IMS-BACKEND AUG18TH FINAL (1)\\IMS-BACKEND\\Controllers\\PermissionsController.cs",
+              "RelativeToolTip": "Controllers\\PermissionsController.cs",
+              "ViewState": "AgIAAB0AAAAAAAAAAAAqwEkAAAAJAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-08-14T14:51:53.551Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 5,
+              "Title": "InvoiceDto.cs",
+              "DocumentMoniker": "C:\\Users\\ADMIN\\Downloads\\IMS-BACKEND AUG18TH FINAL (1)\\IMS-BACKEND\\DTOs\\InvoiceDto.cs",
+              "RelativeDocumentMoniker": "DTOs\\InvoiceDto.cs",
+              "ToolTip": "C:\\Users\\ADMIN\\Downloads\\IMS-BACKEND AUG18TH FINAL (1)\\IMS-BACKEND\\DTOs\\InvoiceDto.cs",
+              "RelativeToolTip": "DTOs\\InvoiceDto.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABkAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-08-13T12:10:46.346Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "InvoicesController.cs",
+              "DocumentMoniker": "C:\\Users\\ADMIN\\Downloads\\IMS-BACKEND AUG18TH FINAL (1)\\IMS-BACKEND\\Controllers\\InvoicesController.cs",
+              "RelativeDocumentMoniker": "Controllers\\InvoicesController.cs",
+              "ToolTip": "C:\\Users\\ADMIN\\Downloads\\IMS-BACKEND AUG18TH FINAL (1)\\IMS-BACKEND\\Controllers\\InvoicesController.cs",
+              "RelativeToolTip": "Controllers\\InvoicesController.cs",
+              "ViewState": "AgIAANgDAAAAAAAAAAAuwFMEAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-08-13T12:11:55.446Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "appsettings.json",
+              "DocumentMoniker": "C:\\Users\\ADMIN\\Downloads\\IMS-BACKEND AUG18TH FINAL (1)\\IMS-BACKEND\\appsettings.json",
+              "RelativeDocumentMoniker": "appsettings.json",
+              "ToolTip": "C:\\Users\\ADMIN\\Downloads\\IMS-BACKEND AUG18TH FINAL (1)\\IMS-BACKEND\\appsettings.json",
+              "RelativeToolTip": "appsettings.json",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAUAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001642|",
+              "WhenOpened": "2026-08-09T19:15:43.372Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "appsettings.Development.json",
+              "DocumentMoniker": "C:\\Users\\ADMIN\\Downloads\\IMS-BACKEND AUG18TH FINAL (1)\\IMS-BACKEND\\appsettings.Development.json",
+              "RelativeDocumentMoniker": "appsettings.Development.json",
+              "ToolTip": "C:\\Users\\ADMIN\\Downloads\\IMS-BACKEND AUG18TH FINAL (1)\\IMS-BACKEND\\appsettings.Development.json",
+              "RelativeToolTip": "appsettings.Development.json",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAwAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001642|",
+              "WhenOpened": "2026-08-09T19:16:02.018Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 6,
+              "Title": "AuthController.cs",
+              "DocumentMoniker": "C:\\Users\\ADMIN\\Downloads\\IMS-BACKEND AUG18TH FINAL (1)\\IMS-BACKEND\\Controllers\\AuthController.cs",
+              "RelativeDocumentMoniker": "Controllers\\AuthController.cs",
+              "ToolTip": "C:\\Users\\ADMIN\\Downloads\\IMS-BACKEND AUG18TH FINAL (1)\\IMS-BACKEND\\Controllers\\AuthController.cs",
+              "RelativeToolTip": "Controllers\\AuthController.cs",
+              "ViewState": "AgIAADUBAAAAAAAAAAAcwDkBAAAMAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-08-09T21:03:38.635Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 9,
+              "Title": "UsersController.cs",
+              "DocumentMoniker": "C:\\Users\\ADMIN\\Downloads\\IMS-BACKEND AUG18TH FINAL (1)\\IMS-BACKEND\\Controllers\\UsersController.cs",
+              "RelativeDocumentMoniker": "Controllers\\UsersController.cs",
+              "ToolTip": "C:\\Users\\ADMIN\\Downloads\\IMS-BACKEND AUG18TH FINAL (1)\\IMS-BACKEND\\Controllers\\UsersController.cs",
+              "RelativeToolTip": "Controllers\\UsersController.cs",
+              "ViewState": "AgIAAJoBAAAAAAAAAAAwwKwBAAAsAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-08-14T13:02:50.276Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 7,
+              "Title": "Program.cs",
+              "DocumentMoniker": "C:\\Users\\ADMIN\\Downloads\\IMS-BACKEND AUG18TH FINAL (1)\\IMS-BACKEND\\Program.cs",
+              "RelativeDocumentMoniker": "Program.cs",
+              "ToolTip": "C:\\Users\\ADMIN\\Downloads\\IMS-BACKEND AUG18TH FINAL (1)\\IMS-BACKEND\\Program.cs",
+              "RelativeToolTip": "Program.cs",
+              "ViewState": "AgIAAEACAAAAAAAAAAAvwE0CAAAIAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-08-09T17:35:20.748Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 14,
+              "Title": "PermissionService.cs",
+              "DocumentMoniker": "C:\\Users\\ADMIN\\Downloads\\IMS-BACKEND AUG18TH FINAL (1)\\IMS-BACKEND\\Services\\PermissionService.cs",
+              "RelativeDocumentMoniker": "Services\\PermissionService.cs",
+              "ToolTip": "C:\\Users\\ADMIN\\Downloads\\IMS-BACKEND AUG18TH FINAL (1)\\IMS-BACKEND\\Services\\PermissionService.cs",
+              "RelativeToolTip": "Services\\PermissionService.cs",
+              "ViewState": "AgIAALwAAAAAAAAAAAAwwMoAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-08-14T14:52:28.41Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 12,
+              "Title": "RolesController.cs",
+              "DocumentMoniker": "C:\\Users\\ADMIN\\Downloads\\IMS-BACKEND AUG18TH FINAL (1)\\IMS-BACKEND\\Controllers\\RolesController.cs",
+              "RelativeDocumentMoniker": "Controllers\\RolesController.cs",
+              "ToolTip": "C:\\Users\\ADMIN\\Downloads\\IMS-BACKEND AUG18TH FINAL (1)\\IMS-BACKEND\\Controllers\\RolesController.cs",
+              "RelativeToolTip": "Controllers\\RolesController.cs",
+              "ViewState": "AgIAAAIBAAAAAAAAAAAwwBEBAAAuAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-08-14T14:53:48.432Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 11,
+              "Title": "SalesReturnsController.cs",
+              "DocumentMoniker": "C:\\Users\\ADMIN\\Downloads\\IMS-BACKEND AUG18TH FINAL (1)\\IMS-BACKEND\\Controllers\\SalesReturnsController.cs",
+              "RelativeDocumentMoniker": "Controllers\\SalesReturnsController.cs",
+              "ToolTip": "C:\\Users\\ADMIN\\Downloads\\IMS-BACKEND AUG18TH FINAL (1)\\IMS-BACKEND\\Controllers\\SalesReturnsController.cs",
+              "RelativeToolTip": "Controllers\\SalesReturnsController.cs",
+              "ViewState": "AgIAANICAAAAAAAAAAAwwOUCAAAOAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-08-14T14:54:03.786Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 10,
+              "Title": "Role.cs",
+              "DocumentMoniker": "C:\\Users\\ADMIN\\Downloads\\IMS-BACKEND AUG18TH FINAL (1)\\IMS-BACKEND\\Models\\Role.cs",
+              "RelativeDocumentMoniker": "Models\\Role.cs",
+              "ToolTip": "C:\\Users\\ADMIN\\Downloads\\IMS-BACKEND AUG18TH FINAL (1)\\IMS-BACKEND\\Models\\Role.cs",
+              "RelativeToolTip": "Models\\Role.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABcAAAAwAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-08-14T15:06:53.864Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 15,
+              "Title": "BarcodeController.cs",
+              "DocumentMoniker": "C:\\Users\\ADMIN\\Downloads\\IMS-BACKEND AUG18TH FINAL (1)\\IMS-BACKEND\\Controllers\\BarcodeController.cs",
+              "RelativeDocumentMoniker": "Controllers\\BarcodeController.cs",
+              "ToolTip": "C:\\Users\\ADMIN\\Downloads\\IMS-BACKEND AUG18TH FINAL (1)\\IMS-BACKEND\\Controllers\\BarcodeController.cs",
+              "RelativeToolTip": "Controllers\\BarcodeController.cs",
+              "ViewState": "AgIAAHYAAAAAAAAAAAAwwIcAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-08-14T14:50:54.623Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 13,
+              "Title": "PurchaseReturnsController.cs",
+              "DocumentMoniker": "C:\\Users\\ADMIN\\Downloads\\IMS-BACKEND AUG18TH FINAL (1)\\IMS-BACKEND\\Controllers\\PurchaseReturnsController.cs",
+              "RelativeDocumentMoniker": "Controllers\\PurchaseReturnsController.cs",
+              "ToolTip": "C:\\Users\\ADMIN\\Downloads\\IMS-BACKEND AUG18TH FINAL (1)\\IMS-BACKEND\\Controllers\\PurchaseReturnsController.cs",
+              "RelativeToolTip": "Controllers\\PurchaseReturnsController.cs",
+              "ViewState": "AgIAAAQDAAAAAAAAAAAwwBUDAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-08-09T20:17:07.944Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 19,
+              "Title": "UpdateProfileDto.cs",
+              "DocumentMoniker": "C:\\Users\\ADMIN\\Downloads\\IMS-BACKEND AUG18TH FINAL (1)\\IMS-BACKEND\\DTOs\\UpdateProfileDto.cs",
+              "RelativeDocumentMoniker": "DTOs\\UpdateProfileDto.cs",
+              "ToolTip": "C:\\Users\\ADMIN\\Downloads\\IMS-BACKEND AUG18TH FINAL (1)\\IMS-BACKEND\\DTOs\\UpdateProfileDto.cs",
+              "RelativeToolTip": "DTOs\\UpdateProfileDto.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAACEAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-08-14T11:47:49.183Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 21,
+              "Title": "SupplierContactDto.cs",
+              "DocumentMoniker": "C:\\Users\\ADMIN\\Downloads\\IMS-BACKEND AUG18TH FINAL (1)\\IMS-BACKEND\\DTOs\\SupplierContactDto.cs",
+              "RelativeDocumentMoniker": "DTOs\\SupplierContactDto.cs",
+              "ToolTip": "C:\\Users\\ADMIN\\Downloads\\IMS-BACKEND AUG18TH FINAL (1)\\IMS-BACKEND\\DTOs\\SupplierContactDto.cs",
+              "RelativeToolTip": "DTOs\\SupplierContactDto.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAgAAAAVAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-08-14T11:54:10.745Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 18,
+              "Title": "CreateUserDto.cs",
+              "DocumentMoniker": "C:\\Users\\ADMIN\\Downloads\\IMS-BACKEND AUG18TH FINAL (1)\\IMS-BACKEND\\DTOs\\CreateUserDto.cs",
+              "RelativeDocumentMoniker": "DTOs\\CreateUserDto.cs",
+              "ToolTip": "C:\\Users\\ADMIN\\Downloads\\IMS-BACKEND AUG18TH FINAL (1)\\IMS-BACKEND\\DTOs\\CreateUserDto.cs",
+              "RelativeToolTip": "DTOs\\CreateUserDto.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAACkAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-08-14T12:41:27.395Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 17,
+              "Title": "UpdateUserDto.cs",
+              "DocumentMoniker": "C:\\Users\\ADMIN\\Downloads\\IMS-BACKEND AUG18TH FINAL (1)\\IMS-BACKEND\\DTOs\\UpdateUserDto.cs",
+              "RelativeDocumentMoniker": "DTOs\\UpdateUserDto.cs",
+              "ToolTip": "C:\\Users\\ADMIN\\Downloads\\IMS-BACKEND AUG18TH FINAL (1)\\IMS-BACKEND\\DTOs\\UpdateUserDto.cs",
+              "RelativeToolTip": "DTOs\\UpdateUserDto.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAACEAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-08-14T12:44:21.542Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 16,
+              "Title": "ProfileController.cs",
+              "DocumentMoniker": "C:\\Users\\ADMIN\\Downloads\\IMS-BACKEND AUG18TH FINAL (1)\\IMS-BACKEND\\Controllers\\ProfileController.cs",
+              "RelativeDocumentMoniker": "Controllers\\ProfileController.cs",
+              "ToolTip": "C:\\Users\\ADMIN\\Downloads\\IMS-BACKEND AUG18TH FINAL (1)\\IMS-BACKEND\\Controllers\\ProfileController.cs",
+              "RelativeToolTip": "Controllers\\ProfileController.cs",
+              "ViewState": "AgIAAJkAAAAAAAAAAAAswKgAAAAJAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-08-14T12:49:17.218Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 20,
+              "Title": "RegisterDto.cs",
+              "DocumentMoniker": "C:\\Users\\ADMIN\\Downloads\\IMS-BACKEND AUG18TH FINAL (1)\\IMS-BACKEND\\DTOs\\RegisterDto.cs",
+              "RelativeDocumentMoniker": "DTOs\\RegisterDto.cs",
+              "ToolTip": "C:\\Users\\ADMIN\\Downloads\\IMS-BACKEND AUG18TH FINAL (1)\\IMS-BACKEND\\DTOs\\RegisterDto.cs",
+              "RelativeToolTip": "DTOs\\RegisterDto.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAACMAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-08-14T11:44:14.259Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 22,
+              "Title": "CustomerDto.cs",
+              "DocumentMoniker": "C:\\Users\\ADMIN\\Downloads\\IMS-BACKEND AUG18TH FINAL (1)\\IMS-BACKEND\\DTOs\\CustomerDto.cs",
+              "RelativeDocumentMoniker": "DTOs\\CustomerDto.cs",
+              "ToolTip": "C:\\Users\\ADMIN\\Downloads\\IMS-BACKEND AUG18TH FINAL (1)\\IMS-BACKEND\\DTOs\\CustomerDto.cs",
+              "RelativeToolTip": "DTOs\\CustomerDto.cs",
+              "ViewState": "AgIAAAYAAAAAAAAAAAAgwBsAAAA4AAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-08-14T11:50:46.853Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 23,
+              "Title": "ProductVariantController.cs",
+              "DocumentMoniker": "C:\\Users\\ADMIN\\Downloads\\IMS-BACKEND AUG18TH FINAL (1)\\IMS-BACKEND\\Controllers\\ProductVariantController.cs",
+              "RelativeDocumentMoniker": "Controllers\\ProductVariantController.cs",
+              "ToolTip": "C:\\Users\\ADMIN\\Downloads\\IMS-BACKEND AUG18TH FINAL (1)\\IMS-BACKEND\\Controllers\\ProductVariantController.cs",
+              "RelativeToolTip": "Controllers\\ProductVariantController.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAQCAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-08-12T07:45:58.59Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 28,
+              "Title": "AttributeValue.cs",
+              "DocumentMoniker": "C:\\Users\\ADMIN\\Downloads\\IMS-BACKEND AUG18TH FINAL (1)\\IMS-BACKEND\\Models\\AttributeValue.cs",
+              "RelativeDocumentMoniker": "Models\\AttributeValue.cs",
+              "ToolTip": "C:\\Users\\ADMIN\\Downloads\\IMS-BACKEND AUG18TH FINAL (1)\\IMS-BACKEND\\Models\\AttributeValue.cs",
+              "RelativeToolTip": "Models\\AttributeValue.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABAAAAA5AAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-08-12T07:45:36.09Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 26,
+              "Title": "ProductVariantCreateDto.cs",
+              "DocumentMoniker": "C:\\Users\\ADMIN\\Downloads\\IMS-BACKEND AUG18TH FINAL (1)\\IMS-BACKEND\\DTOs\\ProductVariantCreateDto.cs",
+              "RelativeDocumentMoniker": "DTOs\\ProductVariantCreateDto.cs",
+              "ToolTip": "C:\\Users\\ADMIN\\Downloads\\IMS-BACKEND AUG18TH FINAL (1)\\IMS-BACKEND\\DTOs\\ProductVariantCreateDto.cs",
+              "RelativeToolTip": "DTOs\\ProductVariantCreateDto.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAkAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-08-12T07:52:17.374Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 24,
+              "Title": "Invoice.cs",
+              "DocumentMoniker": "C:\\Users\\ADMIN\\Downloads\\IMS-BACKEND AUG18TH FINAL (1)\\IMS-BACKEND\\Models\\Invoice.cs",
+              "RelativeDocumentMoniker": "Models\\Invoice.cs",
+              "ToolTip": "C:\\Users\\ADMIN\\Downloads\\IMS-BACKEND AUG18TH FINAL (1)\\IMS-BACKEND\\Models\\Invoice.cs",
+              "RelativeToolTip": "Models\\Invoice.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAADMAAAAyAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-08-09T21:06:13.245Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 25,
+              "Title": "VariantAttributeValueDto.cs",
+              "DocumentMoniker": "C:\\Users\\ADMIN\\Downloads\\IMS-BACKEND AUG18TH FINAL (1)\\IMS-BACKEND\\DTOs\\VariantAttributeValueDto.cs",
+              "RelativeDocumentMoniker": "DTOs\\VariantAttributeValueDto.cs",
+              "ToolTip": "C:\\Users\\ADMIN\\Downloads\\IMS-BACKEND AUG18TH FINAL (1)\\IMS-BACKEND\\DTOs\\VariantAttributeValueDto.cs",
+              "RelativeToolTip": "DTOs\\VariantAttributeValueDto.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAQAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-08-12T08:11:04.971Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 27,
+              "Title": "VariantAttributeValueController.cs",
+              "DocumentMoniker": "C:\\Users\\ADMIN\\Downloads\\IMS-BACKEND AUG18TH FINAL (1)\\IMS-BACKEND\\Controllers\\VariantAttributeValueController.cs",
+              "RelativeDocumentMoniker": "Controllers\\VariantAttributeValueController.cs",
+              "ToolTip": "C:\\Users\\ADMIN\\Downloads\\IMS-BACKEND AUG18TH FINAL (1)\\IMS-BACKEND\\Controllers\\VariantAttributeValueController.cs",
+              "RelativeToolTip": "Controllers\\VariantAttributeValueController.cs",
+              "ViewState": "AgIAABwAAAAAAAAAAAAQwDIAAAAJAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-08-12T07:50:53.754Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 29,
+              "Title": "ProductVariant.cs",
+              "DocumentMoniker": "C:\\Users\\ADMIN\\Downloads\\IMS-BACKEND AUG18TH FINAL (1)\\IMS-BACKEND\\Models\\ProductVariant.cs",
+              "RelativeDocumentMoniker": "Models\\ProductVariant.cs",
+              "ToolTip": "C:\\Users\\ADMIN\\Downloads\\IMS-BACKEND AUG18TH FINAL (1)\\IMS-BACKEND\\Models\\ProductVariant.cs",
+              "RelativeToolTip": "Models\\ProductVariant.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAA8AAAAgAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-08-12T07:45:10.703Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 30,
+              "Title": "StockAuditItemController.cs",
+              "DocumentMoniker": "C:\\Users\\ADMIN\\Downloads\\IMS-BACKEND AUG18TH FINAL (1)\\IMS-BACKEND\\Controllers\\StockAuditItemController.cs",
+              "RelativeDocumentMoniker": "Controllers\\StockAuditItemController.cs",
+              "ToolTip": "C:\\Users\\ADMIN\\Downloads\\IMS-BACKEND AUG18TH FINAL (1)\\IMS-BACKEND\\Controllers\\StockAuditItemController.cs",
+              "RelativeToolTip": "Controllers\\StockAuditItemController.cs",
+              "ViewState": "AgIAAB4AAAAAAAAAAAAYwEAAAAAlAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-08-11T12:21:48.893Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 36,
+              "Title": "GoodsReceiptsController.cs",
+              "DocumentMoniker": "C:\\Users\\ADMIN\\Downloads\\IMS-BACKEND AUG18TH FINAL (1)\\IMS-BACKEND\\Controllers\\GoodsReceiptsController.cs",
+              "RelativeDocumentMoniker": "Controllers\\GoodsReceiptsController.cs",
+              "ToolTip": "C:\\Users\\ADMIN\\Downloads\\IMS-BACKEND AUG18TH FINAL (1)\\IMS-BACKEND\\Controllers\\GoodsReceiptsController.cs",
+              "RelativeToolTip": "Controllers\\GoodsReceiptsController.cs",
+              "ViewState": "AgIAAFcAAAAAAAAAAAAYwHsAAAA4AAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-08-09T18:27:49.071Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 32,
+              "Title": "StockAuditController.cs",
+              "DocumentMoniker": "C:\\Users\\ADMIN\\Downloads\\IMS-BACKEND AUG18TH FINAL (1)\\IMS-BACKEND\\Controllers\\StockAuditController.cs",
+              "RelativeDocumentMoniker": "Controllers\\StockAuditController.cs",
+              "ToolTip": "C:\\Users\\ADMIN\\Downloads\\IMS-BACKEND AUG18TH FINAL (1)\\IMS-BACKEND\\Controllers\\StockAuditController.cs",
+              "RelativeToolTip": "Controllers\\StockAuditController.cs",
+              "ViewState": "AgIAADkAAAAAAAAAAAAgwN4AAAAPAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-08-09T17:33:53.048Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 31,
+              "Title": "PurchaseOrdersController.cs",
+              "DocumentMoniker": "C:\\Users\\ADMIN\\Downloads\\IMS-BACKEND AUG18TH FINAL (1)\\IMS-BACKEND\\Controllers\\PurchaseOrdersController.cs",
+              "RelativeDocumentMoniker": "Controllers\\PurchaseOrdersController.cs",
+              "ToolTip": "C:\\Users\\ADMIN\\Downloads\\IMS-BACKEND AUG18TH FINAL (1)\\IMS-BACKEND\\Controllers\\PurchaseOrdersController.cs",
+              "RelativeToolTip": "Controllers\\PurchaseOrdersController.cs",
+              "ViewState": "AgIAAEYCAAAAAAAAAAAuwFgCAAAuAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-08-09T21:12:33.52Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 33,
+              "Title": "StockAuditDto.cs",
+              "DocumentMoniker": "C:\\Users\\ADMIN\\Downloads\\IMS-BACKEND AUG18TH FINAL (1)\\IMS-BACKEND\\DTOs\\StockAuditDto.cs",
+              "RelativeDocumentMoniker": "DTOs\\StockAuditDto.cs",
+              "ToolTip": "C:\\Users\\ADMIN\\Downloads\\IMS-BACKEND AUG18TH FINAL (1)\\IMS-BACKEND\\DTOs\\StockAuditDto.cs",
+              "RelativeToolTip": "DTOs\\StockAuditDto.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAA8AAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-08-10T09:20:00.618Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 34,
+              "Title": "StockTransferController.cs",
+              "DocumentMoniker": "C:\\Users\\ADMIN\\Downloads\\IMS-BACKEND AUG18TH FINAL (1)\\IMS-BACKEND\\Controllers\\StockTransferController.cs",
+              "RelativeDocumentMoniker": "Controllers\\StockTransferController.cs",
+              "ToolTip": "C:\\Users\\ADMIN\\Downloads\\IMS-BACKEND AUG18TH FINAL (1)\\IMS-BACKEND\\Controllers\\StockTransferController.cs",
+              "RelativeToolTip": "Controllers\\StockTransferController.cs",
+              "ViewState": "AgIAAEkAAAAAAAAAAAAcwEoAAAAzAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-08-10T07:01:42.276Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 37,
+              "Title": "GoodsReceiptResponseDto.cs",
+              "DocumentMoniker": "C:\\Users\\ADMIN\\Downloads\\IMS-BACKEND AUG18TH FINAL (1)\\IMS-BACKEND\\DTOs\\GoodsReceiptResponseDto.cs",
+              "RelativeDocumentMoniker": "DTOs\\GoodsReceiptResponseDto.cs",
+              "ToolTip": "C:\\Users\\ADMIN\\Downloads\\IMS-BACKEND AUG18TH FINAL (1)\\IMS-BACKEND\\DTOs\\GoodsReceiptResponseDto.cs",
+              "RelativeToolTip": "DTOs\\GoodsReceiptResponseDto.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABcAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-08-10T06:41:20.644Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 35,
+              "Title": "CustomersController.cs",
+              "DocumentMoniker": "C:\\Users\\ADMIN\\Downloads\\IMS-BACKEND AUG18TH FINAL (1)\\IMS-BACKEND\\Controllers\\CustomersController.cs",
+              "RelativeDocumentMoniker": "Controllers\\CustomersController.cs",
+              "ToolTip": "C:\\Users\\ADMIN\\Downloads\\IMS-BACKEND AUG18TH FINAL (1)\\IMS-BACKEND\\Controllers\\CustomersController.cs",
+              "RelativeToolTip": "Controllers\\CustomersController.cs",
+              "ViewState": "AgIAAK0CAAAAAAAAAAAmwMMCAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-08-09T18:12:43.638Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 38,
+              "Title": "PurchaseReturnItem.cs",
+              "DocumentMoniker": "C:\\Users\\ADMIN\\Downloads\\IMS-BACKEND AUG18TH FINAL (1)\\IMS-BACKEND\\Models\\PurchaseReturnItem.cs",
+              "RelativeDocumentMoniker": "Models\\PurchaseReturnItem.cs",
+              "ToolTip": "C:\\Users\\ADMIN\\Downloads\\IMS-BACKEND AUG18TH FINAL (1)\\IMS-BACKEND\\Models\\PurchaseReturnItem.cs",
+              "RelativeToolTip": "Models\\PurchaseReturnItem.cs",
+              "ViewState": "AgIAABAAAAAAAAAAAAAUwCoAAAAeAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-08-09T21:28:12.19Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 39,
+              "Title": "SuppliersController.cs",
+              "DocumentMoniker": "C:\\Users\\ADMIN\\Downloads\\IMS-BACKEND AUG18TH FINAL (1)\\IMS-BACKEND\\Controllers\\SuppliersController.cs",
+              "RelativeDocumentMoniker": "Controllers\\SuppliersController.cs",
+              "ToolTip": "C:\\Users\\ADMIN\\Downloads\\IMS-BACKEND AUG18TH FINAL (1)\\IMS-BACKEND\\Controllers\\SuppliersController.cs",
+              "RelativeToolTip": "Controllers\\SuppliersController.cs",
+              "ViewState": "AgIAAG0BAAAAAAAAAAAowIoBAAAbAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-08-10T06:15:41.157Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 40,
+              "Title": "VerifyEmailOtpDto.cs",
+              "DocumentMoniker": "C:\\Users\\ADMIN\\Downloads\\IMS-BACKEND AUG18TH FINAL (1)\\IMS-BACKEND\\DTOs\\VerifyEmailOtpDto.cs",
+              "RelativeDocumentMoniker": "DTOs\\VerifyEmailOtpDto.cs",
+              "ToolTip": "C:\\Users\\ADMIN\\Downloads\\IMS-BACKEND AUG18TH FINAL (1)\\IMS-BACKEND\\DTOs\\VerifyEmailOtpDto.cs",
+              "RelativeToolTip": "DTOs\\VerifyEmailOtpDto.cs",
+              "ViewState": "AgIAAAMAAAAAAAAAAAAAAAgAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-08-09T21:09:41.748Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 41,
+              "Title": "PurchaseReturn.cs",
+              "DocumentMoniker": "C:\\Users\\ADMIN\\Downloads\\IMS-BACKEND AUG18TH FINAL (1)\\IMS-BACKEND\\Models\\PurchaseReturn.cs",
+              "RelativeDocumentMoniker": "Models\\PurchaseReturn.cs",
+              "ToolTip": "C:\\Users\\ADMIN\\Downloads\\IMS-BACKEND AUG18TH FINAL (1)\\IMS-BACKEND\\Models\\PurchaseReturn.cs",
+              "RelativeToolTip": "Models\\PurchaseReturn.cs",
+              "ViewState": "AgIAABQAAAAAAAAAAAAUwCcAAAA5AAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-08-09T21:28:02.324Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 42,
+              "Title": "InvoiceItem.cs",
+              "DocumentMoniker": "C:\\Users\\ADMIN\\Downloads\\IMS-BACKEND AUG18TH FINAL (1)\\IMS-BACKEND\\Models\\InvoiceItem.cs",
+              "RelativeDocumentMoniker": "Models\\InvoiceItem.cs",
+              "ToolTip": "C:\\Users\\ADMIN\\Downloads\\IMS-BACKEND AUG18TH FINAL (1)\\IMS-BACKEND\\Models\\InvoiceItem.cs",
+              "RelativeToolTip": "Models\\InvoiceItem.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAgwCcAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-08-09T21:06:39.55Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 43,
+              "Title": "PurchaseIndentItem.cs",
+              "DocumentMoniker": "C:\\Users\\ADMIN\\Downloads\\IMS-BACKEND AUG18TH FINAL (1)\\IMS-BACKEND\\Models\\PurchaseIndentItem.cs",
+              "RelativeDocumentMoniker": "Models\\PurchaseIndentItem.cs",
+              "ToolTip": "C:\\Users\\ADMIN\\Downloads\\IMS-BACKEND AUG18TH FINAL (1)\\IMS-BACKEND\\Models\\PurchaseIndentItem.cs",
+              "RelativeToolTip": "Models\\PurchaseIndentItem.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAMAAAAbAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-08-09T21:01:30.113Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 44,
+              "Title": "IMSBackend.csproj.lscache",
+              "DocumentMoniker": "C:\\Users\\ADMIN\\Downloads\\IMS-BACKEND AUG18TH FINAL (1)\\IMS-BACKEND\\IMSBackend.csproj.lscache",
+              "RelativeDocumentMoniker": "IMSBackend.csproj.lscache",
+              "ToolTip": "C:\\Users\\ADMIN\\Downloads\\IMS-BACKEND AUG18TH FINAL (1)\\IMS-BACKEND\\IMSBackend.csproj.lscache",
+              "RelativeToolTip": "IMSBackend.csproj.lscache",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001001|",
+              "WhenOpened": "2026-08-09T19:15:57.201Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 45,
+              "Title": "AppDbContext.cs",
+              "DocumentMoniker": "C:\\Users\\ADMIN\\Downloads\\IMS-BACKEND AUG18TH FINAL (1)\\IMS-BACKEND\\Data\\AppDbContext.cs",
+              "RelativeDocumentMoniker": "Data\\AppDbContext.cs",
+              "ToolTip": "C:\\Users\\ADMIN\\Downloads\\IMS-BACKEND AUG18TH FINAL (1)\\IMS-BACKEND\\Data\\AppDbContext.cs",
+              "RelativeToolTip": "Data\\AppDbContext.cs",
+              "ViewState": "AgIAACoCAAAAAAAAAAAwwGgCAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-08-09T18:08:52.528Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 46,
+              "Title": "RefreshToken.cs",
+              "DocumentMoniker": "C:\\Users\\ADMIN\\Downloads\\IMS-BACKEND AUG18TH FINAL (1)\\IMS-BACKEND\\Models\\RefreshToken.cs",
+              "RelativeDocumentMoniker": "Models\\RefreshToken.cs",
+              "ToolTip": "C:\\Users\\ADMIN\\Downloads\\IMS-BACKEND AUG18TH FINAL (1)\\IMS-BACKEND\\Models\\RefreshToken.cs",
+              "RelativeToolTip": "Models\\RefreshToken.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAgAAAANAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-08-09T18:02:59.475Z"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

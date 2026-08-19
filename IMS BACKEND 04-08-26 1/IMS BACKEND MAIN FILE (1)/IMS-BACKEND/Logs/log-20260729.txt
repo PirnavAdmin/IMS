@@ -1,7 +1,0 @@
-2026-07-29 21:02:34.349 +05:30 [INF] Refresh Token Cleanup Service Started.
-2026-07-29 21:02:34.515 +05:30 [INF] IMS Backend started successfully. Swagger: http://localhost:5237/swagger
-2026-07-29 21:02:36.527 +05:30 [INF] GET /swagger/index.html => 200 (84 ms)
-2026-07-29 21:02:37.067 +05:30 [INF] GET /swagger/v1/swagger.json => 200 (214 ms)
-2026-07-29 21:03:27.472 +05:30 [INF] POST /api/auth/login => 200 (1622 ms)
-2026-07-29 21:03:55.317 +05:30 [INF] JWT Valid. User: elugam Rithvik
-2026-07-29 21:03:55.625 +05:30 [INF] GET /api/products => 200 (424 ms)

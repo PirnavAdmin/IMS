@@ -1,0 +1,43 @@
+2026-08-07 09:47:24.658 +05:30 [INF] Refresh Token Cleanup Service Started.
+2026-08-07 09:47:25.130 +05:30 [INF] IMS Backend started successfully. Swagger: http://localhost:5237/swagger
+2026-08-07 09:47:27.341 +05:30 [INF] GET /swagger/index.html => 200 (154 ms)
+2026-08-07 09:47:27.852 +05:30 [INF] GET /swagger/v1/swagger.json => 200 (177 ms)
+2026-08-07 09:48:07.261 +05:30 [WRN] The query uses the 'First'/'FirstOrDefault' operator without 'OrderBy' and filter operators. This may lead to unpredictable results.
+2026-08-07 09:48:08.157 +05:30 [INF] POST /api/auth/login => 200 (5473 ms)
+2026-08-07 09:48:50.128 +05:30 [INF] JWT Valid. User: SK
+2026-08-07 09:48:50.423 +05:30 [INF] GET /api/GoodsReceipts => 200 (426 ms)
+2026-08-07 10:13:25.380 +05:30 [INF] Refresh Token Cleanup Service Started.
+2026-08-07 10:13:25.838 +05:30 [INF] IMS Backend started successfully. Swagger: http://localhost:5237/swagger
+2026-08-07 10:31:24.077 +05:30 [INF] Refresh Token Cleanup Service Started.
+2026-08-07 10:31:24.361 +05:30 [INF] IMS Backend started successfully. Swagger: http://localhost:5237/swagger
+2026-08-07 10:31:43.088 +05:30 [INF] GET /swagger/index.html => 200 (149 ms)
+2026-08-07 10:31:43.497 +05:30 [INF] GET /swagger/v1/swagger.json => 200 (269 ms)
+2026-08-07 10:32:12.574 +05:30 [WRN] The query uses the 'First'/'FirstOrDefault' operator without 'OrderBy' and filter operators. This may lead to unpredictable results.
+2026-08-07 10:32:13.547 +05:30 [INF] POST /api/auth/login => 200 (2325 ms)
+2026-08-07 10:33:13.956 +05:30 [INF] JWT Valid. User: SK
+2026-08-07 10:33:14.168 +05:30 [INF] GET /api/GoodsReceipts => 200 (384 ms)
+2026-08-07 10:34:52.367 +05:30 [INF] JWT Valid. User: SK
+2026-08-07 10:34:52.445 +05:30 [INF] GET /api/GoodsReceipts/1/return-items => 404 (86 ms)
+2026-08-07 10:35:15.615 +05:30 [INF] JWT Valid. User: SK
+2026-08-07 10:35:15.621 +05:30 [INF] GET /api/GoodsReceipts/1/return-items => 404 (9 ms)
+2026-08-07 10:39:18.551 +05:30 [INF] Refresh Token Cleanup Service Started.
+2026-08-07 10:39:18.969 +05:30 [INF] IMS Backend started successfully. Swagger: http://localhost:5237/swagger
+2026-08-07 10:39:19.167 +05:30 [INF] GET /swagger/index.html => 200 (159 ms)
+2026-08-07 10:39:19.234 +05:30 [INF] GET /swagger => 301 (0 ms)
+2026-08-07 10:39:19.324 +05:30 [INF] GET /swagger/index.html => 200 (3 ms)
+2026-08-07 10:39:19.429 +05:30 [INF] GET /swagger/swagger-ui.css => 200 (54 ms)
+2026-08-07 10:39:19.446 +05:30 [INF] GET /swagger/swagger-ui-standalone-preset.js => 200 (61 ms)
+2026-08-07 10:39:19.515 +05:30 [INF] GET /swagger/swagger-ui-bundle.js => 200 (129 ms)
+2026-08-07 10:39:20.036 +05:30 [INF] GET /swagger/favicon-32x32.png => 200 (0 ms)
+2026-08-07 10:39:20.075 +05:30 [INF] GET /swagger/v1/swagger.json => 200 (405 ms)
+2026-08-07 10:39:20.292 +05:30 [INF] GET /swagger/v1/swagger.json => 200 (293 ms)
+2026-08-07 10:39:35.596 +05:30 [INF] Refresh Token Cleanup Service Started.
+2026-08-07 10:39:35.814 +05:30 [INF] IMS Backend started successfully. Swagger: http://localhost:5237/swagger
+2026-08-07 10:39:36.244 +05:30 [INF] GET /swagger/index.html => 200 (145 ms)
+2026-08-07 10:39:36.689 +05:30 [INF] GET /swagger/v1/swagger.json => 200 (306 ms)
+2026-08-07 10:40:07.872 +05:30 [WRN] The query uses the 'First'/'FirstOrDefault' operator without 'OrderBy' and filter operators. This may lead to unpredictable results.
+2026-08-07 10:40:08.740 +05:30 [INF] POST /api/auth/login => 200 (2236 ms)
+2026-08-07 10:41:09.629 +05:30 [INF] JWT Valid. User: SK
+2026-08-07 10:41:09.843 +05:30 [INF] GET /api/GoodsReceipts => 200 (362 ms)
+2026-08-07 10:41:20.582 +05:30 [INF] JWT Valid. User: SK
+2026-08-07 10:41:20.674 +05:30 [INF] GET /api/GoodsReceipts/1 => 200 (99 ms)
