@@ -1,0 +1,1098 @@
+/* Purchase Indent Document Styles - Formal Corporate Layout */
+.purchase-indent-document {
+  --indent-primary: #059669;
+  --indent-primary-dark: #047857;
+  --indent-primary-soft: #ecfdf5;
+  --indent-ink: #0f172a;
+  --indent-text: #334155;
+  --indent-muted: #64748b;
+  --indent-border: #cbd5e1;
+  --indent-border-light: #e2e8f0;
+  --indent-surface: #f8fafc;
+  --indent-white: #ffffff;
+
+  width: 100%;
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 24px 28px;
+  background: var(--indent-white);
+  color: var(--indent-text);
+  border: 1px solid var(--indent-border);
+  border-radius: 8px;
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.05);
+  font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  font-size: 11.5px;
+  line-height: 1.45;
+  box-sizing: border-box;
+}
+
+.purchase-indent-document *,
+.purchase-indent-document *::before,
+.purchase-indent-document *::after {
+  box-sizing: border-box;
+}
+
+.purchase-indent-document p,
+.purchase-indent-document h1,
+.purchase-indent-document h2,
+.purchase-indent-document h3,
+.purchase-indent-document ol {
+  margin: 0;
+}
+
+/* 1. Header */
+.purchase-indent-document .invoice-document__header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 20px;
+  padding-bottom: 14px;
+  border-bottom: 2px solid var(--indent-primary-dark);
+}
+
+.purchase-indent-document .invoice-document__brand {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-width: 0;
+  flex: 1;
+}
+
+.purchase-indent-document .invoice-document__logo {
+  width: 52px;
+  height: 52px;
+  flex: 0 0 52px;
+  border: 1px solid var(--indent-border-light);
+  border-radius: 8px;
+  object-fit: contain;
+  background: #ffffff;
+}
+
+.purchase-indent-document .invoice-document__logo--initials {
+  display: grid;
+  place-items: center;
+  border-color: var(--indent-primary-dark);
+  background: var(--indent-primary-dark);
+  color: #ffffff;
+  font-size: 18px;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+}
+
+.purchase-indent-document .invoice-document__company-details {
+  min-width: 0;
+}
+
+.purchase-indent-document .invoice-document__company-details h1 {
+  margin: 0 0 3px 0;
+  color: var(--indent-ink);
+  font-size: 20px;
+  font-weight: 800;
+  line-height: 1.2;
+  letter-spacing: 0.02em;
+}
+
+.purchase-indent-document .invoice-document__company-details p {
+  margin: 0 0 3px 0;
+  color: var(--indent-muted);
+  font-size: 11px;
+  line-height: 1.35;
+}
+
+.purchase-indent-document .invoice-document__company-contact {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 14px;
+  margin-top: 3px;
+  font-size: 10.5px;
+}
+
+.purchase-indent-document .invoice-document__company-contact span {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  color: var(--indent-text);
+}
+
+.purchase-indent-document .invoice-document__company-contact strong {
+  color: var(--indent-ink);
+  font-weight: 650;
+}
+
+.purchase-indent-document .invoice-document__multiline {
+  white-space: pre-line;
+  overflow-wrap: break-word;
+}
+
+.purchase-indent-document .invoice-document__title-block {
+  text-align: right;
+  flex-shrink: 0;
+  margin-left: auto;
+}
+
+.purchase-indent-document .invoice-document__eyebrow {
+  margin: 0 0 3px 0;
+  color: var(--indent-muted);
+  font-size: 8.5px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.purchase-indent-document .invoice-document__title-block h2 {
+  margin: 0 0 6px 0;
+  color: var(--indent-ink);
+  font-size: 20px;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  line-height: 1.15;
+  white-space: nowrap;
+}
+
+.purchase-indent-document .invoice-document__status {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 12px;
+  border: 1px solid var(--indent-border-light);
+  border-radius: 4px;
+  background: var(--indent-surface);
+  color: var(--indent-text);
+  font-size: 9.5px;
+  font-weight: 750;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.purchase-indent-document .invoice-document__status--paid {
+  border-color: #86efac;
+  background: #ecfdf5;
+  color: #15803d;
+}
+
+.purchase-indent-document .invoice-document__status--partially-paid {
+  border-color: #fed7aa;
+  background: #fff7ed;
+  color: #c2410c;
+}
+
+.purchase-indent-document .invoice-document__status--unpaid {
+  border-color: #fecaca;
+  background: #fef2f2;
+  color: #dc2626;
+}
+
+/* 2. Metadata Grid (Indent #, Request Date, Required Date, Priority) */
+.purchase-indent-document .invoice-document__meta {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  margin: 14px 0;
+  border: 1px solid var(--indent-border);
+  border-radius: 6px;
+  background: var(--indent-surface);
+  overflow: hidden;
+}
+
+.purchase-indent-document .invoice-document__meta > div {
+  min-width: 0;
+  padding: 8px 14px;
+  border-right: 1px solid var(--indent-border-light);
+}
+
+.purchase-indent-document .invoice-document__meta > div:last-child {
+  border-right: none;
+}
+
+.purchase-indent-document .invoice-document__meta span {
+  display: block;
+  margin-bottom: 2px;
+  color: var(--indent-muted);
+  font-size: 8.5px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.purchase-indent-document .invoice-document__meta strong {
+  display: block;
+  color: var(--indent-ink);
+  font-size: 11.5px;
+  font-weight: 750;
+  overflow-wrap: anywhere;
+}
+
+/* 3. Addresses Section (Supplier Details & Indent Information) */
+.purchase-indent-document .invoice-document__addresses {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  margin-bottom: 14px;
+}
+
+.purchase-indent-document .invoice-document__address-block {
+  min-width: 0;
+  padding: 10px 14px;
+  border: 1px solid var(--indent-border);
+  border-radius: 6px;
+  background: #ffffff;
+}
+
+.purchase-indent-document .invoice-document__address-block h2 {
+  margin: 0 0 8px 0;
+  padding-bottom: 5px;
+  border-bottom: 1px solid var(--indent-border-light);
+  color: var(--indent-ink);
+  font-size: 10.5px;
+  font-weight: 750;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.purchase-indent-document .invoice-document__detail-list {
+  display: grid;
+  gap: 5px;
+}
+
+.purchase-indent-document .invoice-document__detail-row {
+  display: flex;
+  justify-content: flex-start;
+  align-items: baseline;
+  gap: 8px;
+  font-size: 10.5px;
+  line-height: 1.4;
+}
+
+.purchase-indent-document .invoice-document__detail-label {
+  color: var(--indent-muted);
+  font-size: 10.5px;
+  font-weight: 600;
+  flex-shrink: 0;
+  width: 95px;
+  text-align: left;
+}
+
+.purchase-indent-document .invoice-document__detail-value {
+  color: var(--indent-ink);
+  font-weight: 600;
+  text-align: left;
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: break-word;
+  word-break: break-word;
+}
+
+.purchase-indent-document .invoice-document__empty-text {
+  margin: 0;
+  color: var(--indent-muted);
+  font-style: italic;
+  font-size: 10.5px;
+}
+
+/* 4. Items Table */
+.purchase-indent-document .invoice-document__items-wrap {
+  margin-bottom: 14px;
+  border: 1px solid var(--indent-border);
+  border-radius: 6px;
+  overflow-x: auto;
+  background: var(--indent-white);
+}
+
+.purchase-indent-document .invoice-document__items {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 10.5px;
+  line-height: 1.4;
+  table-layout: fixed;
+}
+
+.purchase-indent-document .purchase-indent-document__col-serial {
+  width: 6% !important;
+}
+
+.purchase-indent-document .purchase-indent-document__col-product {
+  width: 27% !important;
+}
+
+.purchase-indent-document .purchase-indent-document__col-sku {
+  width: 12% !important;
+}
+
+.purchase-indent-document .purchase-indent-document__col-stock {
+  width: 10% !important;
+}
+
+.purchase-indent-document .purchase-indent-document__col-quantity {
+  width: 9% !important;
+}
+
+.purchase-indent-document .purchase-indent-document__col-unit {
+  width: 7% !important;
+}
+
+.purchase-indent-document .purchase-indent-document__col-rate {
+  width: 11% !important;
+}
+
+.purchase-indent-document .purchase-indent-document__col-amount {
+  width: 13% !important;
+}
+
+.purchase-indent-document .purchase-indent-document__col-date {
+  width: 10% !important;
+}
+
+.purchase-indent-document .invoice-document__items th {
+  padding: 7px 7px;
+  background: #f1f5f9;
+  color: var(--indent-text);
+  font-size: 9px;
+  font-weight: 750;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  text-align: left;
+  border-bottom: 1px solid var(--indent-border);
+  white-space: nowrap;
+}
+
+.purchase-indent-document .invoice-document__items td {
+  padding: 7px 7px;
+  border-bottom: 1px solid var(--indent-border-light);
+  color: var(--indent-ink);
+  vertical-align: top;
+  word-break: break-word;
+}
+
+.purchase-indent-document .invoice-document__items tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.purchase-indent-document .invoice-document__items tbody tr:nth-child(even) {
+  background: #fcfcfd;
+}
+
+.purchase-indent-document .invoice-document__center {
+  text-align: center;
+}
+
+.purchase-indent-document .invoice-document__numeric {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.purchase-indent-document .invoice-document__product-name {
+  font-weight: 600;
+  color: var(--indent-ink);
+  word-break: break-word;
+}
+
+.purchase-indent-document .purchase-indent-document__item-note {
+  display: block;
+  margin-top: 2px;
+  color: var(--indent-muted);
+  font-size: 9px;
+  line-height: 1.3;
+}
+
+.purchase-indent-document .purchase-indent-document__stock-zero {
+  color: #dc2626;
+  font-weight: 600;
+}
+
+.purchase-indent-document .invoice-document__line-total {
+  font-weight: 700;
+  color: var(--indent-ink);
+}
+
+/* 5. Closing / Requisition Summary & Financial Summary */
+.purchase-indent-document .invoice-document__closing {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+  margin-bottom: 14px;
+}
+
+.purchase-indent-document .invoice-document__payment-overview,
+.purchase-indent-document .invoice-document__summary {
+  min-width: 0;
+  padding: 10px 14px;
+  border: 1px solid var(--indent-border);
+  border-radius: 6px;
+  background: var(--indent-surface);
+}
+
+.purchase-indent-document .invoice-document__payment-overview h2,
+.purchase-indent-document .invoice-document__summary h2 {
+  margin: 0 0 8px 0;
+  padding-bottom: 5px;
+  border-bottom: 1px solid var(--indent-border-light);
+  color: var(--indent-ink);
+  font-size: 10.5px;
+  font-weight: 750;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.purchase-indent-document .invoice-document__payment-cards {
+  display: flex;
+  gap: 20px;
+}
+
+.purchase-indent-document .invoice-document__payment-cards > div {
+  padding-right: 20px;
+  border-right: 1px solid var(--indent-border-light);
+}
+
+.purchase-indent-document .invoice-document__payment-cards > div:last-child {
+  border-right: none;
+  padding-right: 0;
+}
+
+.purchase-indent-document .invoice-document__payment-cards span {
+  display: block;
+  margin-bottom: 2px;
+  color: var(--indent-muted);
+  font-size: 8.5px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.purchase-indent-document .invoice-document__payment-cards strong {
+  display: block;
+  color: var(--indent-ink);
+  font-size: 14px;
+  font-weight: 800;
+}
+
+.purchase-indent-document .invoice-document__summary-inner {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 10px;
+  padding-top: 2px;
+}
+
+.purchase-indent-document .invoice-document__summary-label {
+  color: var(--indent-text);
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.purchase-indent-document .invoice-document__summary-value {
+  color: var(--indent-primary-dark);
+  font-size: 15px;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+
+/* 6. Approval Activity */
+.purchase-indent-document .purchase-indent-document__approval {
+  margin-bottom: 14px;
+  padding: 10px 14px;
+  border: 1px solid var(--indent-border);
+  border-radius: 6px;
+  background: #ffffff;
+}
+
+.purchase-indent-document .purchase-indent-document__approval h2 {
+  margin: 0 0 8px 0;
+  padding-bottom: 5px;
+  border-bottom: 1px solid var(--indent-border-light);
+  color: var(--indent-ink);
+  font-size: 10.5px;
+  font-weight: 750;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.purchase-indent-document .purchase-indent-document__approval-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+  gap: 10px;
+}
+
+.purchase-indent-document .purchase-indent-document__approval-grid > div {
+  padding: 6px 10px;
+  background: var(--indent-surface);
+  border: 1px solid var(--indent-border-light);
+  border-radius: 4px;
+}
+
+.purchase-indent-document .purchase-indent-document__approval-grid span {
+  display: block;
+  margin-bottom: 2px;
+  color: var(--indent-muted);
+  font-size: 8px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.purchase-indent-document .purchase-indent-document__approval-grid strong {
+  display: block;
+  color: var(--indent-ink);
+  font-size: 10.5px;
+  font-weight: 700;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.purchase-indent-document .purchase-indent-document__approval-grid small {
+  display: block;
+  margin-top: 2px;
+  color: var(--indent-muted);
+  font-size: 9px;
+}
+
+/* 7. Footer (Notes & Terms + Signature) */
+.purchase-indent-document .invoice-document__footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 20px;
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 1px solid var(--indent-border);
+}
+
+.purchase-indent-document .invoice-document__terms {
+  flex: 1;
+  min-width: 0;
+  padding: 8px 12px;
+  background: var(--indent-surface);
+  border: 1px solid var(--indent-border-light);
+  border-radius: 6px;
+}
+
+.purchase-indent-document .invoice-document__terms h2 {
+  margin: 0 0 4px 0;
+  color: var(--indent-ink);
+  font-size: 10px;
+  font-weight: 750;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.purchase-indent-document .invoice-document__terms p {
+  margin: 0 0 2px 0;
+  color: var(--indent-text);
+  font-size: 10.5px;
+  line-height: 1.4;
+}
+
+.purchase-indent-document .invoice-document__terms ol {
+  margin: 0;
+  padding-left: 14px;
+  color: var(--indent-text);
+  font-size: 9.5px;
+  line-height: 1.4;
+}
+
+.purchase-indent-document .invoice-document__signature {
+  flex: 0 0 200px;
+  text-align: right;
+}
+
+.purchase-indent-document .invoice-document__signature img {
+  max-height: 40px;
+  margin-bottom: 4px;
+}
+
+.purchase-indent-document .invoice-document__signature-space {
+  display: block;
+  height: 36px;
+}
+
+.purchase-indent-document .invoice-document__signature-line {
+  display: block;
+  width: 140px;
+  margin-left: auto;
+  margin-bottom: 4px;
+  border-top: 1.5px solid var(--indent-ink);
+}
+
+.purchase-indent-document .invoice-document__signature strong {
+  display: block;
+  color: var(--indent-ink);
+  font-size: 10.5px;
+  font-weight: 750;
+}
+
+.purchase-indent-document .invoice-document__signature small {
+  display: block;
+  margin-top: 2px;
+  color: var(--indent-muted);
+  font-size: 9.5px;
+}
+
+/* Responsive adjustments for mobile screen view ONLY */
+@media screen and (max-width: 768px) {
+  .purchase-indent-document .invoice-document__meta {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .purchase-indent-document .invoice-document__meta > div:nth-child(2) {
+    border-right: none;
+  }
+
+  .purchase-indent-document .invoice-document__meta > div:nth-child(1),
+  .purchase-indent-document .invoice-document__meta > div:nth-child(2) {
+    border-bottom: 1px solid var(--indent-border-light);
+  }
+
+  .purchase-indent-document .invoice-document__addresses {
+    grid-template-columns: 1fr;
+  }
+
+  .purchase-indent-document .invoice-document__closing {
+    grid-template-columns: 1fr;
+  }
+
+  .purchase-indent-document .invoice-document__footer {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 14px;
+  }
+
+  .purchase-indent-document .invoice-document__signature {
+    text-align: left;
+  }
+
+  .purchase-indent-document .invoice-document__signature-line {
+    margin-left: 0;
+  }
+}
+
+/* ==========================================================================
+   A4 Standard Print Optimization (@media print and @page)
+   margin: 0 suppresses browser date, time, title, and URL
+   ========================================================================== */
+@page {
+  size: A4 portrait;
+  margin: 0;
+}
+
+@media print {
+  * {
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+    color-adjust: exact !important;
+  }
+
+  html,
+  body {
+    width: 100% !important;
+    height: auto !important;
+    min-height: 0 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    overflow: visible !important;
+    background: #ffffff !important;
+  }
+
+  body.invoice-print-active > :not(.invoice-document--print-root) {
+    display: none !important;
+  }
+
+  body.invoice-print-active :where(
+    aside,
+    nav,
+    button,
+    input,
+    select,
+    textarea,
+    .sidebar,
+    .layout__sidebar,
+    .app-sidebar,
+    .header,
+    .layout__header,
+    .app-header,
+    .navigation,
+    .pagination,
+    .search-input-container,
+    .modal-overlay,
+    .form-modal-overlay,
+    .backdrop
+  ) {
+    display: none !important;
+  }
+
+  .purchase-indent-document,
+  .invoice-document--print-root.purchase-indent-document {
+    position: static !important;
+    inset: auto !important;
+    z-index: auto !important;
+    display: block !important;
+    width: 100% !important;
+    max-width: 186mm !important;
+    margin: 0 auto !important;
+    padding: 10mm 0 !important;
+    border: none !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    color: #0f172a !important;
+    background: #ffffff !important;
+    font-size: 8.5px !important;
+    line-height: 1.35 !important;
+    box-sizing: border-box !important;
+  }
+
+  /* 1. Print Header */
+  .purchase-indent-document .invoice-document__header {
+    display: flex !important;
+    flex-direction: row !important;
+    justify-content: space-between !important;
+    align-items: flex-start !important;
+    gap: 16px !important;
+    padding-bottom: 7px !important;
+    border-bottom: 2px solid #047857 !important;
+    margin-bottom: 6px !important;
+  }
+
+  .purchase-indent-document .invoice-document__brand {
+    display: flex !important;
+    align-items: flex-start !important;
+    gap: 10px !important;
+    flex: 1 1 auto !important;
+  }
+
+  .purchase-indent-document .invoice-document__logo {
+    width: 40px !important;
+    height: 40px !important;
+    flex: 0 0 40px !important;
+    border-radius: 6px !important;
+    border: 1px solid #cbd5e1 !important;
+  }
+
+  .purchase-indent-document .invoice-document__company-details h1 {
+    font-size: 16px !important;
+    margin-bottom: 2px !important;
+    color: #0f172a !important;
+    font-weight: 800 !important;
+    letter-spacing: 0.02em !important;
+  }
+
+  .purchase-indent-document .invoice-document__company-details p {
+    font-size: 8.5px !important;
+    margin-bottom: 2px !important;
+    color: #475569 !important;
+  }
+
+  .purchase-indent-document .invoice-document__company-contact {
+    gap: 2px 12px !important;
+    font-size: 8.5px !important;
+    margin-top: 2px !important;
+  }
+
+  .purchase-indent-document .invoice-document__title-block {
+    text-align: right !important;
+    display: block !important;
+    margin-left: auto !important;
+    flex-shrink: 0 !important;
+  }
+
+  .purchase-indent-document .invoice-document__eyebrow {
+    font-size: 7.5px !important;
+    margin-bottom: 2px !important;
+    color: #64748b !important;
+  }
+
+  .purchase-indent-document .invoice-document__title-block h2 {
+    font-size: 16px !important;
+    margin-bottom: 3px !important;
+    color: #0f172a !important;
+    font-weight: 800 !important;
+  }
+
+  .purchase-indent-document .invoice-document__status {
+    padding: 2px 7px !important;
+    font-size: 7.5px !important;
+    border-radius: 3px !important;
+  }
+
+  /* 2. Print Metadata Grid: strictly 4 columns in 1 single row */
+  .purchase-indent-document .invoice-document__meta {
+    display: grid !important;
+    grid-template-columns: repeat(4, 1fr) !important;
+    margin: 5px 0 !important;
+    border: 1px solid #cbd5e1 !important;
+    border-radius: 5px !important;
+    background: #f8fafc !important;
+    break-inside: avoid !important;
+    page-break-inside: avoid !important;
+  }
+
+  .purchase-indent-document .invoice-document__meta > div {
+    padding: 5px 8px !important;
+    border-right: 1px solid #cbd5e1 !important;
+    border-bottom: none !important;
+  }
+
+  .purchase-indent-document .invoice-document__meta > div:last-child {
+    border-right: none !important;
+  }
+
+  .purchase-indent-document .invoice-document__meta span {
+    font-size: 7px !important;
+    margin-bottom: 1px !important;
+    color: #64748b !important;
+  }
+
+  .purchase-indent-document .invoice-document__meta strong {
+    font-size: 9.5px !important;
+    color: #0f172a !important;
+  }
+
+  /* 3. Print Addresses: strictly 2 columns side-by-side */
+  .purchase-indent-document .invoice-document__addresses {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 8px !important;
+    margin-bottom: 5px !important;
+    break-inside: avoid !important;
+    page-break-inside: avoid !important;
+  }
+
+  .purchase-indent-document .invoice-document__address-block {
+    padding: 6px 9px !important;
+    border: 1px solid #cbd5e1 !important;
+    border-radius: 5px !important;
+    background: #ffffff !important;
+  }
+
+  .purchase-indent-document .invoice-document__address-block h2 {
+    font-size: 8.5px !important;
+    margin-bottom: 4px !important;
+    padding-bottom: 2px !important;
+    border-bottom: 1px solid #e2e8f0 !important;
+    color: #0f172a !important;
+  }
+
+  .purchase-indent-document .invoice-document__detail-list {
+    gap: 2.5px !important;
+  }
+
+  .purchase-indent-document .invoice-document__detail-row {
+    font-size: 8px !important;
+    line-height: 1.3 !important;
+    gap: 6px !important;
+  }
+
+  .purchase-indent-document .invoice-document__detail-label {
+    font-size: 8px !important;
+    width: 75px !important;
+    color: #64748b !important;
+  }
+
+  .purchase-indent-document .invoice-document__detail-value {
+    font-size: 8px !important;
+    color: #0f172a !important;
+  }
+
+  /* 4. Print Items Table: NO scrollbars, clean cell padding, no text cut */
+  .purchase-indent-document .invoice-document__items-wrap {
+    margin-bottom: 5px !important;
+    border: 1px solid #cbd5e1 !important;
+    border-radius: 5px !important;
+    overflow: visible !important;
+    overflow-x: visible !important;
+  }
+
+  .purchase-indent-document .invoice-document__items,
+  .purchase-indent-document .purchase-indent-document__items {
+    width: 100% !important;
+    min-width: 0 !important;
+    table-layout: fixed !important;
+    font-size: 8px !important;
+  }
+
+  .purchase-indent-document .invoice-document__items th {
+    padding: 4px 4px !important;
+    font-size: 7.5px !important;
+    background: #f1f5f9 !important;
+    color: #334155 !important;
+    border-bottom: 1px solid #cbd5e1 !important;
+  }
+
+  .purchase-indent-document .invoice-document__items td {
+    padding: 4px 4px !important;
+    font-size: 8px !important;
+    color: #0f172a !important;
+    border-bottom: 1px solid #e2e8f0 !important;
+  }
+
+  .purchase-indent-document .purchase-indent-document__item-note {
+    font-size: 7px !important;
+    margin-top: 1px !important;
+    color: #64748b !important;
+  }
+
+  .purchase-indent-document .purchase-indent-document__stock-zero {
+    color: #334155 !important;
+    font-weight: 600 !important;
+  }
+
+  /* 5. Print Closing: Requisition Summary & Financial Summary strictly side-by-side */
+  .purchase-indent-document .invoice-document__closing {
+    display: grid !important;
+    grid-template-columns: 1fr 1fr !important;
+    gap: 8px !important;
+    margin: 5px 0 !important;
+    break-inside: avoid !important;
+    page-break-inside: avoid !important;
+  }
+
+  .purchase-indent-document .invoice-document__payment-overview,
+  .purchase-indent-document .invoice-document__summary {
+    padding: 5px 9px !important;
+    border: 1px solid #cbd5e1 !important;
+    border-radius: 5px !important;
+    background: #f8fafc !important;
+  }
+
+  .purchase-indent-document .invoice-document__payment-overview h2,
+  .purchase-indent-document .invoice-document__summary h2 {
+    font-size: 8px !important;
+    margin-bottom: 3px !important;
+    padding-bottom: 2px !important;
+    border-bottom: 1px solid #e2e8f0 !important;
+  }
+
+  .purchase-indent-document .invoice-document__payment-cards {
+    gap: 14px !important;
+  }
+
+  .purchase-indent-document .invoice-document__payment-cards > div {
+    padding-right: 14px !important;
+    border-right: 1px solid #cbd5e1 !important;
+  }
+
+  .purchase-indent-document .invoice-document__payment-cards span {
+    font-size: 6.5px !important;
+  }
+
+  .purchase-indent-document .invoice-document__payment-cards strong {
+    font-size: 10.5px !important;
+  }
+
+  .purchase-indent-document .invoice-document__summary-inner {
+    padding-top: 2px !important;
+  }
+
+  .purchase-indent-document .invoice-document__summary-label {
+    font-size: 8px !important;
+  }
+
+  .purchase-indent-document .invoice-document__summary-value {
+    font-size: 11.5px !important;
+    color: #047857 !important;
+  }
+
+  /* 6. Print Approval Activity */
+  .purchase-indent-document .purchase-indent-document__approval {
+    margin: 5px 0 !important;
+    padding: 5px 9px !important;
+    border: 1px solid #cbd5e1 !important;
+    border-radius: 5px !important;
+    background: #ffffff !important;
+    break-inside: avoid !important;
+    page-break-inside: avoid !important;
+  }
+
+  .purchase-indent-document .purchase-indent-document__approval h2 {
+    font-size: 8px !important;
+    margin-bottom: 3px !important;
+    padding-bottom: 2px !important;
+    border-bottom: 1px solid #e2e8f0 !important;
+  }
+
+  .purchase-indent-document .purchase-indent-document__approval-grid {
+    display: grid !important;
+    grid-template-columns: repeat(auto-fit, minmax(70px, 1fr)) !important;
+    gap: 4px !important;
+  }
+
+  .purchase-indent-document .purchase-indent-document__approval-grid > div {
+    padding: 3px 5px !important;
+    border: 1px solid #e2e8f0 !important;
+    border-radius: 4px !important;
+    background: #f8fafc !important;
+  }
+
+  .purchase-indent-document .purchase-indent-document__approval-grid span {
+    font-size: 6.5px !important;
+  }
+
+  .purchase-indent-document .purchase-indent-document__approval-grid strong {
+    font-size: 8px !important;
+  }
+
+  .purchase-indent-document .purchase-indent-document__approval-grid small {
+    font-size: 7px !important;
+  }
+
+  /* 7. Print Footer: Notes & Terms + Signature side-by-side */
+  .purchase-indent-document .invoice-document__footer {
+    display: flex !important;
+    flex-direction: row !important;
+    justify-content: space-between !important;
+    align-items: flex-end !important;
+    gap: 14px !important;
+    margin-top: 5px !important;
+    padding-top: 5px !important;
+    border-top: 1px solid #cbd5e1 !important;
+    break-inside: avoid !important;
+    page-break-inside: avoid !important;
+  }
+
+  .purchase-indent-document .invoice-document__terms {
+    flex: 1 1 auto !important;
+    padding: 4px 7px !important;
+    border: 1px solid #e2e8f0 !important;
+    border-radius: 4px !important;
+    background: #f8fafc !important;
+  }
+
+  .purchase-indent-document .invoice-document__terms h2 {
+    font-size: 7.5px !important;
+    margin-bottom: 2px !important;
+  }
+
+  .purchase-indent-document .invoice-document__terms p {
+    font-size: 7.5px !important;
+    margin-bottom: 1px !important;
+  }
+
+  .purchase-indent-document .invoice-document__terms ol {
+    font-size: 7px !important;
+    padding-left: 9px !important;
+  }
+
+  .purchase-indent-document .invoice-document__signature {
+    flex: 0 0 160px !important;
+    text-align: right !important;
+  }
+
+  .purchase-indent-document .invoice-document__signature-space {
+    height: 18px !important;
+  }
+
+  .purchase-indent-document .invoice-document__signature-line {
+    width: 120px !important;
+    margin-bottom: 3px !important;
+    border-top: 1px solid #0f172a !important;
+  }
+
+  .purchase-indent-document .invoice-document__signature strong {
+    font-size: 8.5px !important;
+  }
+
+  .purchase-indent-document .invoice-document__signature small {
+    font-size: 7.5px !important;
+  }
+}

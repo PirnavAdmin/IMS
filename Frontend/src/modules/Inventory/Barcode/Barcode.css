@@ -1,0 +1,386 @@
+.barcode-page {
+  gap: var(--page-gap);
+}
+
+.barcode-page .app-page-header h1 {
+  font-size: 18px;
+  font-weight: 620;
+  line-height: 1.2;
+}
+
+.barcode-page .app-page-header .page-subtitle {
+  font-size: 12.5px;
+  line-height: 1.25;
+}
+
+.barcode-page__table-card {
+  padding: 0;
+  overflow: hidden;
+}
+
+.barcode-page__table-card .table-component__header {
+  align-items: stretch;
+  padding: 0;
+  border-bottom: 0;
+}
+
+.barcode-page__table-card .table-component__toolbar {
+  display: flex;
+  justify-content: flex-start;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  padding: 10px 14px;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.barcode-page__table-card .table-component__toolbar-left,
+.barcode-page__table-card .table-component__toolbar-right {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 8px;
+  width: auto;
+}
+
+.barcode-page__table-card .table-component__toolbar-left {
+  flex: 0 1 auto;
+}
+
+.barcode-page__table-card .table-component__toolbar-right {
+  flex: 0 0 auto;
+}
+
+.barcode-page__table-card .search-input-container {
+  width: 360px;
+  min-width: 360px;
+  max-width: 360px;
+}
+
+.barcode-page__table-card .search-wrapper {
+  height: 38px;
+  border-radius: 10px !important;
+}
+
+.barcode-page__table-card .table-component__columns-trigger {
+  min-height: 38px;
+}
+
+.barcode-page .erp-action-menu__trigger--icon[data-tooltip]::after,
+.barcode-page__table-card .erp-action-menu__trigger--icon[data-tooltip]::after {
+  display: none !important;
+  content: none !important;
+}
+
+.barcode-page__note,
+.barcode-page__live-preview {
+  border: 1px dashed var(--border);
+  border-radius: var(--radius-button);
+  background: var(--surface-muted);
+  padding: 12px;
+  display: grid;
+  gap: 8px;
+  color: var(--muted);
+}
+
+.barcode-page__live-preview {
+  grid-column: 1 / -1;
+}
+
+.barcode-page__live-preview h3 {
+  margin: 0;
+  color: var(--text);
+  font-size: 15px;
+}
+
+.barcode-page__code {
+  font-family: 'Consolas', 'Courier New', monospace;
+  overflow: hidden;
+  overflow-wrap: break-word;
+  text-overflow: ellipsis;
+  word-break: normal;
+}
+
+.barcode-page__preview {
+  min-width: 0;
+  max-width: 100%;
+}
+
+.barcode-visual,
+.qr-visual {
+  display: grid;
+  gap: 8px;
+  justify-items: start;
+}
+
+.barcode-visual__bars {
+  display: flex;
+  align-items: flex-end;
+  gap: 1px;
+  min-height: 58px;
+  padding: 8px 10px;
+  background: #ffffff;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-card);
+  max-width: 100%;
+  overflow: hidden;
+}
+
+.barcode-visual__bar {
+  display: inline-block;
+  background: #111827;
+  border-radius: 1px;
+}
+
+.barcode-visual__label,
+.qr-visual__label {
+  font-family: 'Consolas', 'Courier New', monospace;
+  font-size: 12px;
+  color: var(--muted);
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  word-break: normal;
+}
+
+.qr-visual__grid {
+  width: 96px;
+  height: 96px;
+  padding: 6px;
+  display: grid;
+  grid-template-columns: repeat(21, 1fr);
+  grid-template-rows: repeat(21, 1fr);
+  gap: 1px;
+  background: #ffffff;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-card);
+}
+
+.qr-visual__cell {
+  background: #ffffff;
+}
+
+.qr-visual__cell.is-dark {
+  background: #111827;
+}
+
+/* Compact preview for table grid cells */
+.barcode-visual--compact,
+.qr-visual--compact {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 0 !important;
+  margin: 0 !important;
+}
+
+.barcode-visual--compact .barcode-visual__bars {
+  height: 32px !important;
+  min-height: 32px !important;
+  max-height: 32px !important;
+  padding: 4px 8px !important;
+  gap: 1.5px !important;
+  border-radius: 6px !important;
+  border: 1px solid #cbd5e1 !important;
+  background: #ffffff !important;
+  display: flex !important;
+  align-items: flex-end !important;
+  box-sizing: border-box !important;
+}
+
+.barcode-visual--compact .barcode-visual__bar {
+  background: #0f172a !important;
+  border-radius: 0.5px !important;
+}
+
+.qr-visual--compact .qr-visual__grid {
+  width: 32px !important;
+  height: 32px !important;
+  min-height: 32px !important;
+  max-height: 32px !important;
+  padding: 2.5px !important;
+  gap: 0.5px !important;
+  border-radius: 6px !important;
+  border: 1px solid #cbd5e1 !important;
+  background: #ffffff !important;
+  box-sizing: border-box !important;
+}
+
+/* Match Products table typography. */
+.barcode-page__table-card .table-container th {
+  color: #536176 !important;
+  font-size: 13px !important;
+  font-weight: 560 !important;
+  letter-spacing: 0 !important;
+  text-transform: none !important;
+}
+
+.barcode-page__table-card .table-container td {
+  color: #0f172a !important;
+  font-size: 13px !important;
+  font-weight: 450 !important;
+  line-height: 1.25 !important;
+  letter-spacing: 0 !important;
+}
+
+/* Barcode Form Warning Alert Banner */
+.barcode-form__warning,
+.barcode-page .message-box--warning {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: flex-start !important;
+  text-align: left !important;
+  gap: 10px !important;
+  padding: 10px 14px !important;
+  border-radius: 8px !important;
+  background-color: #fffbeb !important;
+  border: 1px solid #fde68a !important;
+  color: #b45309 !important;
+  font-size: 13px !important;
+  font-weight: 500 !important;
+}
+
+.barcode-form__warning span,
+.barcode-page .message-box--warning span {
+  text-align: left !important;
+  line-height: 1.4 !important;
+}
+
+/* Tabs & Filter Bar for Barcode / QR */
+.barcode-tabs-wrapper {
+  padding: 10px 14px 0 14px;
+  border-bottom: 1px solid #e2e8f0;
+  background: var(--surface, #ffffff);
+}
+
+.barcode-tabs {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.barcode-tabs::-webkit-scrollbar {
+  display: none;
+}
+
+.barcode-tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 8px 14px;
+  border: 1px solid transparent;
+  border-bottom: 2px solid transparent;
+  background: transparent;
+  color: #64748b;
+  font-size: 13px;
+  font-weight: 600;
+  border-radius: 6px 6px 0 0;
+  cursor: pointer;
+  transition: all 0.15s ease-in-out;
+  white-space: nowrap;
+  outline: none;
+  margin-bottom: -1px;
+}
+
+.barcode-tab:hover {
+  color: #0f172a;
+  background: #f8fafc;
+}
+
+.barcode-tab.is-active {
+  color: #0284c7;
+  border-bottom-color: #0284c7;
+  background: transparent;
+  font-weight: 700;
+}
+
+.barcode-tab__badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 20px;
+  height: 20px;
+  padding: 0 6px;
+  border-radius: 9999px;
+  font-size: 11px;
+  font-weight: 700;
+  background: #f1f5f9;
+  color: #64748b;
+  transition: all 0.15s ease-in-out;
+}
+
+.barcode-tab.is-active .barcode-tab__badge {
+  background: #e0f2fe;
+  color: #0369a1;
+}
+
+/* Badges / Pills for Type column in Table */
+.barcode-type-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 11.5px;
+  font-weight: 650;
+  padding: 3px 9px;
+  border-radius: 9999px;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+
+.barcode-type-pill--barcode {
+  background: #f1f5f9;
+  color: #334155;
+  border: 1px solid #cbd5e1;
+}
+
+.barcode-type-pill--qr {
+  background: #eff6ff;
+  color: #1d4ed8;
+  border: 1px solid #bfdbfe;
+}
+
+/* Dark mode overrides */
+.ims-dark-theme .barcode-tabs-wrapper {
+  background: var(--surface);
+  border-bottom-color: var(--border);
+}
+
+.ims-dark-theme .barcode-tab {
+  color: var(--muted);
+}
+
+.ims-dark-theme .barcode-tab:hover {
+  color: var(--text);
+  background: rgba(255, 255, 255, 0.04);
+}
+
+.ims-dark-theme .barcode-tab.is-active {
+  color: #38bdf8;
+  border-bottom-color: #38bdf8;
+}
+
+.ims-dark-theme .barcode-tab__badge {
+  background: rgba(255, 255, 255, 0.08);
+  color: var(--muted);
+}
+
+.ims-dark-theme .barcode-tab.is-active .barcode-tab__badge {
+  background: rgba(56, 189, 248, 0.2);
+  color: #7dd3fc;
+}
+
+.ims-dark-theme .barcode-type-pill--barcode {
+  background: rgba(148, 163, 184, 0.12);
+  color: #94a3b8;
+  border-color: rgba(148, 163, 184, 0.24);
+}
+
+.ims-dark-theme .barcode-type-pill--qr {
+  background: rgba(59, 130, 246, 0.15);
+  color: #93c5fd;
+  border-color: rgba(59, 130, 246, 0.3);
+}
+
+
