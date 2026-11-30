@@ -16,6 +16,7 @@ import {
   normalizeCustomer,
   updateCustomerStatus,
   updateCustomer,
+  CUSTOMER_DATA_UPDATED_EVENT,
 } from '../../api/customersApi'
 import { getInvoices } from '../../api/businessApi'
 import CustomerDeleteDialog from './components/CustomerDeleteDialog'
@@ -216,7 +217,7 @@ export default function Customers() {
     try {
       const [customersResponse, summaryResponse, invoicesResponse] = await Promise.all([
         getCustomers(),
-        getCustomerSummary(),
+        getCustomerSummary().catch(() => ({ success: false, data: null })),
         getInvoices({ pageSize: 500 }).catch(() => ({ success: false, data: [] })),
       ])
 
@@ -378,8 +379,10 @@ export default function Customers() {
       loadDirectory({ silent: true })
     }
     window.addEventListener('invoice-workflow-updated', handleWorkflowUpdate)
+    window.addEventListener(CUSTOMER_DATA_UPDATED_EVENT, handleWorkflowUpdate)
     return () => {
       window.removeEventListener('invoice-workflow-updated', handleWorkflowUpdate)
+      window.removeEventListener(CUSTOMER_DATA_UPDATED_EVENT, handleWorkflowUpdate)
     }
   }, [loadDirectory])
 

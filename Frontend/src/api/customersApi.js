@@ -7,6 +7,7 @@ import { formatPersonName } from '../validators/nameValidator'
 
 const DEFAULT_LIST_QUERY = { page: 1, pageSize: 100 }
 const CUSTOMER_CACHE_PREFIX = 'customers:'
+export const CUSTOMER_DATA_UPDATED_EVENT = 'ims:customer-data-updated'
 
 function normalizeId(value) {
   return value === undefined || value === null ? '' : String(value)
@@ -487,8 +488,11 @@ export function getAllCustomers(query = {}) {
   })
 }
 
-export function invalidateCustomerCache() {
+export function invalidateCustomerCache(broadcast = true) {
   invalidateApiCache(CUSTOMER_CACHE_PREFIX)
+  if (broadcast && typeof window !== 'undefined') {
+    window.dispatchEvent(new CustomEvent(CUSTOMER_DATA_UPDATED_EVENT))
+  }
 }
 
 export function getCustomers(query = {}, options = {}) {

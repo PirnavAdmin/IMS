@@ -1,6 +1,6 @@
 import { apiRequest, buildApiHeaders, buildUrl, getResponseData, getResponseList, sanitizeApiError } from './apiClient'
 import { API_ENDPOINTS } from './endpoints'
-import { getCustomers } from './customersApi'
+import { getCustomers, invalidateCustomerCache } from './customersApi'
 import { getProductCatalog } from './productApi'
 import { getSuppliers, invalidateSupplierCache } from './suppliersApi'
 import { formatPersonName } from '../validators/nameValidator'
@@ -991,12 +991,16 @@ export async function getInvoiceById(id) {
   }
 }
 
-export function createInvoice(data) {
-  return apiRequest(API_ENDPOINTS.invoices.list, {
+export async function createInvoice(data) {
+  const response = await apiRequest(API_ENDPOINTS.invoices.list, {
     method: 'POST',
     body: data,
     timeoutMs: 60000,
   })
+  if (response?.success) {
+    invalidateCustomerCache()
+  }
+  return response
 }
 
 export function deleteInvoice(id) {

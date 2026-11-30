@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useState } from 'react'
 import { BrowserRouter } from 'react-router-dom'
-import { getCustomers } from './api/customersApi'
+import { getCustomers, CUSTOMER_DATA_UPDATED_EVENT, invalidateCustomerCache } from './api/customersApi'
 import { getProductCatalog, normalizeProduct } from './api/productApi'
 import { getStockMovements, getStockRegister, STOCK_DATA_UPDATED_EVENT, invalidateStockCache } from './api/stockApi'
 import { getSuppliers } from './api/suppliersApi'
@@ -123,12 +123,16 @@ function ApiDataBootstrap({ onDataLoaded }) {
       if (isStockEvent) {
         invalidateStockCache()
       }
+      const isCustomerEvent = event?.type === CUSTOMER_DATA_UPDATED_EVENT
+      if (isCustomerEvent) {
+        invalidateCustomerCache(false)
+      }
       // Only fetch if explicitly triggered by update events or if caller needs sync
       const results = await Promise.allSettled([
         getProductCatalog(),
         getSuppliers(),
         getWarehouses(),
-        getCustomers(),
+        getCustomers(undefined, isCustomerEvent ? { force: true } : undefined),
         getStockRegister(isStockEvent ? { force: true } : undefined),
         getStockMovements(isStockEvent ? { force: true } : undefined),
         getUsers(),
@@ -160,12 +164,14 @@ function ApiDataBootstrap({ onDataLoaded }) {
     window.addEventListener(PRODUCT_CATALOG_UPDATED_EVENT, loadApiData)
     window.addEventListener(STOCK_DATA_UPDATED_EVENT, loadApiData)
     window.addEventListener(ROLES_UPDATED_EVENT, loadApiData)
+    window.addEventListener(CUSTOMER_DATA_UPDATED_EVENT, loadApiData)
 
     return () => {
       isMounted = false
       window.removeEventListener(PRODUCT_CATALOG_UPDATED_EVENT, loadApiData)
       window.removeEventListener(STOCK_DATA_UPDATED_EVENT, loadApiData)
       window.removeEventListener(ROLES_UPDATED_EVENT, loadApiData)
+      window.removeEventListener(CUSTOMER_DATA_UPDATED_EVENT, loadApiData)
     }
   }, [isAuthenticated, onDataLoaded])
 

@@ -13,7 +13,7 @@ import {
   UserPlus,
 } from 'lucide-react'
 import { createInvoice, getInvoices, getBusinessDetails, getInvoiceCompanyProfile } from '../../../api/businessApi'
-import { getCustomers, createCustomer, updateCustomer } from '../../../api/customersApi'
+import { getCustomers, createCustomer, updateCustomer, CUSTOMER_DATA_UPDATED_EVENT, invalidateCustomerCache } from '../../../api/customersApi'
 import { getWarehouses } from '../../../api/warehousesApi'
 import { showToast } from '../../../components/common/toast'
 import DatePicker from '../../../components/DatePicker'
@@ -1450,21 +1450,35 @@ export default function CreateInvoiceScreen({ products = [], warehouses = [], cu
   const [customersList, setCustomersList] = useState(() => (Array.isArray(customers) ? customers : []))
 
   useEffect(() => {
-    if (Array.isArray(customers) && customers.length > 0) {
-      setCustomersList(customers)
-      return
-    }
+    let isMounted = true
+
     async function loadCustomers() {
       try {
-        const response = await getCustomers({ page: 1, pageSize: 300 })
-        if (response && response.success && Array.isArray(response.data) && response.data.length > 0) {
+        const response = await getCustomers({ page: 1, pageSize: 300 }, { force: true })
+        if (isMounted && response?.success && Array.isArray(response.data)) {
           setCustomersList(response.data)
+          return
         }
       } catch (err) {
         console.warn('Could not load customers for dropdown:', err)
       }
+      if (isMounted && Array.isArray(customers) && customers.length > 0) {
+        setCustomersList(customers)
+      }
     }
+
     loadCustomers()
+
+    function handleCustomerDataUpdated() {
+      loadCustomers()
+    }
+
+    window.addEventListener(CUSTOMER_DATA_UPDATED_EVENT, handleCustomerDataUpdated)
+
+    return () => {
+      isMounted = false
+      window.removeEventListener(CUSTOMER_DATA_UPDATED_EVENT, handleCustomerDataUpdated)
+    }
   }, [customers])
 
   useEffect(() => {
@@ -1569,10 +1583,10 @@ export default function CreateInvoiceScreen({ products = [], warehouses = [], cu
         }
       }
 
-      // Link resolved customer ID and ensure customerId is never 0/null to satisfy backend validation
+      // Link resolved customer ID. If null, backend auto-creates/links customer from name & mobile snapshot
       const finalPayload = {
         ...payload,
-        customerId: resolvedCustomerId || 1,
+        customerId: resolvedCustomerId || null,
       }
 
       const response = await createInvoice(finalPayload)
@@ -1584,6 +1598,8 @@ export default function CreateInvoiceScreen({ products = [], warehouses = [], cu
         })
         return response
       }
+
+      invalidateCustomerCache()
 
       showToast({
         type: 'success',

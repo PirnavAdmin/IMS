@@ -1,6 +1,7 @@
 
 using IMSBackend.Data;
 using System.Text.RegularExpressions;
+using IMSBackend.Contracts;
 using IMSBackend.DTOs;
 using IMSBackend.Models;
 using IMSBackend.Services;
@@ -563,175 +564,208 @@ namespace IMSBackend.Controllers
             string sortBy = "customerId",
             string sortOrder = "desc")
         {
-            page = Math.Max(page, 1);
-            pageSize = Math.Clamp(pageSize, 1, 100);
-
-            var query = _context.Customers.AsNoTracking().AsQueryable();
-
-            // ================= SEARCH =================
-            if (!string.IsNullOrWhiteSpace(search))
+            try
             {
-                search = search.ToLower();
+                page = Math.Max(page, 1);
+                pageSize = Math.Clamp(pageSize, 1, 100);
 
-                query = query.Where(x =>
-                    x.Name.ToLower().Contains(search) ||
-                    (x.Email != null && x.Email.ToLower().Contains(search)) ||
-                    (x.Phone != null && x.Phone.ToLower().Contains(search)) ||
-                    (x.Company != null && x.Company.ToLower().Contains(search)) ||
-                    (x.CustomerCode != null && x.CustomerCode.ToLower().Contains(search)) ||
-                    (x.GstNumber != null && x.GstNumber.ToLower().Contains(search)));
-            }
+                var query = _context.Customers.AsNoTracking().AsQueryable();
 
-            // ================= TOTAL COUNT =================
-            var totalRecords = await query.CountAsync();
-
-            // ================= SORTING =================
-            query = (sortBy.ToLower(), sortOrder.ToLower()) switch
-            {
-                ("name", "asc") => query.OrderBy(x => x.Name),
-                ("name", "desc") => query.OrderByDescending(x => x.Name),
-
-                ("city", "asc") => query.OrderBy(x => x.City),
-                ("city", "desc") => query.OrderByDescending(x => x.City),
-
-                ("createdat", "asc") => query.OrderBy(x => x.CreatedAt),
-                ("createdat", "desc") => query.OrderByDescending(x => x.CreatedAt),
-
-                _ => query.OrderByDescending(x => x.CustomerId)
-            };
-
-            // ================= PAGINATION =================
-            var customers = await query
-                .Skip((page - 1) * pageSize)
-                .Take(pageSize)
-                .Select(x => new
+                // ================= SEARCH =================
+                if (!string.IsNullOrWhiteSpace(search))
                 {
-                    CustomerId = x.CustomerId,
-                    CustomerCode = x.CustomerCode,
-                    Name = x.Name,
-                    Company = x.Company,
-                    Phone = x.Phone,
-                    Email = x.Email,
-                    City = x.City,
-                    CreditLimit = x.CreditLimit,
-                    OutstandingBalance = x.OutstandingBalance,
-                    Status = x.Status,
-                    CreatedAt = x.CreatedAt,
-                    created_at = x.CreatedAt,
-                    UpdatedAt = x.UpdatedAt
-                })
-                .ToListAsync();
+                    search = search.ToLower();
 
-            // ================= CUSTOMER IDS =================
-            var customerIds = customers
-                .Select(x => x.CustomerId)
-                .ToList();
+                    query = query.Where(x =>
+                        x.Name.ToLower().Contains(search) ||
+                        (x.Email != null && x.Email.ToLower().Contains(search)) ||
+                        (x.Phone != null && x.Phone.ToLower().Contains(search)) ||
+                        (x.Company != null && x.Company.ToLower().Contains(search)) ||
+                        (x.CustomerCode != null && x.CustomerCode.ToLower().Contains(search)) ||
+                        (x.GstNumber != null && x.GstNumber.ToLower().Contains(search)));
+                }
 
-            // ================= ORDERS COUNT =================
-            // Count customer orders from both Invoices and Sales Orders
-            var invoiceOrderCounts = await _context.Invoices
-                .AsNoTracking()
-                .Where(x =>
-                    x.CustomerId.HasValue &&
-                    customerIds.Contains(x.CustomerId.Value) &&
-                    !x.IsCancelled)
-                .GroupBy(x => x.CustomerId!.Value)
-                .Select(g => new
+                // ================= TOTAL COUNT =================
+                var totalRecords = await query.CountAsync();
+
+                // ================= SORTING =================
+                query = (sortBy.ToLower(), sortOrder.ToLower()) switch
                 {
-                    CustomerId = g.Key,
-                    Orders = g.Count()
-                })
-                .ToDictionaryAsync(
-                    x => x.CustomerId,
-                    x => x.Orders);
+                    ("name", "asc") => query.OrderBy(x => x.Name),
+                    ("name", "desc") => query.OrderByDescending(x => x.Name),
 
-            var salesOrderCounts = await _context.SalesOrders
-                .AsNoTracking()
-                .Where(x =>
-                    x.CustomerId.HasValue &&
-                    customerIds.Contains(x.CustomerId.Value))
-                .GroupBy(x => x.CustomerId!.Value)
-                .Select(g => new
-                {
-                    CustomerId = g.Key,
-                    Orders = g.Count()
-                })
-                .ToDictionaryAsync(
-                    x => x.CustomerId,
-                    x => x.Orders);
+                    ("city", "asc") => query.OrderBy(x => x.City),
+                    ("city", "desc") => query.OrderByDescending(x => x.City),
 
-            // ================= PURCHASE TOTAL =================
-            // Purchases are calculated from invoices.
-            // Cancelled invoices are excluded.
-            var purchaseTotals = await _context.Invoices
-                .AsNoTracking()
-                .Where(x =>
-                    x.CustomerId.HasValue &&
-                    customerIds.Contains(x.CustomerId.Value) &&
-                    !x.IsCancelled)
-                .GroupBy(x => x.CustomerId!.Value)
-                .Select(g => new
-                {
-                    CustomerId = g.Key,
-                    Purchases = g.Sum(x => x.TotalAmount)
-                })
-                .ToDictionaryAsync(
-                    x => x.CustomerId,
-                    x => x.Purchases);
+                    ("createdat", "asc") => query.OrderBy(x => x.CreatedAt),
+                    ("createdat", "desc") => query.OrderByDescending(x => x.CreatedAt),
 
-            // ================= FINAL CUSTOMER DATA =================
-            var customerData = customers
-                .Select(customer =>
-                {
-                    var invOrders = invoiceOrderCounts.TryGetValue(customer.CustomerId, out var iO) ? iO : 0;
-                    var soOrders = salesOrderCounts.TryGetValue(customer.CustomerId, out var sO) ? sO : 0;
-                    var totalOrderCount = Math.Max(invOrders, soOrders);
+                    _ => query.OrderByDescending(x => x.CustomerId)
+                };
 
-                    return new
+                // ================= PAGINATION =================
+                var customers = await query
+                    .Skip((page - 1) * pageSize)
+                    .Take(pageSize)
+                    .Select(x => new
                     {
-                        customer.CustomerId,
-                        customer.CustomerCode,
-                        customer.Name,
-                        customer.Company,
-                        customer.Phone,
-                        customer.Email,
-                        customer.City,
-                        customer.CreditLimit,
-                        customer.OutstandingBalance,
+                        CustomerId = x.CustomerId,
+                        CustomerCode = x.CustomerCode,
+                        Name = x.Name,
+                        Company = x.Company,
+                        Phone = x.Phone,
+                        Email = x.Email,
+                        City = x.City,
+                        CreditLimit = x.CreditLimit,
+                        OutstandingBalance = x.OutstandingBalance,
+                        Status = x.Status,
+                        CreatedAt = x.CreatedAt,
+                        created_at = x.CreatedAt,
+                        UpdatedAt = x.UpdatedAt
+                    })
+                    .ToListAsync();
 
-                        Orders = totalOrderCount,
-                        TotalOrders = totalOrderCount,
-                        totalOrders = totalOrderCount,
+                // ================= CUSTOMER IDS =================
+                var customerIds = customers
+                    .Select(x => x.CustomerId)
+                    .ToList();
 
-                        Purchases = purchaseTotals.TryGetValue(
+                var invoiceOrderCounts = new Dictionary<int, int>();
+                var salesOrderCounts = new Dictionary<int, int>();
+                var purchaseTotals = new Dictionary<int, decimal>();
+
+                if (customerIds.Count > 0)
+                {
+                    try
+                    {
+                        invoiceOrderCounts = await _context.Invoices
+                            .AsNoTracking()
+                            .Where(x =>
+                                x.CustomerId.HasValue &&
+                                customerIds.Contains(x.CustomerId.Value) &&
+                                !x.IsCancelled)
+                            .GroupBy(x => x.CustomerId!.Value)
+                            .Select(g => new
+                            {
+                                CustomerId = g.Key,
+                                Orders = g.Count()
+                            })
+                            .ToDictionaryAsync(
+                                x => x.CustomerId,
+                                x => x.Orders);
+                    }
+                    catch (Exception ex)
+                    {
+                        _logger.LogWarning(ex, "Failed to load invoice order counts for customers");
+                    }
+
+                    try
+                    {
+                        salesOrderCounts = await _context.SalesOrders
+                            .AsNoTracking()
+                            .Where(x =>
+                                x.CustomerId.HasValue &&
+                                customerIds.Contains(x.CustomerId.Value))
+                            .GroupBy(x => x.CustomerId!.Value)
+                            .Select(g => new
+                            {
+                                CustomerId = g.Key,
+                                Orders = g.Count()
+                            })
+                            .ToDictionaryAsync(
+                                x => x.CustomerId,
+                                x => x.Orders);
+                    }
+                    catch (Exception ex)
+                    {
+                        _logger.LogWarning(ex, "Failed to load sales order counts for customers");
+                    }
+
+                    try
+                    {
+                        purchaseTotals = await _context.Invoices
+                            .AsNoTracking()
+                            .Where(x =>
+                                x.CustomerId.HasValue &&
+                                customerIds.Contains(x.CustomerId.Value) &&
+                                !x.IsCancelled)
+                            .GroupBy(x => x.CustomerId!.Value)
+                            .Select(g => new
+                            {
+                                CustomerId = g.Key,
+                                Purchases = g.Sum(x => x.TotalAmount)
+                            })
+                            .ToDictionaryAsync(
+                                x => x.CustomerId,
+                                x => x.Purchases);
+                    }
+                    catch (Exception ex)
+                    {
+                        _logger.LogWarning(ex, "Failed to load purchase totals for customers");
+                    }
+                }
+
+                // ================= FINAL CUSTOMER DATA =================
+                var customerData = customers
+                    .Select(customer =>
+                    {
+                        var invOrders = invoiceOrderCounts.TryGetValue(customer.CustomerId, out var iO) ? iO : 0;
+                        var soOrders = salesOrderCounts.TryGetValue(customer.CustomerId, out var sO) ? sO : 0;
+                        var totalOrderCount = Math.Max(invOrders, soOrders);
+
+                        return new
+                        {
                             customer.CustomerId,
-                            out var purchaseTotal)
-                            ? purchaseTotal
-                            : 0m,
-                        totalPurchases = purchaseTotals.TryGetValue(
-                            customer.CustomerId,
-                            out var purchaseTotal2)
-                            ? purchaseTotal2
-                            : 0m,
+                            customer.CustomerCode,
+                            customer.Name,
+                            customer.Company,
+                            customer.Phone,
+                            customer.Email,
+                            customer.City,
+                            customer.CreditLimit,
+                            customer.OutstandingBalance,
 
-                        customer.Status,
-                        customer.CreatedAt,
-                        customer.created_at,
-                        customer.UpdatedAt
-                    };
-                })
-                .ToList();
+                            Orders = totalOrderCount,
+                            TotalOrders = totalOrderCount,
+                            totalOrders = totalOrderCount,
 
-            // ================= RESPONSE =================
-            return Ok(new
+                            Purchases = purchaseTotals.TryGetValue(
+                                customer.CustomerId,
+                                out var purchaseTotal)
+                                ? purchaseTotal
+                                : 0m,
+                            totalPurchases = purchaseTotals.TryGetValue(
+                                customer.CustomerId,
+                                out var purchaseTotal2)
+                                ? purchaseTotal2
+                                : 0m,
+
+                            customer.Status,
+                            customer.CreatedAt,
+                            customer.created_at,
+                            customer.UpdatedAt
+                        };
+                    })
+                    .ToList();
+
+                // ================= RESPONSE =================
+                return Ok(new
+                {
+                    page,
+                    pageSize,
+                    totalRecords,
+                    totalPages = (int)Math.Ceiling(
+                        (double)totalRecords / pageSize),
+                    data = customerData
+                });
+            }
+            catch (Exception ex)
             {
-                page,
-                pageSize,
-                totalRecords,
-                totalPages = (int)Math.Ceiling(
-                    (double)totalRecords / pageSize),
-                data = customerData
-            });
+                _logger.LogError(ex, "Error occurred in GetCustomers");
+                return StatusCode(500, ApiResponse<object>.Fail(
+                    "Unable to load customers: " + ex.Message,
+                    traceId: HttpContext.TraceIdentifier));
+            }
         }
 
         // =====================================
@@ -1251,31 +1285,48 @@ namespace IMSBackend.Controllers
         [HttpGet("summary")]
         public async Task<IActionResult> GetSummary()
         {
-            var totalCustomers =
-                await _context.Customers.CountAsync();
-            var activeCustomers =
-                await _context.Customers.CountAsync(x => x.Status == null || x.Status.ToLower() == "active");
-            var newCustomerCutoff = DateTime.UtcNow.AddDays(-30);
-            var newCustomers =
-                await _context.Customers.CountAsync(x => x.CreatedAt >= newCustomerCutoff);
-            var outstandingReceivables =
-                await _context.Customers.SumAsync(x => x.OutstandingBalance);
-            var totalCreditLimit =
-                await _context.Customers.SumAsync(x => x.CreditLimit);
-            var creditUtilization = totalCreditLimit > 0
-                ? Math.Round((outstandingReceivables / totalCreditLimit) * 100, 2)
-                : 0;
-
-            return Ok(new
+            try
             {
-                totalCustomers,
-                activeCustomers,
-                repeatCustomers = 0,
-                newCustomers,
-                outstandingReceivables,
-                creditUtilization,
-                customerGrowth = 0
-            });
+                var totalCustomers =
+                    await _context.Customers.CountAsync();
+                var activeCustomers =
+                    await _context.Customers.CountAsync(x => x.Status == null || x.Status.ToLower() == "active");
+                var newCustomerCutoff = DateTime.UtcNow.AddDays(-30);
+                var newCustomers =
+                    await _context.Customers.CountAsync(x => x.CreatedAt >= newCustomerCutoff);
+                var outstandingReceivables =
+                    await _context.Customers.SumAsync(x => (decimal?)x.OutstandingBalance) ?? 0m;
+                var totalCreditLimit =
+                    await _context.Customers.SumAsync(x => (decimal?)x.CreditLimit) ?? 0m;
+                var creditUtilization = totalCreditLimit > 0
+                    ? Math.Round((outstandingReceivables / totalCreditLimit) * 100, 2)
+                    : 0;
+
+                return Ok(new
+                {
+                    totalCustomers,
+                    activeCustomers,
+                    repeatCustomers = 0,
+                    newCustomers,
+                    outstandingReceivables,
+                    creditUtilization,
+                    customerGrowth = 0
+                });
+            }
+            catch (Exception ex)
+            {
+                _logger.LogError(ex, "Error occurred in GetSummary");
+                return Ok(new
+                {
+                    totalCustomers = 0,
+                    activeCustomers = 0,
+                    repeatCustomers = 0,
+                    newCustomers = 0,
+                    outstandingReceivables = 0,
+                    creditUtilization = 0,
+                    customerGrowth = 0
+                });
+            }
         }
 
         // =====================================
