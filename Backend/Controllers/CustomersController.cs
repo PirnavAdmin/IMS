@@ -726,7 +726,6 @@ namespace IMSBackend.Controllers
                             customer.OutstandingBalance,
 
                             Orders = totalOrderCount,
-                            TotalOrders = totalOrderCount,
                             totalOrders = totalOrderCount,
 
                             Purchases = purchaseTotals.TryGetValue(
