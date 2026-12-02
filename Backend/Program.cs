@@ -70,6 +70,8 @@ builder.Services.AddControllers()
     {
         options.JsonSerializerOptions.ReferenceHandler =
             ReferenceHandler.IgnoreCycles;
+        options.JsonSerializerOptions.NumberHandling =
+            JsonNumberHandling.AllowReadingFromString;
     });
 
 builder.Services.AddHttpContextAccessor();

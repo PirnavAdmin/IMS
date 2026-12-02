@@ -728,6 +728,14 @@ function ProductCombobox({
   )
 }
 
+function toDateInputValue(value) {
+  if (!value) return getToday()
+  const str = String(value).trim()
+  const isoMatch = str.match(/^(\d{4}-\d{2}-\d{2})/)
+  if (isoMatch) return isoMatch[1]
+  return getToday()
+}
+
 function buildInitialDraft(initialInvoiceNo, initialData = null) {
   const baseItems = Array.isArray(initialData?.items) && initialData.items.length > 0
     ? initialData.items.map((item) => ({
@@ -750,7 +758,7 @@ function buildInitialDraft(initialInvoiceNo, initialData = null) {
     billingAddress: (initialData?.billingAddress || '').slice(0, MAX_BILLING_ADDRESS_LENGTH),
     warehouseId: initialData?.warehouseId ? String(initialData.warehouseId) : 'all',
     invoiceNo: initialInvoiceNo || formatFallbackInvoiceNumber(getToday()),
-    invoiceDate: initialData?.proformaDate || initialData?.invoiceDate || getToday(),
+    invoiceDate: toDateInputValue(initialData?.proformaDate || initialData?.invoiceDate),
     dueDate: '',
     paymentMethod: '',
     notes: initialData?.notes || '',
@@ -952,7 +960,7 @@ function InvoiceForm({
 
     setDraft((currentValue) => ({
       ...currentValue,
-      customerId: customer.id || customer.customerId || null,
+      customerId: toApiId(customer.id ?? customer.customerId, 'Customer'),
       customerName: customer.name || '',
       customerMobile: customerPhone,
       customerEmail: customer.email || '',
@@ -1312,7 +1320,7 @@ function InvoiceForm({
       proformaInvoiceId: !isProformaMode && proformaConversionSource?.proformaId
         ? Number(proformaConversionSource.proformaId)
         : null,
-      customerId: draft.customerId || null,
+      customerId: draft.customerId ? toApiId(draft.customerId, 'Customer') : null,
       customerName: draft.customerName.trim(),
       customerMobile: draft.customerMobile.trim(),
       customerEmail: draft.customerEmail || selectedCustomer?.email || null,
@@ -2178,7 +2186,7 @@ export default function CreateInvoiceScreen({ products = [], warehouses = [], cu
         return response
       }
 
-      let resolvedCustomerId = payload.customerId || null
+      let resolvedCustomerId = payload.customerId ? toApiId(payload.customerId, 'Customer') : null
 
       // Automatically save/resolve customer by mobile number for official Sales Invoices
       if (!resolvedCustomerId && payload.customerMobile) {

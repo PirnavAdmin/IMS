@@ -13,6 +13,9 @@ namespace IMSBackend.Controllers
     [ApiController]
     public class ProformaInvoicesController : ControllerBase
     {
+        private static readonly SemaphoreSlim SchemaInitLock = new(1, 1);
+        private static volatile bool _schemaEnsured;
+
         private readonly AppDbContext _context;
         private readonly AuditLogService _auditLogService;
         private readonly PdfService _pdfService;
@@ -40,100 +43,114 @@ namespace IMSBackend.Controllers
             string sortOrder = "desc",
             CancellationToken cancellationToken = default)
         {
-            page = Math.Max(page, 1);
-            pageSize = Math.Clamp(pageSize, 1, 500);
+            try
+            {
+                await EnsureProformaTablesAsync(cancellationToken);
 
-            var query =
-                from proforma in _context.ProformaInvoices.AsNoTracking()
-                join customer in _context.Customers.AsNoTracking()
-                    on proforma.CustomerId equals customer.CustomerId into customerGroup
-                from customer in customerGroup.DefaultIfEmpty()
-                join warehouse in _context.Warehouses.AsNoTracking()
-                    on proforma.WarehouseId equals warehouse.WarehouseId into warehouseGroup
-                from warehouse in warehouseGroup.DefaultIfEmpty()
-                join convertedInvoice in _context.Invoices.AsNoTracking()
-                    on proforma.ConvertedInvoiceId equals convertedInvoice.InvoiceId into convertedGroup
-                from convertedInvoice in convertedGroup.DefaultIfEmpty()
-                where !proforma.IsDeleted
-                select new
+                page = Math.Max(page, 1);
+                pageSize = Math.Clamp(pageSize, 1, 500);
+
+                var query =
+                    from proforma in _context.ProformaInvoices.AsNoTracking()
+                    join customer in _context.Customers.AsNoTracking()
+                        on proforma.CustomerId equals customer.CustomerId into customerGroup
+                    from customer in customerGroup.DefaultIfEmpty()
+                    join warehouse in _context.Warehouses.AsNoTracking()
+                        on proforma.WarehouseId equals warehouse.WarehouseId into warehouseGroup
+                    from warehouse in warehouseGroup.DefaultIfEmpty()
+                    join convertedInvoice in _context.Invoices.AsNoTracking()
+                        on proforma.ConvertedInvoiceId equals convertedInvoice.InvoiceId into convertedGroup
+                    from convertedInvoice in convertedGroup.DefaultIfEmpty()
+                    where !proforma.IsDeleted
+                    select new
+                    {
+                        Id = proforma.ProformaId,
+                        proforma.ProformaId,
+                        proforma.ProformaUuid,
+                        proforma.InvoiceType,
+                        proforma.CustomerId,
+                        proforma.WarehouseId,
+                        CustomerName = !string.IsNullOrEmpty(proforma.CustomerName)
+                            ? proforma.CustomerName
+                            : (customer != null ? customer.Name : "No customer"),
+                        CustomerMobile = !string.IsNullOrEmpty(proforma.CustomerMobile)
+                            ? proforma.CustomerMobile
+                            : (customer != null ? customer.Phone : null),
+                        CustomerEmail = !string.IsNullOrEmpty(proforma.CustomerEmail)
+                            ? proforma.CustomerEmail
+                            : (customer != null ? customer.Email : null),
+                        proforma.BillingAddress,
+                        WarehouseName = warehouse != null ? warehouse.Name : "All Warehouses",
+                        proforma.ProformaDate,
+                        InvoiceDate = proforma.ProformaDate,
+                        proforma.Status,
+                        proforma.Subtotal,
+                        proforma.DiscountTotal,
+                        proforma.TaxTotal,
+                        proforma.TotalAmount,
+                        proforma.Notes,
+                        proforma.ConvertedInvoiceId,
+                        ConvertedInvoiceNumber = convertedInvoice != null ? convertedInvoice.InvoiceNumber : null,
+                        proforma.ConvertedAt,
+                        proforma.CreatedAt,
+                        proforma.UpdatedAt,
+                        ItemCount = _context.ProformaInvoiceItems.Count(item => item.ProformaId == proforma.ProformaId)
+                    };
+
+                if (!string.IsNullOrWhiteSpace(status) && !string.Equals(status.Trim(), "all", StringComparison.OrdinalIgnoreCase))
                 {
-                    Id = proforma.ProformaId,
-                    proforma.ProformaId,
-                    proforma.ProformaUuid,
-                    proforma.InvoiceType,
-                    proforma.CustomerId,
-                    proforma.WarehouseId,
-                    CustomerName = !string.IsNullOrEmpty(proforma.CustomerName)
-                        ? proforma.CustomerName
-                        : (customer != null ? customer.Name : "No customer"),
-                    CustomerMobile = !string.IsNullOrEmpty(proforma.CustomerMobile)
-                        ? proforma.CustomerMobile
-                        : (customer != null ? customer.Phone : null),
-                    CustomerEmail = !string.IsNullOrEmpty(proforma.CustomerEmail)
-                        ? proforma.CustomerEmail
-                        : (customer != null ? customer.Email : null),
-                    proforma.BillingAddress,
-                    WarehouseName = warehouse != null ? warehouse.Name : "All Warehouses",
-                    proforma.ProformaDate,
-                    InvoiceDate = proforma.ProformaDate,
-                    proforma.Status,
-                    proforma.Subtotal,
-                    proforma.DiscountTotal,
-                    proforma.TaxTotal,
-                    proforma.TotalAmount,
-                    proforma.Notes,
-                    proforma.ConvertedInvoiceId,
-                    ConvertedInvoiceNumber = convertedInvoice != null ? convertedInvoice.InvoiceNumber : null,
-                    proforma.ConvertedAt,
-                    proforma.CreatedAt,
-                    proforma.UpdatedAt,
-                    ItemCount = _context.ProformaInvoiceItems.Count(item => item.ProformaId == proforma.ProformaId)
+                    var normalizedStatus = status.Trim().ToLowerInvariant();
+                    query = query.Where(item => (item.Status ?? string.Empty).ToLower() == normalizedStatus);
+                }
+
+                if (!string.IsNullOrWhiteSpace(search))
+                {
+                    var normalizedSearch = search.Trim().ToLowerInvariant();
+                    query = query.Where(item =>
+                        item.CustomerName.ToLower().Contains(normalizedSearch) ||
+                        (item.CustomerMobile ?? string.Empty).ToLower().Contains(normalizedSearch) ||
+                        (item.Status ?? string.Empty).ToLower().Contains(normalizedSearch));
+                }
+
+                var totalRecords = await query.CountAsync(cancellationToken);
+
+                query = (sortBy.Trim().ToLowerInvariant(), sortOrder.Trim().ToLowerInvariant()) switch
+                {
+                    ("customer", "asc") => query.OrderBy(x => x.CustomerName),
+                    ("customer", "desc") => query.OrderByDescending(x => x.CustomerName),
+                    ("amount", "asc") => query.OrderBy(x => x.TotalAmount),
+                    ("amount", "desc") => query.OrderByDescending(x => x.TotalAmount),
+                    ("status", "asc") => query.OrderBy(x => x.Status),
+                    ("status", "desc") => query.OrderByDescending(x => x.Status),
+                    ("date", "asc") or ("proformadate", "asc") => query.OrderBy(x => x.ProformaDate).ThenBy(x => x.ProformaId),
+                    _ => query.OrderByDescending(x => x.ProformaDate).ThenByDescending(x => x.ProformaId)
                 };
 
-            if (!string.IsNullOrWhiteSpace(status) && !string.Equals(status.Trim(), "all", StringComparison.OrdinalIgnoreCase))
-            {
-                var normalizedStatus = status.Trim().ToLowerInvariant();
-                query = query.Where(item => (item.Status ?? string.Empty).ToLower() == normalizedStatus);
+                var items = await query
+                    .Skip((page - 1) * pageSize)
+                    .Take(pageSize)
+                    .ToListAsync(cancellationToken);
+
+                return Ok(ApiResponse<object>.Ok(
+                    new
+                    {
+                        page,
+                        pageSize,
+                        totalRecords,
+                        totalPages = (int)Math.Ceiling((double)totalRecords / pageSize),
+                        data = items
+                    },
+                    traceId: HttpContext.TraceIdentifier));
             }
-
-            if (!string.IsNullOrWhiteSpace(search))
+            catch (Exception exception)
             {
-                var normalizedSearch = search.Trim().ToLowerInvariant();
-                query = query.Where(item =>
-                    item.CustomerName.ToLower().Contains(normalizedSearch) ||
-                    (item.CustomerMobile ?? string.Empty).ToLower().Contains(normalizedSearch) ||
-                    (item.Status ?? string.Empty).ToLower().Contains(normalizedSearch));
+                _logger.LogError(exception, "Failed to load proforma invoices. TraceId: {TraceId}", HttpContext.TraceIdentifier);
+                return StatusCode(
+                    StatusCodes.Status500InternalServerError,
+                    ApiResponse<object>.Fail(
+                        GetInnermostMessage(exception),
+                        traceId: HttpContext.TraceIdentifier));
             }
-
-            var totalRecords = await query.CountAsync(cancellationToken);
-
-            query = (sortBy.Trim().ToLowerInvariant(), sortOrder.Trim().ToLowerInvariant()) switch
-            {
-                ("customer", "asc") => query.OrderBy(x => x.CustomerName),
-                ("customer", "desc") => query.OrderByDescending(x => x.CustomerName),
-                ("amount", "asc") => query.OrderBy(x => x.TotalAmount),
-                ("amount", "desc") => query.OrderByDescending(x => x.TotalAmount),
-                ("status", "asc") => query.OrderBy(x => x.Status),
-                ("status", "desc") => query.OrderByDescending(x => x.Status),
-                ("date", "asc") or ("proformadate", "asc") => query.OrderBy(x => x.ProformaDate).ThenBy(x => x.ProformaId),
-                _ => query.OrderByDescending(x => x.ProformaDate).ThenByDescending(x => x.ProformaId)
-            };
-
-            var items = await query
-                .Skip((page - 1) * pageSize)
-                .Take(pageSize)
-                .ToListAsync(cancellationToken);
-
-            return Ok(ApiResponse<object>.Ok(
-                new
-                {
-                    page,
-                    pageSize,
-                    totalRecords,
-                    totalPages = (int)Math.Ceiling((double)totalRecords / pageSize),
-                    data = items
-                },
-                traceId: HttpContext.TraceIdentifier));
         }
 
         [HttpGet("{id:int}")]
@@ -157,47 +174,182 @@ namespace IMSBackend.Controllers
             [FromBody] ProformaInvoiceDto dto,
             CancellationToken cancellationToken)
         {
-            var validationResult = await ValidateAndBuildDraftAsync(dto, cancellationToken);
-            if (validationResult.ErrorResult != null)
+            try
             {
-                return validationResult.ErrorResult;
-            }
+                await EnsureProformaTablesAsync(cancellationToken);
 
-            var draft = validationResult.Draft!;
-            var now = DateTime.UtcNow;
-
-            var proforma = new ProformaInvoice
-            {
-                ProformaUuid = Guid.NewGuid().ToString("D"),
-                InvoiceType = "PROFORMA",
-                CustomerId = draft.CustomerId,
-                WarehouseId = draft.WarehouseId,
-
-                BusinessName = draft.BusinessName,
-                BusinessOwnerName = draft.BusinessOwnerName,
-                BusinessMobile = draft.BusinessMobile,
-                BusinessEmail = draft.BusinessEmail,
-                BusinessAddress = draft.BusinessAddress,
-                BusinessGstNumber = draft.BusinessGstNumber,
-
-                CustomerName = draft.CustomerName,
-                CustomerMobile = draft.CustomerMobile,
-                CustomerEmail = draft.CustomerEmail,
-                BillingAddress = draft.BillingAddress,
-
-                ProformaDate = draft.ProformaDate,
-                Status = "Active",
-                Subtotal = draft.Subtotal,
-                DiscountTotal = draft.DiscountTotal,
-                TaxTotal = draft.TaxTotal,
-                TotalAmount = draft.TotalAmount,
-                Notes = draft.Notes,
-                CreatedBy = ResolveCurrentUserId(),
-                IsDeleted = false,
-                CreatedAt = now,
-                UpdatedAt = now,
-                Items = draft.Items.Select(line => new ProformaInvoiceItem
+                var validationResult = await ValidateAndBuildDraftAsync(dto, cancellationToken);
+                if (validationResult.ErrorResult != null)
                 {
+                    return validationResult.ErrorResult;
+                }
+
+                var draft = validationResult.Draft!;
+                var now = DateTime.UtcNow;
+
+                var proforma = new ProformaInvoice
+                {
+                    ProformaUuid = Guid.NewGuid().ToString("D"),
+                    InvoiceType = "PROFORMA",
+                    CustomerId = draft.CustomerId,
+                    WarehouseId = draft.WarehouseId,
+
+                    BusinessName = draft.BusinessName,
+                    BusinessOwnerName = draft.BusinessOwnerName,
+                    BusinessMobile = draft.BusinessMobile,
+                    BusinessEmail = draft.BusinessEmail,
+                    BusinessAddress = draft.BusinessAddress,
+                    BusinessGstNumber = draft.BusinessGstNumber,
+
+                    CustomerName = draft.CustomerName,
+                    CustomerMobile = draft.CustomerMobile,
+                    CustomerEmail = draft.CustomerEmail,
+                    BillingAddress = draft.BillingAddress,
+
+                    ProformaDate = draft.ProformaDate,
+                    Status = "Active",
+                    Subtotal = draft.Subtotal,
+                    DiscountTotal = draft.DiscountTotal,
+                    TaxTotal = draft.TaxTotal,
+                    TotalAmount = draft.TotalAmount,
+                    Notes = draft.Notes,
+                    CreatedBy = ResolveCurrentUserId(),
+                    IsDeleted = false,
+                    CreatedAt = now,
+                    UpdatedAt = now,
+                    Items = draft.Items.Select(line => new ProformaInvoiceItem
+                    {
+                        ProductId = line.ProductId,
+                        VariantId = line.VariantId,
+                        Quantity = line.Quantity,
+                        Price = line.Price,
+                        DiscountPercent = line.DiscountPercent,
+                        DiscountAmount = line.DiscountAmount,
+                        TaxPercent = line.TaxPercent,
+                        TaxAmount = line.TaxAmount,
+                        Total = line.LineTotal,
+                        Unit = line.Unit,
+                        Hsn = line.Hsn
+                    }).ToList()
+                };
+
+                _context.ProformaInvoices.Add(proforma);
+                await _context.SaveChangesAsync(cancellationToken);
+
+                await _auditLogService.LogAsync(
+                    "CREATE_PROFORMA_INVOICE",
+                    "Sales",
+                    proforma.ProformaId,
+                    $"Proforma invoice created for {proforma.CustomerName}",
+                    "proforma_invoices",
+                    cancellationToken);
+
+                var created = await FindProformaWithDetailsAsync(proforma.ProformaId, cancellationToken);
+
+                return CreatedAtAction(
+                    nameof(GetProformaInvoice),
+                    new { id = proforma.ProformaId },
+                    ApiResponse<object>.Ok(
+                        created != null ? ToProformaResponse(created) : new { proforma.ProformaId, proforma.ProformaUuid },
+                        "Proforma invoice saved successfully.",
+                        HttpContext.TraceIdentifier));
+            }
+            catch (DbUpdateException exception)
+            {
+                _logger.LogError(
+                    exception,
+                    "Proforma invoice create failed. InnerException: {InnerException}. TraceId: {TraceId}",
+                    exception.InnerException?.ToString() ?? "No inner exception",
+                    HttpContext.TraceIdentifier);
+
+                return StatusCode(
+                    StatusCodes.Status500InternalServerError,
+                    ApiResponse<object>.Fail(
+                        GetDbUpdateUserMessage(exception),
+                        traceId: HttpContext.TraceIdentifier));
+            }
+            catch (Exception exception)
+            {
+                _logger.LogError(
+                    exception,
+                    "Proforma invoice create failed. InnerException: {InnerException}. TraceId: {TraceId}",
+                    exception.InnerException?.ToString() ?? "No inner exception",
+                    HttpContext.TraceIdentifier);
+
+                return StatusCode(
+                    StatusCodes.Status500InternalServerError,
+                    ApiResponse<object>.Fail(
+                        GetInnermostMessage(exception),
+                        traceId: HttpContext.TraceIdentifier));
+            }
+        }
+
+        [HttpPut("{id:int}")]
+        public async Task<IActionResult> UpdateProformaInvoice(
+            int id,
+            [FromBody] ProformaInvoiceDto dto,
+            CancellationToken cancellationToken)
+        {
+            try
+            {
+                await EnsureProformaTablesAsync(cancellationToken);
+
+                var proforma = await _context.ProformaInvoices
+                    .Include(p => p.Items)
+                    .FirstOrDefaultAsync(p => p.ProformaId == id && !p.IsDeleted, cancellationToken);
+
+                if (proforma == null)
+                {
+                    return NotFound(ApiResponse<object>.Fail(
+                        "Proforma invoice not found.",
+                        traceId: HttpContext.TraceIdentifier));
+                }
+
+                if (string.Equals(proforma.Status, "Converted", StringComparison.OrdinalIgnoreCase) ||
+                    proforma.ConvertedInvoiceId.HasValue)
+                {
+                    return Conflict(ApiResponse<object>.Fail(
+                        "Converted proforma invoices cannot be edited.",
+                        traceId: HttpContext.TraceIdentifier));
+                }
+
+                var validationResult = await ValidateAndBuildDraftAsync(dto, cancellationToken);
+                if (validationResult.ErrorResult != null)
+                {
+                    return validationResult.ErrorResult;
+                }
+
+                var draft = validationResult.Draft!;
+                var now = DateTime.UtcNow;
+
+                proforma.CustomerId = draft.CustomerId;
+                proforma.WarehouseId = draft.WarehouseId;
+                proforma.BusinessName = draft.BusinessName;
+                proforma.BusinessOwnerName = draft.BusinessOwnerName;
+                proforma.BusinessMobile = draft.BusinessMobile;
+                proforma.BusinessEmail = draft.BusinessEmail;
+                proforma.BusinessAddress = draft.BusinessAddress;
+                proforma.BusinessGstNumber = draft.BusinessGstNumber;
+                proforma.CustomerName = draft.CustomerName;
+                proforma.CustomerMobile = draft.CustomerMobile;
+                proforma.CustomerEmail = draft.CustomerEmail;
+                proforma.BillingAddress = draft.BillingAddress;
+                proforma.ProformaDate = draft.ProformaDate;
+                proforma.Subtotal = draft.Subtotal;
+                proforma.DiscountTotal = draft.DiscountTotal;
+                proforma.TaxTotal = draft.TaxTotal;
+                proforma.TotalAmount = draft.TotalAmount;
+                proforma.Notes = draft.Notes;
+                proforma.UpdatedAt = now;
+
+                if (proforma.Items != null && proforma.Items.Count > 0)
+                {
+                    _context.ProformaInvoiceItems.RemoveRange(proforma.Items);
+                }
+
+                proforma.Items = draft.Items.Select(line => new ProformaInvoiceItem
+                {
+                    ProformaId = proforma.ProformaId,
                     ProductId = line.ProductId,
                     VariantId = line.VariantId,
                     Quantity = line.Quantity,
@@ -209,163 +361,112 @@ namespace IMSBackend.Controllers
                     Total = line.LineTotal,
                     Unit = line.Unit,
                     Hsn = line.Hsn
-                }).ToList()
-            };
+                }).ToList();
 
-            _context.ProformaInvoices.Add(proforma);
-            await _context.SaveChangesAsync(cancellationToken);
+                await _context.SaveChangesAsync(cancellationToken);
 
-            await _auditLogService.LogAsync(
-                "CREATE_PROFORMA_INVOICE",
-                "Sales",
-                proforma.ProformaId,
-                $"Proforma invoice created for {proforma.CustomerName}",
-                "proforma_invoices",
-                cancellationToken);
-            await _context.SaveChangesAsync(cancellationToken);
+                await _auditLogService.LogAsync(
+                    "UPDATE_PROFORMA_INVOICE",
+                    "Sales",
+                    proforma.ProformaId,
+                    $"Proforma invoice updated for {proforma.CustomerName}",
+                    "proforma_invoices",
+                    cancellationToken);
 
-            var created = await FindProformaWithDetailsAsync(proforma.ProformaId, cancellationToken);
+                var updated = await FindProformaWithDetailsAsync(proforma.ProformaId, cancellationToken);
 
-            return CreatedAtAction(
-                nameof(GetProformaInvoice),
-                new { id = proforma.ProformaId },
-                ApiResponse<object>.Ok(
-                    created != null ? ToProformaResponse(created) : new { proforma.ProformaId, proforma.ProformaUuid },
-                    "Proforma invoice saved successfully.",
+                return Ok(ApiResponse<object>.Ok(
+                    updated != null ? ToProformaResponse(updated) : new { proforma.ProformaId, proforma.ProformaUuid },
+                    "Proforma invoice updated successfully.",
                     HttpContext.TraceIdentifier));
-        }
-
-        [HttpPut("{id:int}")]
-        public async Task<IActionResult> UpdateProformaInvoice(
-            int id,
-            [FromBody] ProformaInvoiceDto dto,
-            CancellationToken cancellationToken)
-        {
-            var proforma = await _context.ProformaInvoices
-                .Include(p => p.Items)
-                .FirstOrDefaultAsync(p => p.ProformaId == id && !p.IsDeleted, cancellationToken);
-
-            if (proforma == null)
-            {
-                return NotFound(ApiResponse<object>.Fail(
-                    "Proforma invoice not found.",
-                    traceId: HttpContext.TraceIdentifier));
             }
-
-            if (string.Equals(proforma.Status, "Converted", StringComparison.OrdinalIgnoreCase) ||
-                proforma.ConvertedInvoiceId.HasValue)
+            catch (DbUpdateException exception)
             {
-                return Conflict(ApiResponse<object>.Fail(
-                    "Converted proforma invoices cannot be edited.",
-                    traceId: HttpContext.TraceIdentifier));
+                _logger.LogError(
+                    exception,
+                    "Proforma invoice update failed. InnerException: {InnerException}. TraceId: {TraceId}",
+                    exception.InnerException?.ToString() ?? "No inner exception",
+                    HttpContext.TraceIdentifier);
+
+                return StatusCode(
+                    StatusCodes.Status500InternalServerError,
+                    ApiResponse<object>.Fail(
+                        GetDbUpdateUserMessage(exception),
+                        traceId: HttpContext.TraceIdentifier));
             }
-
-            var validationResult = await ValidateAndBuildDraftAsync(dto, cancellationToken);
-            if (validationResult.ErrorResult != null)
+            catch (Exception exception)
             {
-                return validationResult.ErrorResult;
+                _logger.LogError(
+                    exception,
+                    "Proforma invoice update failed. InnerException: {InnerException}. TraceId: {TraceId}",
+                    exception.InnerException?.ToString() ?? "No inner exception",
+                    HttpContext.TraceIdentifier);
+
+                return StatusCode(
+                    StatusCodes.Status500InternalServerError,
+                    ApiResponse<object>.Fail(
+                        GetInnermostMessage(exception),
+                        traceId: HttpContext.TraceIdentifier));
             }
-
-            var draft = validationResult.Draft!;
-            var now = DateTime.UtcNow;
-
-            proforma.CustomerId = draft.CustomerId;
-            proforma.WarehouseId = draft.WarehouseId;
-            proforma.BusinessName = draft.BusinessName;
-            proforma.BusinessOwnerName = draft.BusinessOwnerName;
-            proforma.BusinessMobile = draft.BusinessMobile;
-            proforma.BusinessEmail = draft.BusinessEmail;
-            proforma.BusinessAddress = draft.BusinessAddress;
-            proforma.BusinessGstNumber = draft.BusinessGstNumber;
-            proforma.CustomerName = draft.CustomerName;
-            proforma.CustomerMobile = draft.CustomerMobile;
-            proforma.CustomerEmail = draft.CustomerEmail;
-            proforma.BillingAddress = draft.BillingAddress;
-            proforma.ProformaDate = draft.ProformaDate;
-            proforma.Subtotal = draft.Subtotal;
-            proforma.DiscountTotal = draft.DiscountTotal;
-            proforma.TaxTotal = draft.TaxTotal;
-            proforma.TotalAmount = draft.TotalAmount;
-            proforma.Notes = draft.Notes;
-            proforma.UpdatedAt = now;
-
-            if (proforma.Items != null && proforma.Items.Count > 0)
-            {
-                _context.ProformaInvoiceItems.RemoveRange(proforma.Items);
-            }
-
-            proforma.Items = draft.Items.Select(line => new ProformaInvoiceItem
-            {
-                ProformaId = proforma.ProformaId,
-                ProductId = line.ProductId,
-                VariantId = line.VariantId,
-                Quantity = line.Quantity,
-                Price = line.Price,
-                DiscountPercent = line.DiscountPercent,
-                DiscountAmount = line.DiscountAmount,
-                TaxPercent = line.TaxPercent,
-                TaxAmount = line.TaxAmount,
-                Total = line.LineTotal,
-                Unit = line.Unit,
-                Hsn = line.Hsn
-            }).ToList();
-
-            await _auditLogService.LogAsync(
-                "UPDATE_PROFORMA_INVOICE",
-                "Sales",
-                proforma.ProformaId,
-                $"Proforma invoice updated for {proforma.CustomerName}",
-                "proforma_invoices",
-                cancellationToken);
-
-            await _context.SaveChangesAsync(cancellationToken);
-
-            var updated = await FindProformaWithDetailsAsync(proforma.ProformaId, cancellationToken);
-
-            return Ok(ApiResponse<object>.Ok(
-                updated != null ? ToProformaResponse(updated) : new { proforma.ProformaId, proforma.ProformaUuid },
-                "Proforma invoice updated successfully.",
-                HttpContext.TraceIdentifier));
         }
 
         [HttpDelete("{id:int}")]
         public async Task<IActionResult> DeleteProformaInvoice(int id, CancellationToken cancellationToken)
         {
-            var proforma = await _context.ProformaInvoices
-                .FirstOrDefaultAsync(p => p.ProformaId == id && !p.IsDeleted, cancellationToken);
-
-            if (proforma == null)
+            try
             {
-                return NotFound(ApiResponse<object>.Fail(
-                    "Proforma invoice not found.",
-                    traceId: HttpContext.TraceIdentifier));
-            }
+                await EnsureProformaTablesAsync(cancellationToken);
 
-            if (string.Equals(proforma.Status, "Converted", StringComparison.OrdinalIgnoreCase) ||
-                proforma.ConvertedInvoiceId.HasValue)
+                var proforma = await _context.ProformaInvoices
+                    .FirstOrDefaultAsync(p => p.ProformaId == id && !p.IsDeleted, cancellationToken);
+
+                if (proforma == null)
+                {
+                    return NotFound(ApiResponse<object>.Fail(
+                        "Proforma invoice not found.",
+                        traceId: HttpContext.TraceIdentifier));
+                }
+
+                if (string.Equals(proforma.Status, "Converted", StringComparison.OrdinalIgnoreCase) ||
+                    proforma.ConvertedInvoiceId.HasValue)
+                {
+                    return Conflict(ApiResponse<object>.Fail(
+                        "Converted proforma invoices cannot be deleted because they are linked to an official Sales Invoice.",
+                        traceId: HttpContext.TraceIdentifier));
+                }
+
+                proforma.IsDeleted = true;
+                proforma.UpdatedAt = DateTime.UtcNow;
+
+                await _context.SaveChangesAsync(cancellationToken);
+
+                await _auditLogService.LogAsync(
+                    "DELETE_PROFORMA_INVOICE",
+                    "Sales",
+                    proforma.ProformaId,
+                    $"Proforma invoice deleted for {proforma.CustomerName}",
+                    "proforma_invoices",
+                    cancellationToken);
+
+                return Ok(ApiResponse<object>.Ok(
+                    new { proformaId = id },
+                    "Proforma invoice deleted successfully.",
+                    HttpContext.TraceIdentifier));
+            }
+            catch (Exception exception)
             {
-                return Conflict(ApiResponse<object>.Fail(
-                    "Converted proforma invoices cannot be deleted because they are linked to an official Sales Invoice.",
-                    traceId: HttpContext.TraceIdentifier));
+                _logger.LogError(
+                    exception,
+                    "Proforma invoice delete failed. InnerException: {InnerException}. TraceId: {TraceId}",
+                    exception.InnerException?.ToString() ?? "No inner exception",
+                    HttpContext.TraceIdentifier);
+
+                return StatusCode(
+                    StatusCodes.Status500InternalServerError,
+                    ApiResponse<object>.Fail(
+                        GetInnermostMessage(exception),
+                        traceId: HttpContext.TraceIdentifier));
             }
-
-            proforma.IsDeleted = true;
-            proforma.UpdatedAt = DateTime.UtcNow;
-
-            await _auditLogService.LogAsync(
-                "DELETE_PROFORMA_INVOICE",
-                "Sales",
-                proforma.ProformaId,
-                $"Proforma invoice deleted for {proforma.CustomerName}",
-                "proforma_invoices",
-                cancellationToken);
-
-            await _context.SaveChangesAsync(cancellationToken);
-
-            return Ok(ApiResponse<object>.Ok(
-                new { proformaId = id },
-                "Proforma invoice deleted successfully.",
-                HttpContext.TraceIdentifier));
         }
 
         [HttpGet("{id:int}/pdf")]
@@ -469,8 +570,8 @@ namespace IMSBackend.Controllers
                     taxPercent,
                     taxAmount,
                     lineTotal,
-                    string.IsNullOrWhiteSpace(item.Unit) ? null : item.Unit.Trim(),
-                    string.IsNullOrWhiteSpace(item.Hsn) ? null : item.Hsn.Trim());
+                    Truncate(item.Unit, 64),
+                    Truncate(item.Hsn, 64));
             }).ToList();
 
             var invalidLine = lines.FirstOrDefault(line =>
@@ -549,15 +650,15 @@ namespace IMSBackend.Controllers
             var draft = new ValidatedProformaDraft(
                 selectedCustomer?.CustomerId,
                 selectedWarehouseId > 0 ? selectedWarehouseId : null,
-                !string.IsNullOrWhiteSpace(dto.BusinessName) ? dto.BusinessName.Trim() : (systemSettings?.CompanyName ?? "IMS Business"),
-                !string.IsNullOrWhiteSpace(dto.BusinessOwnerName) ? dto.BusinessOwnerName.Trim() : (systemSettings?.BusinessOwnerName ?? ""),
-                !string.IsNullOrWhiteSpace(dto.BusinessMobile) ? dto.BusinessMobile.Trim() : (systemSettings?.CompanyPhone ?? ""),
-                !string.IsNullOrWhiteSpace(dto.BusinessEmail) ? dto.BusinessEmail.Trim() : (systemSettings?.CompanyEmail ?? ""),
+                Truncate(!string.IsNullOrWhiteSpace(dto.BusinessName) ? dto.BusinessName : (systemSettings?.CompanyName ?? "IMS Business"), 255) ?? "IMS Business",
+                Truncate(!string.IsNullOrWhiteSpace(dto.BusinessOwnerName) ? dto.BusinessOwnerName : (systemSettings?.BusinessOwnerName ?? ""), 255) ?? "",
+                Truncate(!string.IsNullOrWhiteSpace(dto.BusinessMobile) ? dto.BusinessMobile : (systemSettings?.CompanyPhone ?? ""), 50) ?? "",
+                Truncate(!string.IsNullOrWhiteSpace(dto.BusinessEmail) ? dto.BusinessEmail : (systemSettings?.CompanyEmail ?? ""), 255) ?? "",
                 !string.IsNullOrWhiteSpace(dto.BusinessAddress) ? dto.BusinessAddress.Trim() : (systemSettings?.CompanyAddress ?? ""),
-                !string.IsNullOrWhiteSpace(dto.BusinessGstNumber) ? dto.BusinessGstNumber.Trim() : (systemSettings?.GstNumber ?? ""),
-                customerName,
-                rawMobile,
-                customerEmail,
+                Truncate(!string.IsNullOrWhiteSpace(dto.BusinessGstNumber) ? dto.BusinessGstNumber : (systemSettings?.GstNumber ?? ""), 100) ?? "",
+                Truncate(customerName, 255) ?? customerName,
+                Truncate(rawMobile, 50) ?? rawMobile,
+                Truncate(customerEmail, 255),
                 string.IsNullOrWhiteSpace(dto.BillingAddress) ? null : dto.BillingAddress.Trim(),
                 proformaDate,
                 subtotal,
@@ -655,6 +756,128 @@ namespace IMSBackend.Controllers
                 ItemCount = items.Count,
                 Items = items
             };
+        }
+
+        private async Task EnsureProformaTablesAsync(CancellationToken cancellationToken)
+        {
+            if (_schemaEnsured)
+            {
+                return;
+            }
+
+            await SchemaInitLock.WaitAsync(cancellationToken);
+            try
+            {
+                if (_schemaEnsured)
+                {
+                    return;
+                }
+
+                await _context.Database.ExecuteSqlRawAsync(@"
+                    CREATE TABLE IF NOT EXISTS `proforma_invoices` (
+                        `proforma_id` INT NOT NULL AUTO_INCREMENT PRIMARY KEY,
+                        `proforma_uuid` CHAR(36) NOT NULL,
+                        `invoice_type` VARCHAR(20) NOT NULL DEFAULT 'PROFORMA',
+                        `customer_id` INT NULL,
+                        `warehouse_id` INT NULL,
+                        `business_name` VARCHAR(255) NULL,
+                        `business_owner_name` VARCHAR(255) NULL,
+                        `business_mobile` VARCHAR(50) NULL,
+                        `business_email` VARCHAR(255) NULL,
+                        `business_address` TEXT NULL,
+                        `business_gst_number` VARCHAR(100) NULL,
+                        `customer_name` VARCHAR(255) NULL,
+                        `customer_mobile` VARCHAR(50) NULL,
+                        `customer_email` VARCHAR(255) NULL,
+                        `billing_address` TEXT NULL,
+                        `proforma_date` DATETIME NOT NULL,
+                        `status` VARCHAR(32) NOT NULL DEFAULT 'Active',
+                        `subtotal` DECIMAL(18, 2) NOT NULL DEFAULT 0.00,
+                        `discount_total` DECIMAL(18, 2) NOT NULL DEFAULT 0.00,
+                        `tax_total` DECIMAL(18, 2) NOT NULL DEFAULT 0.00,
+                        `total_amount` DECIMAL(18, 2) NOT NULL DEFAULT 0.00,
+                        `notes` TEXT NULL,
+                        `converted_invoice_id` INT NULL,
+                        `converted_at` DATETIME NULL,
+                        `created_by` INT NULL,
+                        `is_deleted` TINYINT(1) NOT NULL DEFAULT 0,
+                        `created_at` DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+                        `updated_at` DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+                        UNIQUE KEY `uq_proforma_uuid` (`proforma_uuid`),
+                        INDEX `idx_proforma_customer_id` (`customer_id`),
+                        INDEX `idx_proforma_warehouse_id` (`warehouse_id`),
+                        INDEX `idx_proforma_status_deleted` (`status`, `is_deleted`),
+                        INDEX `idx_proforma_converted_invoice` (`converted_invoice_id`)
+                    );", cancellationToken);
+
+                await _context.Database.ExecuteSqlRawAsync(@"
+                    CREATE TABLE IF NOT EXISTS `proforma_invoice_items` (
+                        `id` INT NOT NULL AUTO_INCREMENT PRIMARY KEY,
+                        `proforma_id` INT NOT NULL,
+                        `product_id` INT NOT NULL,
+                        `variant_id` INT NULL,
+                        `quantity` DECIMAL(18, 2) NOT NULL DEFAULT 0.00,
+                        `price` DECIMAL(18, 2) NOT NULL DEFAULT 0.00,
+                        `discount_percent` DECIMAL(18, 2) NOT NULL DEFAULT 0.00,
+                        `discount_amount` DECIMAL(18, 2) NOT NULL DEFAULT 0.00,
+                        `tax_percent` DECIMAL(18, 2) NOT NULL DEFAULT 0.00,
+                        `tax_amount` DECIMAL(18, 2) NOT NULL DEFAULT 0.00,
+                        `total` DECIMAL(18, 2) NOT NULL DEFAULT 0.00,
+                        `unit` VARCHAR(64) NULL,
+                        `hsn` VARCHAR(64) NULL,
+                        INDEX `idx_proforma_items_proforma_id` (`proforma_id`),
+                        INDEX `idx_proforma_items_product_id` (`product_id`)
+                    );", cancellationToken);
+
+                _schemaEnsured = true;
+            }
+            finally
+            {
+                SchemaInitLock.Release();
+            }
+        }
+
+        private static string? Truncate(string? value, int maxLength)
+        {
+            if (string.IsNullOrWhiteSpace(value))
+            {
+                return null;
+            }
+
+            var trimmed = value.Trim();
+            return trimmed.Length <= maxLength ? trimmed : trimmed[..maxLength];
+        }
+
+        private static string GetDbUpdateUserMessage(DbUpdateException exception)
+        {
+            var detail = GetInnermostMessage(exception);
+
+            if (detail.Contains("foreign key", StringComparison.OrdinalIgnoreCase) ||
+                detail.Contains("constraint", StringComparison.OrdinalIgnoreCase))
+            {
+                return $"Proforma invoice could not be saved because a selected customer, warehouse, or product is invalid. {detail}";
+            }
+
+            if (detail.Contains("duplicate", StringComparison.OrdinalIgnoreCase) ||
+                detail.Contains("unique", StringComparison.OrdinalIgnoreCase))
+            {
+                return $"Proforma invoice could not be saved because duplicate data exists. {detail}";
+            }
+
+            return detail;
+        }
+
+        private static string GetInnermostMessage(Exception exception)
+        {
+            var current = exception;
+            while (current.InnerException != null)
+            {
+                current = current.InnerException;
+            }
+
+            return string.IsNullOrWhiteSpace(current.Message)
+                ? exception.Message
+                : current.Message;
         }
 
         private int? ResolveCurrentUserId()
