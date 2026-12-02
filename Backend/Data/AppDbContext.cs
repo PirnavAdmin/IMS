@@ -74,6 +74,8 @@ namespace IMSBackend.Data
        
         public DbSet<Invoice> Invoices { get; set; }
         public DbSet<InvoiceItem> InvoiceItems { get; set; }
+        public DbSet<ProformaInvoice> ProformaInvoices { get; set; }
+        public DbSet<ProformaInvoiceItem> ProformaInvoiceItems { get; set; }
 
         // Purchase
         public DbSet<PurchaseOrder> PurchaseOrders { get; set; }
@@ -485,6 +487,11 @@ namespace IMSBackend.Data
             // =========================================================
 
             modelBuilder.Entity<Invoice>()
+                .Property(invoice => invoice.InvoiceType)
+                .HasMaxLength(20)
+                .HasDefaultValue("SALES");
+
+            modelBuilder.Entity<Invoice>()
                 .Property(invoice => invoice.Status)
                 .HasMaxLength(32);
 
@@ -509,6 +516,73 @@ namespace IMSBackend.Data
                 .HasPrecision(18, 2);
 
             modelBuilder.Entity<InvoiceItem>()
+                .Property(item => item.DiscountPercent)
+                .HasPrecision(18, 2);
+
+            modelBuilder.Entity<InvoiceItem>()
+                .Property(item => item.DiscountAmount)
+                .HasPrecision(18, 2);
+
+            modelBuilder.Entity<InvoiceItem>()
+                .Property(item => item.Total)
+                .HasPrecision(18, 2);
+
+            modelBuilder.Entity<ProformaInvoice>()
+                .HasIndex(proforma => proforma.ProformaUuid)
+                .IsUnique();
+
+            modelBuilder.Entity<ProformaInvoice>()
+                .Property(proforma => proforma.InvoiceType)
+                .HasMaxLength(20)
+                .HasDefaultValue("PROFORMA");
+
+            modelBuilder.Entity<ProformaInvoice>()
+                .Property(proforma => proforma.Subtotal)
+                .HasPrecision(18, 2);
+
+            modelBuilder.Entity<ProformaInvoice>()
+                .Property(proforma => proforma.DiscountTotal)
+                .HasPrecision(18, 2);
+
+            modelBuilder.Entity<ProformaInvoice>()
+                .Property(proforma => proforma.TaxTotal)
+                .HasPrecision(18, 2);
+
+            modelBuilder.Entity<ProformaInvoice>()
+                .Property(proforma => proforma.TotalAmount)
+                .HasPrecision(18, 2);
+
+            modelBuilder.Entity<ProformaInvoice>()
+                .HasMany(proforma => proforma.Items)
+                .WithOne(item => item.ProformaInvoice)
+                .HasForeignKey(item => item.ProformaId)
+                .OnDelete(DeleteBehavior.Cascade);
+
+            modelBuilder.Entity<ProformaInvoiceItem>()
+                .Property(item => item.Quantity)
+                .HasPrecision(18, 2);
+
+            modelBuilder.Entity<ProformaInvoiceItem>()
+                .Property(item => item.Price)
+                .HasPrecision(18, 2);
+
+            modelBuilder.Entity<ProformaInvoiceItem>()
+                .Property(item => item.DiscountPercent)
+                .HasPrecision(18, 2);
+
+            modelBuilder.Entity<ProformaInvoiceItem>()
+                .Property(item => item.DiscountAmount)
+                .HasPrecision(18, 2);
+
+            modelBuilder.Entity<ProformaInvoiceItem>()
+                .Property(item => item.TaxPercent)
+                .HasPrecision(18, 2);
+
+            modelBuilder.Entity<ProformaInvoiceItem>()
+                .Property(item => item.TaxAmount)
+                .HasPrecision(18, 2);
+
+            modelBuilder.Entity<ProformaInvoiceItem>()
                 .Property(item => item.Total)
                 .HasPrecision(18, 2);
 

@@ -25,6 +25,12 @@ namespace IMSBackend.Models
         [Column("price")]
         public decimal Price { get; set; }
 
+        [Column("discount_percent")]
+        public decimal DiscountPercent { get; set; }
+
+        [Column("discount_amount")]
+        public decimal DiscountAmount { get; set; }
+
         [Column("tax_percent")]
         public decimal TaxPercent { get; set; }
 

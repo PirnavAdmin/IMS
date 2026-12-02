@@ -28,6 +28,12 @@
         // value = selected warehouse ID
         public int? WarehouseId { get; set; }
 
+        public string? InvoiceType { get; set; }
+
+        public int? ProformaInvoiceId { get; set; }
+
+        public string? Notes { get; set; }
+
         public DateTime? InvoiceDate { get; set; }
 
         public DateTime? DueDate { get; set; }

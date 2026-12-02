@@ -8,14 +8,25 @@ import InvoiceDocument from './InvoiceDocument'
 import { formatInvoiceCurrency, numberToWordsINR } from './invoiceDocumentModel.js'
 import { formatDate } from '../../../utils/helpers'
 
-function safeFilename(value) {
-  const cleanValue = String(value || '')
+function safeFilename(modelOrValue) {
+  const isProforma = typeof modelOrValue === 'object' && modelOrValue?.invoiceType === 'PROFORMA'
+  const rawValue = typeof modelOrValue === 'object'
+    ? (isProforma
+      ? `Proforma-Invoice-${(modelOrValue?.invoiceDate || new Date().toISOString().slice(0, 10)).slice(0, 10)}`
+      : modelOrValue?.invoiceNumber)
+    : modelOrValue
+
+  const cleanValue = String(rawValue || '')
     .trim()
     .split('')
     .filter((character) => character.charCodeAt(0) >= 32)
     .join('')
     .replace(/[<>:"/\\|?*]/g, '-')
     .replace(/\s+/g, '-')
+
+  if (isProforma) {
+    return `${cleanValue || 'Proforma-Invoice'}.pdf`
+  }
 
   const baseName = cleanValue
     ? cleanValue.toLowerCase().startsWith('invoice-')
@@ -43,6 +54,7 @@ function sanitizePdfText(value) {
  * Styled to closely replicate the on-screen invoice design.
  */
 function createVectorFallbackPdf(model) {
+  const isProforma = model?.invoiceType === 'PROFORMA'
   const doc = new jsPDF({
     orientation: 'portrait',
     unit: 'mm',
@@ -56,38 +68,42 @@ function createVectorFallbackPdf(model) {
 
   let y = PAGE_MARGIN + 2
 
-  // 1. Header (Shyam Agro Tools on left, INVOICE + Badge on right)
+  // 1. Header
   doc.setFont('helvetica', 'bold')
   doc.setFontSize(14)
   doc.setTextColor(15, 23, 42)
   doc.text(sanitizePdfText(model.company.name || 'Company Name'), PAGE_MARGIN, y + 4)
 
   doc.setFontSize(18)
-  doc.text('INVOICE', PAGE_WIDTH - PAGE_MARGIN, y + 4, { align: 'right' })
+  doc.text(isProforma ? 'PROFORMA INVOICE' : 'INVOICE', PAGE_WIDTH - PAGE_MARGIN, y + 4, { align: 'right' })
 
-  // Status Badge
-  const statusStr = (model.paymentStatus || 'UNPAID').toUpperCase()
-  const isPartiallyPaid = statusStr.includes('PARTIAL')
-  const isPaid = statusStr.includes('PAID') && !isPartiallyPaid && !statusStr.includes('UNPAID')
-
-  const badgeBg = isPaid ? [240, 253, 244] : isPartiallyPaid ? [255, 247, 237] : [254, 242, 242]
-  const badgeBorder = isPaid ? [187, 247, 208] : isPartiallyPaid ? [254, 215, 170] : [254, 202, 202]
-  const badgeText = isPaid ? [22, 101, 52] : isPartiallyPaid ? [234, 88, 12] : [220, 38, 38]
-
-  const badgeWidth = Math.max(26, doc.getTextWidth(statusStr) + 8)
+  let badgeY = y + 6
   const badgeHeight = 5.5
-  const badgeX = PAGE_WIDTH - PAGE_MARGIN - badgeWidth
-  const badgeY = y + 10.5
 
-  doc.setFillColor(...badgeBg)
-  doc.setDrawColor(...badgeBorder)
-  doc.setLineWidth(0.3)
-  doc.roundedRect(badgeX, badgeY, badgeWidth, badgeHeight, 2.75, 2.75, 'FD')
+  if (!isProforma) {
+    // Status Badge
+    const statusStr = (model.paymentStatus || 'UNPAID').toUpperCase()
+    const isPartiallyPaid = statusStr.includes('PARTIAL')
+    const isPaid = statusStr.includes('PAID') && !isPartiallyPaid && !statusStr.includes('UNPAID')
 
-  doc.setFont('helvetica', 'bold')
-  doc.setFontSize(6.5)
-  doc.setTextColor(...badgeText)
-  doc.text(statusStr, badgeX + (badgeWidth / 2), badgeY + 3.8, { align: 'center' })
+    const badgeBg = isPaid ? [240, 253, 244] : isPartiallyPaid ? [255, 247, 237] : [254, 242, 242]
+    const badgeBorder = isPaid ? [187, 247, 208] : isPartiallyPaid ? [254, 215, 170] : [254, 202, 202]
+    const badgeText = isPaid ? [22, 101, 52] : isPartiallyPaid ? [234, 88, 12] : [220, 38, 38]
+
+    const badgeWidth = Math.max(26, doc.getTextWidth(statusStr) + 8)
+    const badgeX = PAGE_WIDTH - PAGE_MARGIN - badgeWidth
+    badgeY = y + 10.5
+
+    doc.setFillColor(...badgeBg)
+    doc.setDrawColor(...badgeBorder)
+    doc.setLineWidth(0.3)
+    doc.roundedRect(badgeX, badgeY, badgeWidth, badgeHeight, 2.75, 2.75, 'FD')
+
+    doc.setFont('helvetica', 'bold')
+    doc.setFontSize(6.5)
+    doc.setTextColor(...badgeText)
+    doc.text(statusStr, badgeX + (badgeWidth / 2), badgeY + 3.8, { align: 'center' })
+  }
 
   // Business details under company name
   let compY = y + 8.5
@@ -146,7 +162,7 @@ function createVectorFallbackPdf(model) {
   doc.setFont('helvetica', 'bold')
   doc.setFontSize(9)
   doc.setTextColor(15, 23, 42)
-  doc.text(sanitizePdfText(model.customer?.companyName || model.customer?.name || 'Valued Customer'), PAGE_MARGIN + 3.5, y + 10.5)
+  doc.text(sanitizePdfText(model.customer?.name || model.customer?.companyName || 'Valued Customer'), PAGE_MARGIN + 3.5, y + 10.5)
 
   let cY = y + 14.5
   doc.setFont('helvetica', 'normal')
@@ -164,7 +180,7 @@ function createVectorFallbackPdf(model) {
     doc.text(sanitizePdfText(model.customer.billingAddress), PAGE_MARGIN + 3.5, cY)
   }
 
-  // INVOICE DETAILS
+  // INVOICE / PROFORMA DETAILS
   const rightX = PAGE_MARGIN + leftWidth + 4
   doc.setFillColor(248, 250, 252)
   doc.roundedRect(rightX, y, rightWidth, cardHeight, 1.5, 1.5, 'FD')
@@ -172,21 +188,24 @@ function createVectorFallbackPdf(model) {
   doc.setFont('helvetica', 'bold')
   doc.setFontSize(7)
   doc.setTextColor(5, 150, 105)
-  doc.text('INVOICE DETAILS', rightX + 3.5, y + 4.5)
+  doc.text(isProforma ? 'PROFORMA DETAILS' : 'INVOICE DETAILS', rightX + 3.5, y + 4.5)
 
   doc.line(rightX + 3.5, y + 6, rightX + rightWidth - 3.5, y + 6)
 
   let rY = y + 11
+  if (!isProforma && model.invoiceNumber) {
+    doc.setFont('helvetica', 'normal')
+    doc.setFontSize(7.5)
+    doc.setTextColor(100, 116, 139)
+    doc.text('Invoice Number', rightX + 3.5, rY)
+    doc.setFont('helvetica', 'bold')
+    doc.setTextColor(15, 23, 42)
+    doc.text(sanitizePdfText(model.invoiceNumber || '-'), rightX + rightWidth - 3.5, rY, { align: 'right' })
+    rY += 5
+  }
+
   doc.setFont('helvetica', 'normal')
   doc.setFontSize(7.5)
-  doc.setTextColor(100, 116, 139)
-  doc.text('Invoice Number', rightX + 3.5, rY)
-  doc.setFont('helvetica', 'bold')
-  doc.setTextColor(15, 23, 42)
-  doc.text(sanitizePdfText(model.invoiceNumber || '-'), rightX + rightWidth - 3.5, rY, { align: 'right' })
-
-  rY += 5
-  doc.setFont('helvetica', 'normal')
   doc.setTextColor(100, 116, 139)
   doc.text('Invoice Date', rightX + 3.5, rY)
   doc.setFont('helvetica', 'bold')
@@ -258,8 +277,8 @@ function createVectorFallbackPdf(model) {
   y = doc.lastAutoTable.finalY + 4
 
   // 4. Closing Area: AMOUNT IN WORDS (Left) & Summary (Right)
-  const hasPaidAny = Number(model.summary.paidAmount) > 0
-  const hasBalance = Number(model.summary.balanceAmount) > 0
+  const hasPaidAny = !isProforma && Number(model.summary.paidAmount) > 0
+  const hasBalance = !isProforma && Number(model.summary.balanceAmount) > 0
   const isBalanceWords = hasPaidAny && hasBalance
 
   const wordsLabel = isBalanceWords ? 'REMAINING BALANCE IN WORDS' : 'AMOUNT IN WORDS'
@@ -287,7 +306,7 @@ function createVectorFallbackPdf(model) {
   const sumRows = [
     ['Subtotal', formatInvoiceCurrency(model.summary.subtotal)],
     model.summary.discount > 0 ? ['Discount', `- ${formatInvoiceCurrency(model.summary.discount)}`] : null,
-    ['Tax / GST', formatInvoiceCurrency(model.summary.tax)],
+    [isProforma ? 'Estimated Tax / GST' : 'Tax / GST', formatInvoiceCurrency(model.summary.tax)],
   ].filter(Boolean)
 
   let sY = sumY + 4
@@ -315,24 +334,26 @@ function createVectorFallbackPdf(model) {
   doc.text(formatInvoiceCurrency(model.summary.grandTotal), rightX + rightWidth - 3.5, sY + 5, { align: 'right' })
   sY += 10.5
 
-  // Amount Paid & Balance Due
-  doc.setFont('helvetica', 'normal')
-  doc.setFontSize(7.5)
-  doc.setTextColor(100, 116, 139)
-  doc.text('Amount Paid', rightX + 3.5, sY)
-  doc.setFont('helvetica', 'bold')
-  doc.setTextColor(15, 23, 42)
-  doc.text(formatInvoiceCurrency(model.summary.paidAmount), rightX + rightWidth - 3.5, sY, { align: 'right' })
+  if (!isProforma) {
+    // Amount Paid & Balance Due
+    doc.setFont('helvetica', 'normal')
+    doc.setFontSize(7.5)
+    doc.setTextColor(100, 116, 139)
+    doc.text('Amount Paid', rightX + 3.5, sY)
+    doc.setFont('helvetica', 'bold')
+    doc.setTextColor(15, 23, 42)
+    doc.text(formatInvoiceCurrency(model.summary.paidAmount), rightX + rightWidth - 3.5, sY, { align: 'right' })
 
-  sY += 5
-  doc.setFont('helvetica', 'bold')
-  doc.setFontSize(8)
-  doc.setTextColor(15, 23, 42)
-  doc.text('Balance Due', rightX + 3.5, sY)
+    sY += 5
+    doc.setFont('helvetica', 'bold')
+    doc.setFontSize(8)
+    doc.setTextColor(15, 23, 42)
+    doc.text('Balance Due', rightX + 3.5, sY)
 
-  const isDue = model.summary.balanceAmount > 0
-  doc.setTextColor(...(isDue ? [220, 38, 38] : [22, 101, 52]))
-  doc.text(formatInvoiceCurrency(model.summary.balanceAmount), rightX + rightWidth - 3.5, sY, { align: 'right' })
+    const isDue = model.summary.balanceAmount > 0
+    doc.setTextColor(...(isDue ? [220, 38, 38] : [22, 101, 52]))
+    doc.text(formatInvoiceCurrency(model.summary.balanceAmount), rightX + rightWidth - 3.5, sY, { align: 'right' })
+  }
 
   // 5. Signature Section
   sY += 10
@@ -351,6 +372,24 @@ function createVectorFallbackPdf(model) {
     doc.setFontSize(6.5)
     doc.setTextColor(100, 116, 139)
     doc.text(sanitizePdfText(`For ${model.company.name}`), rightX + rightWidth, sY + 7.5, { align: 'right' })
+  }
+
+  if (isProforma) {
+    const discY = Math.max(sY + 14, wordsY + 20)
+    doc.setFillColor(248, 250, 252)
+    doc.setDrawColor(203, 213, 225)
+    doc.setLineWidth(0.25)
+    doc.roundedRect(PAGE_MARGIN, discY, CONTENT_WIDTH, 13, 1.5, 1.5, 'FD')
+
+    doc.setFont('helvetica', 'bold')
+    doc.setFontSize(8)
+    doc.setTextColor(15, 23, 42)
+    doc.text('THIS IS NOT A TAX INVOICE', PAGE_WIDTH / 2, discY + 5, { align: 'center' })
+
+    doc.setFont('helvetica', 'normal')
+    doc.setFontSize(7.2)
+    doc.setTextColor(100, 116, 139)
+    doc.text('This document is issued for estimation purposes only.', PAGE_WIDTH / 2, discY + 9.8, { align: 'center' })
   }
 
   return doc
@@ -462,7 +501,7 @@ export async function createProfessionalInvoicePdf(model) {
 
 export async function downloadProfessionalInvoicePdf(model) {
   const pdf = await createProfessionalInvoicePdf(model)
-  pdf.save(safeFilename(model.invoiceNumber))
+  pdf.save(safeFilename(model))
 }
 function getInvoicePrintStyles() {
   return `
@@ -835,6 +874,30 @@ function getInvoicePrintStyles() {
       font-size: 9px !important;
       margin-top: 1px !important;
     }
+    .invoice-document__disclaimer {
+      margin-top: 8px !important;
+      padding: 10px 14px !important;
+      border: 1px solid #cbd5e1 !important;
+      border-left: 3px solid #059669 !important;
+      border-radius: 6px !important;
+      background: #f8fafc !important;
+      text-align: center !important;
+      break-inside: avoid !important;
+    }
+    .invoice-document__disclaimer-title {
+      display: block !important;
+      color: #0f172a !important;
+      font-size: 10.5px !important;
+      font-weight: 800 !important;
+      letter-spacing: 0.06em !important;
+      text-transform: uppercase !important;
+      margin-bottom: 2px !important;
+    }
+    .invoice-document__disclaimer-text {
+      color: #64748b !important;
+      font-size: 9.5px !important;
+      margin: 0 !important;
+    }
   `;
 }
 
@@ -871,7 +934,7 @@ export async function printInvoiceDocument(model) {
 <html>
 <head>
   <meta charset="utf-8" />
-  <title>Invoice - ${model.invoiceNumber || 'Print'}</title>
+  <title>${model.invoiceType === 'PROFORMA' ? 'Proforma Invoice' : `Invoice - ${model.invoiceNumber || 'Print'}`}</title>
 </head>
 <body style="margin: 0; padding: 0; background: #ffffff;">
   <div id="print-root"></div>

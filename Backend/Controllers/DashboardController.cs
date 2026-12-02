@@ -32,7 +32,7 @@ namespace IMSBackend.Controllers
 
             var totalSales =
                 await _context.Invoices.AsNoTracking()
-                    .Where(x => !x.IsCancelled)
+                    .Where(x => !x.IsCancelled && (x.InvoiceType == "SALES" || x.InvoiceType == null))
                     .SumAsync(x => (decimal?)x.TotalAmount, cancellationToken) ?? 0;
 
             var totalPurchases =
@@ -87,7 +87,8 @@ namespace IMSBackend.Controllers
                 from invoice in _context.Invoices
                 join customer in _context.Customers
                     on invoice.CustomerId equals customer.CustomerId
-                where !invoice.IsCancelled
+                where !invoice.IsCancelled &&
+                      (invoice.InvoiceType == "SALES" || invoice.InvoiceType == null)
                 orderby invoice.InvoiceDate descending
                 select new
                 {
@@ -142,7 +143,8 @@ namespace IMSBackend.Controllers
             var rawSales = await (
                 from invoice in _context.Invoices.AsNoTracking()
                 where invoice.InvoiceDate != null &&
-                      !invoice.IsCancelled
+                      !invoice.IsCancelled &&
+                      (invoice.InvoiceType == "SALES" || invoice.InvoiceType == null)
                 group invoice by new
                 {
                     invoice.InvoiceDate!.Value.Year,

@@ -24,6 +24,9 @@ namespace IMSBackend.Models
         [Column("warehouse_id")]
         public int? WarehouseId { get; set; }
 
+        [Column("invoice_type")]
+        public string InvoiceType { get; set; } = "SALES";
+
         // =========================================================
         // BUSINESS DETAILS SNAPSHOT
         // =========================================================
@@ -56,6 +59,12 @@ namespace IMSBackend.Models
 
         [Column("billing_address")]
         public string? BillingAddress { get; set; }
+
+        [Column("notes")]
+        public string? Notes { get; set; }
+
+        [Column("proforma_invoice_id")]
+        public int? ProformaInvoiceId { get; set; }
 
         [Column("invoice_number")]
         public string? InvoiceNumber { get; set; }

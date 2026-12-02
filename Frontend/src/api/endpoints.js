@@ -150,9 +150,16 @@ export const API_ENDPOINTS = {
 
   invoices: {
     list: "/Invoices",
+    nextNumber: "/Invoices/next-number",
     byId: (id) => `/Invoices/${id}`,
     pdf: (id) => `/Invoices/${id}/pdf`,
     sendEmail: (id) => `/Invoices/${id}/send-email`,
+  },
+
+  proformaInvoices: {
+    list: "/ProformaInvoices",
+    byId: (id) => `/ProformaInvoices/${id}`,
+    pdf: (id) => `/ProformaInvoices/${id}/pdf`,
   },
 
   notifications: {

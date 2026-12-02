@@ -8,6 +8,10 @@ public class InvoiceItemDto
 
     public decimal Price { get; set; }
 
+    public decimal DiscountPercent { get; set; }
+
+    public decimal DiscountAmount { get; set; }
+
     public decimal TaxPercent { get; set; }
 
     public decimal TaxAmount { get; set; }

@@ -685,6 +685,8 @@ CREATE TABLE `invoice_items` (
   `variant_id` int DEFAULT NULL,
   `quantity` decimal(10,2) DEFAULT NULL,
   `price` decimal(10,2) DEFAULT NULL,
+  `discount_percent` decimal(18,2) NOT NULL DEFAULT '0.00',
+  `discount_amount` decimal(18,2) NOT NULL DEFAULT '0.00',
   `total` decimal(12,2) DEFAULT NULL,
   `tax_amount` decimal(18,2) NOT NULL DEFAULT '0.00',
   `tax_percent` decimal(18,2) NOT NULL DEFAULT '0.00',
@@ -720,6 +722,7 @@ CREATE TABLE `invoices` (
   `so_id` int DEFAULT NULL,
   `customer_id` int DEFAULT NULL,
   `warehouse_id` int DEFAULT NULL,
+  `invoice_type` varchar(20) NOT NULL DEFAULT 'SALES',
   `invoice_number` varchar(100) DEFAULT NULL,
   `invoice_date` datetime DEFAULT NULL,
   `due_date` date DEFAULT NULL,
@@ -742,6 +745,8 @@ CREATE TABLE `invoices` (
   `customer_name` varchar(255) DEFAULT NULL,
   `customer_mobile` varchar(50) DEFAULT NULL,
   `billing_address` text,
+  `notes` text,
+  `proforma_invoice_id` int DEFAULT NULL,
   PRIMARY KEY (`invoice_id`),
   UNIQUE KEY `invoice_number` (`invoice_number`),
   KEY `so_id` (`so_id`),
@@ -760,9 +765,101 @@ CREATE TABLE `invoices` (
 
 LOCK TABLES `invoices` WRITE;
 /*!40000 ALTER TABLE `invoices` DISABLE KEYS */;
-INSERT INTO `invoices` VALUES (16,NULL,19,2,'INV-20261126-001','2026-11-26 00:00:00',NULL,'Partially Paid',177000.00,77000.00,100000.00,0,NULL,NULL,0,NULL,NULL,'Shyam Agro Tools','Shyam','9876543213','kurapatibhargava5@gmail.com','hyderabad, telangana','','Saiteja','9876543211','3-105, jagadher gutta, kphb');
+INSERT INTO `invoices` VALUES (16,NULL,19,2,'SALES','INV-20261126-001','2026-11-26 00:00:00',NULL,'Partially Paid',177000.00,77000.00,100000.00,0,NULL,NULL,0,NULL,NULL,'Shyam Agro Tools','Shyam','9876543213','kurapatibhargava5@gmail.com','hyderabad, telangana','','Saiteja','9876543211','3-105, jagadher gutta, kphb',NULL,NULL);
 /*!40000 ALTER TABLE `invoices` ENABLE KEYS */;
 UNLOCK TABLES;
+
+--
+-- Table structure for table `invoice_number_sequences`
+--
+
+DROP TABLE IF EXISTS `invoice_number_sequences`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!50503 SET character_set_client = utf8mb4 */;
+CREATE TABLE `invoice_number_sequences` (
+  `date_key` varchar(8) NOT NULL,
+  `last_sequence` int NOT NULL DEFAULT '0',
+  `updated_at` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  PRIMARY KEY (`date_key`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+/*!40101 SET character_set_client = @saved_cs_client */;
+
+--
+-- Table structure for table `proforma_invoices`
+--
+
+DROP TABLE IF EXISTS `proforma_invoices`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!50503 SET character_set_client = utf8mb4 */;
+CREATE TABLE `proforma_invoices` (
+  `proforma_id` int NOT NULL AUTO_INCREMENT,
+  `proforma_uuid` char(36) NOT NULL,
+  `invoice_type` varchar(20) NOT NULL DEFAULT 'PROFORMA',
+  `customer_id` int DEFAULT NULL,
+  `warehouse_id` int DEFAULT NULL,
+  `business_name` varchar(255) DEFAULT NULL,
+  `business_owner_name` varchar(255) DEFAULT NULL,
+  `business_mobile` varchar(50) DEFAULT NULL,
+  `business_email` varchar(255) DEFAULT NULL,
+  `business_address` text,
+  `business_gst_number` varchar(100) DEFAULT NULL,
+  `customer_name` varchar(255) DEFAULT NULL,
+  `customer_mobile` varchar(50) DEFAULT NULL,
+  `customer_email` varchar(255) DEFAULT NULL,
+  `billing_address` text,
+  `proforma_date` datetime NOT NULL,
+  `status` varchar(32) NOT NULL DEFAULT 'Active',
+  `subtotal` decimal(18,2) NOT NULL DEFAULT '0.00',
+  `discount_total` decimal(18,2) NOT NULL DEFAULT '0.00',
+  `tax_total` decimal(18,2) NOT NULL DEFAULT '0.00',
+  `total_amount` decimal(18,2) NOT NULL DEFAULT '0.00',
+  `notes` text,
+  `converted_invoice_id` int DEFAULT NULL,
+  `converted_at` datetime DEFAULT NULL,
+  `created_by` int DEFAULT NULL,
+  `is_deleted` tinyint(1) NOT NULL DEFAULT '0',
+  `created_at` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  `updated_at` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  PRIMARY KEY (`proforma_id`),
+  UNIQUE KEY `uq_proforma_uuid` (`proforma_uuid`),
+  KEY `idx_proforma_customer_id` (`customer_id`),
+  KEY `idx_proforma_warehouse_id` (`warehouse_id`),
+  KEY `idx_proforma_status_deleted` (`status`,`is_deleted`),
+  KEY `idx_proforma_converted_invoice` (`converted_invoice_id`),
+  CONSTRAINT `fk_proforma_customer` FOREIGN KEY (`customer_id`) REFERENCES `customers` (`customer_id`) ON DELETE SET NULL,
+  CONSTRAINT `fk_proforma_warehouse` FOREIGN KEY (`warehouse_id`) REFERENCES `warehouses` (`warehouse_id`) ON DELETE SET NULL,
+  CONSTRAINT `fk_proforma_converted_invoice` FOREIGN KEY (`converted_invoice_id`) REFERENCES `invoices` (`invoice_id`) ON DELETE SET NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+/*!40101 SET character_set_client = @saved_cs_client */;
+
+--
+-- Table structure for table `proforma_invoice_items`
+--
+
+DROP TABLE IF EXISTS `proforma_invoice_items`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!50503 SET character_set_client = utf8mb4 */;
+CREATE TABLE `proforma_invoice_items` (
+  `id` int NOT NULL AUTO_INCREMENT,
+  `proforma_id` int NOT NULL,
+  `product_id` int NOT NULL,
+  `variant_id` int DEFAULT NULL,
+  `quantity` decimal(18,2) NOT NULL DEFAULT '0.00',
+  `price` decimal(18,2) NOT NULL DEFAULT '0.00',
+  `discount_percent` decimal(18,2) NOT NULL DEFAULT '0.00',
+  `discount_amount` decimal(18,2) NOT NULL DEFAULT '0.00',
+  `tax_percent` decimal(18,2) NOT NULL DEFAULT '0.00',
+  `tax_amount` decimal(18,2) NOT NULL DEFAULT '0.00',
+  `total` decimal(18,2) NOT NULL DEFAULT '0.00',
+  `unit` varchar(64) DEFAULT NULL,
+  `hsn` varchar(64) DEFAULT NULL,
+  PRIMARY KEY (`id`),
+  KEY `idx_proforma_items_proforma_id` (`proforma_id`),
+  KEY `idx_proforma_items_product_id` (`product_id`),
+  CONSTRAINT `fk_proforma_items_proforma` FOREIGN KEY (`proforma_id`) REFERENCES `proforma_invoices` (`proforma_id`) ON DELETE CASCADE,
+  CONSTRAINT `fk_proforma_items_product` FOREIGN KEY (`product_id`) REFERENCES `products` (`product_id`) ON DELETE RESTRICT
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+/*!40101 SET character_set_client = @saved_cs_client */;
 
 --
 -- Table structure for table `location_movements`

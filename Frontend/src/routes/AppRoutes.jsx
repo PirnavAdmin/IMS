@@ -251,6 +251,7 @@ export default function AppRoutes({ data, actions }) {
               <CreateInvoice
                 customers={data.customers}
                 products={data.products}
+                warehouses={data.warehouses}
               />,
             )}
           />

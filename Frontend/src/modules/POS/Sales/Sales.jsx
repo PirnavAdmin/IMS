@@ -1,8 +1,9 @@
 import { useCallback, useEffect, useMemo, useState } from 'react'
 import { createPortal } from 'react-dom'
-import { useNavigate } from 'react-router-dom'
+import { useNavigate, useSearchParams } from 'react-router-dom'
 import {
   AlertCircle,
+  ArrowRightLeft,
   Check,
   CheckCircle2,
   Clock,
@@ -11,6 +12,7 @@ import {
   FileText,
   LoaderCircle,
   Mail,
+  Pencil,
   Plus,
   Printer,
   ReceiptText,
@@ -21,9 +23,12 @@ import {
 } from 'lucide-react'
 import {
   deleteInvoice,
+  deleteProformaInvoice,
   getInvoiceById,
   getInvoiceCompanyProfile,
   getInvoices,
+  getProformaInvoiceById,
+  getProformaInvoices,
   sendInvoiceEmail,
 } from '../../../api/businessApi'
 import { showToast } from '../../../components/common/toast'
@@ -78,11 +83,18 @@ function InvoiceStatusBadge({ status, balanceAmount, dueDate }) {
 export default function Sales({ customers = [] }) {
   const { hasPermission } = useAuth()
   const navigate = useNavigate()
+  const [searchParams, setSearchParams] = useSearchParams()
+  const activeTab = searchParams.get('tab') === 'proforma' ? 'proforma' : 'sales'
+
   const [invoices, setInvoices] = useState([])
+  const [proformaInvoices, setProformaInvoices] = useState([])
   const [selectedInvoiceIds, setSelectedInvoiceIds] = useState([])
   const [isLoading, setIsLoading] = useState(true)
+  const [isProformaLoading, setIsProformaLoading] = useState(true)
   const [error, setError] = useState('')
+  const [proformaError, setProformaError] = useState('')
   const [deleteTarget, setDeleteTarget] = useState(null)
+  const [deleteProformaTarget, setDeleteProformaTarget] = useState(null)
   const [actionId, setActionId] = useState('')
   const [detailsTarget, setDetailsTarget] = useState(null)
   const [detailsLoading, setDetailsLoading] = useState(false)
@@ -90,9 +102,40 @@ export default function Sales({ customers = [] }) {
   const [detailDocumentModel, setDetailDocumentModel] = useState(null)
 
   const [statusFilter, setStatusFilter] = useState('all')
+  const [proformaStatusFilter, setProformaStatusFilter] = useState('all')
 
   const canCreate = hasPermission('sales', 'create') || hasPermission('accounting', 'create')
+  const canEdit = hasPermission('sales', 'edit') || hasPermission('accounting', 'edit') || canCreate
   const canDelete = hasPermission('sales', 'delete') || hasPermission('accounting', 'delete')
+
+  function handleTabChange(tabKey) {
+    setSelectedInvoiceIds([])
+    if (tabKey === 'proforma') {
+      setSearchParams({ tab: 'proforma' }, { replace: true })
+    } else {
+      setSearchParams({}, { replace: true })
+    }
+  }
+
+  const loadProformaWorkspace = useCallback(async ({ silent = false } = {}) => {
+    if (!silent) {
+      setIsProformaLoading(true)
+    }
+    setProformaError('')
+    try {
+      const response = await getProformaInvoices()
+      if (response.success) {
+        setProformaInvoices(response.data ?? [])
+      } else {
+        setProformaInvoices([])
+        setProformaError(response.error || 'Unable to load proforma invoices.')
+      }
+    } catch (err) {
+      setProformaError(err instanceof Error ? err.message : 'Unable to load proforma invoices.')
+    } finally {
+      setIsProformaLoading(false)
+    }
+  }, [])
 
   const loadInvoiceWorkspace = useCallback(async ({ silent = false } = {}) => {
     if (!silent) {
@@ -141,7 +184,8 @@ export default function Sales({ customers = [] }) {
 
   useEffect(() => {
     loadInvoiceWorkspace()
-  }, [loadInvoiceWorkspace])
+    loadProformaWorkspace()
+  }, [loadInvoiceWorkspace, loadProformaWorkspace])
 
   const summary = useMemo(() => {
     const totalValue = invoices.reduce(
@@ -192,14 +236,55 @@ export default function Sales({ customers = [] }) {
     })
   }, [statusFilter, tableInvoices])
 
+  const proformaSummary = useMemo(() => {
+    const activeCount = proformaInvoices.filter(
+      (item) => String(item.status || '').toLowerCase() !== 'converted',
+    ).length
+    const convertedCount = proformaInvoices.filter(
+      (item) => String(item.status || '').toLowerCase() === 'converted',
+    ).length
+    const estimatedValue = proformaInvoices.reduce(
+      (sum, item) => sum + Number(item.totalAmount || 0),
+      0,
+    )
+
+    return {
+      total: proformaInvoices.length,
+      activeCount,
+      convertedCount,
+      estimatedValue,
+    }
+  }, [proformaInvoices])
+
+  const tableProformas = useMemo(
+    () => proformaInvoices.map((proforma, index) => ({
+      ...proforma,
+      serialNumber: index + 1,
+      __rowKey: `proforma-${proforma.proformaId || proforma.id || index}`,
+    })),
+    [proformaInvoices],
+  )
+
+  const filteredProformas = useMemo(() => {
+    if (proformaStatusFilter === 'all') {
+      return tableProformas
+    }
+    return tableProformas.filter(
+      (item) => String(item.status || '').trim().toLowerCase() === proformaStatusFilter,
+    )
+  }, [proformaStatusFilter, tableProformas])
+
   async function prepareInvoiceDocument(invoice) {
-    const id = invoice.invoiceId || invoice.id
+    const isProforma = invoice?.invoiceType === 'PROFORMA'
+    const id = isProforma
+      ? (invoice.proformaId || invoice.id)
+      : (invoice.invoiceId || invoice.id)
     if (!id) {
       throw new Error('Invoice identifier is unavailable. The invoice was not generated.')
     }
 
     const [invoiceResponse, companyResponse] = await Promise.all([
-      getInvoiceById(id),
+      isProforma ? getProformaInvoiceById(id) : getInvoiceById(id),
       getInvoiceCompanyProfile(),
     ])
 
@@ -210,6 +295,7 @@ export default function Sales({ customers = [] }) {
     const fullInvoice = {
       ...invoice,
       ...invoiceResponse.data,
+      invoiceType: isProforma ? 'PROFORMA' : (invoiceResponse.data.invoiceType || 'SALES'),
       items: invoiceResponse.data.items?.length
         ? invoiceResponse.data.items
         : invoice.items || [],
@@ -231,8 +317,9 @@ export default function Sales({ customers = [] }) {
   }
 
   async function handleDownloadPdf(invoice) {
-    const id = invoice.invoiceId || invoice.id
-    setActionId(`pdf-${id}`)
+    const isProforma = invoice?.invoiceType === 'PROFORMA'
+    const id = isProforma ? (invoice.proformaId || invoice.id) : (invoice.invoiceId || invoice.id)
+    setActionId(`${isProforma ? 'proforma-pdf' : 'pdf'}-${id}`)
 
     try {
       const { model } = await prepareInvoiceDocument(invoice)
@@ -240,13 +327,13 @@ export default function Sales({ customers = [] }) {
       await downloadProfessionalInvoicePdf(model)
       showToast({
         type: 'success',
-        title: 'Invoices',
-        message: 'Invoice PDF downloaded.',
+        title: isProforma ? 'Proforma Invoices' : 'Invoices',
+        message: isProforma ? 'Proforma invoice PDF downloaded.' : 'Invoice PDF downloaded.',
       })
     } catch (err) {
       showToast({
         type: 'error',
-        title: 'Invoices',
+        title: isProforma ? 'Proforma Invoices' : 'Invoices',
         message: err instanceof Error ? err.message : 'Unable to generate invoice PDF.',
       })
     } finally {
@@ -255,12 +342,15 @@ export default function Sales({ customers = [] }) {
   }
 
   async function handlePrintInvoice(invoice) {
-    const id = invoice.invoiceId || invoice.id
-    setActionId(`print-${id}`)
+    const isProforma = invoice?.invoiceType === 'PROFORMA'
+    const id = isProforma ? (invoice.proformaId || invoice.id) : (invoice.invoiceId || invoice.id)
+    setActionId(`${isProforma ? 'proforma-print' : 'print'}-${id}`)
 
     try {
       let model = detailDocumentModel
-      if (!model || String(detailsTarget?.invoiceId || detailsTarget?.id) !== String(id)) {
+      const currentDetailsId = detailsTarget?.proformaId || detailsTarget?.invoiceId || detailsTarget?.id
+      const currentDetailsIsProforma = detailsTarget?.invoiceType === 'PROFORMA'
+      if (!model || String(currentDetailsId) !== String(id) || currentDetailsIsProforma !== isProforma) {
         const prepared = await prepareInvoiceDocument(invoice)
         model = prepared.model
       }
@@ -269,12 +359,54 @@ export default function Sales({ customers = [] }) {
     } catch (err) {
       showToast({
         type: 'error',
-        title: 'Invoices',
+        title: isProforma ? 'Proforma Invoices' : 'Invoices',
         message: err instanceof Error ? err.message : 'Unable to print invoice.',
       })
     } finally {
       setActionId('')
     }
+  }
+
+  async function confirmDeleteProforma() {
+    if (!deleteProformaTarget) return
+    const id = deleteProformaTarget.proformaId || deleteProformaTarget.id
+    setActionId(`delete-proforma-${id}`)
+    try {
+      const response = await deleteProformaInvoice(id)
+      if (!response.success) {
+        showToast({
+          type: 'error',
+          title: 'Proforma Invoices',
+          message: response.error || 'Proforma invoice could not be deleted.',
+        })
+        return
+      }
+      setProformaInvoices((current) =>
+        current.filter((item) => String(item.proformaId || item.id) !== String(id)),
+      )
+      setDeleteProformaTarget(null)
+      showToast({
+        type: 'success',
+        title: 'Proforma Invoices',
+        message: 'Proforma invoice deleted successfully.',
+      })
+    } finally {
+      setActionId('')
+    }
+  }
+
+  function handleConvertProforma(proforma) {
+    const id = proforma?.proformaId || proforma?.id
+    if (!id) return
+    if (String(proforma.status || '').toLowerCase() === 'converted' || proforma.convertedInvoiceId) {
+      showToast({
+        type: 'warning',
+        title: 'Proforma Invoices',
+        message: 'This proforma invoice has already been converted to a Sales Invoice.',
+      })
+      return
+    }
+    navigate(`/pos/sales/create?convertProformaId=${id}`)
   }
 
   async function handleSendEmail(invoice) {
@@ -552,33 +684,242 @@ export default function Sales({ customers = [] }) {
     },
   ]
 
+  const proformaColumns = [
+    {
+      key: 'serialNumber',
+      label: 'S.No.',
+      sortable: false,
+      tableWidth: 72,
+      style: { width: 72, minWidth: 64, textAlign: 'center' },
+      headerStyle: { width: 72, minWidth: 64, textAlign: 'center' },
+      render: (proforma, _index, sNo) => (
+        <span style={{ display: 'inline-block', width: '100%', textAlign: 'center', fontWeight: 600, color: '#475569' }}>
+          {sNo ?? proforma.serialNumber}
+        </span>
+      ),
+    },
+    {
+      key: 'proformaDate',
+      label: 'Date',
+      sortable: true,
+      tableWidth: 150,
+      style: { width: 150, minWidth: 130 },
+      headerStyle: { width: 150, minWidth: 130 },
+      sortValue: (proforma) => new Date(proforma.proformaDate || 0).getTime() || 0,
+      render: (proforma) => (
+        <span style={{ whiteSpace: 'nowrap', fontWeight: 600 }}>
+          {proforma.proformaDate ? formatDate(proforma.proformaDate) : 'Not set'}
+        </span>
+      ),
+    },
+    {
+      key: 'customerName',
+      label: 'Customer Name',
+      sortable: true,
+      mobilePrimary: true,
+      tableWidth: 220,
+      style: { width: 220, minWidth: 180 },
+      headerStyle: { width: 220, minWidth: 180 },
+      searchValue: (proforma) => `${proforma.customerName || ''} ${proforma.customerMobile || ''} ${proforma.status || ''}`,
+      render: (proforma) => (
+        <div className="sales-page__customer-cell">
+          <UserRound size={15} />
+          <button
+            type="button"
+            className="sales-page__invoice-link"
+            onClick={(e) => {
+              e.stopPropagation()
+              handleViewDetails(proforma)
+            }}
+            title="View Proforma Details"
+          >
+            {proforma.customerName || 'No customer'}
+          </button>
+        </div>
+      ),
+    },
+    {
+      key: 'customerMobile',
+      label: 'Mobile Number',
+      sortable: true,
+      tableWidth: 150,
+      style: { width: 150, minWidth: 130 },
+      headerStyle: { width: 150, minWidth: 130 },
+      searchValue: (proforma) => proforma.customerMobile || '',
+      render: (proforma) => (
+        <span style={{ whiteSpace: 'nowrap', fontWeight: 500 }}>
+          {proforma.customerMobile || '—'}
+        </span>
+      ),
+    },
+    {
+      key: 'itemCount',
+      label: 'Total Items',
+      sortable: true,
+      tableWidth: 110,
+      style: { width: 110, minWidth: 95, textAlign: 'center' },
+      headerStyle: { width: 110, minWidth: 95, textAlign: 'center' },
+      render: (proforma) => (
+        <span style={{ display: 'inline-block', width: '100%', textAlign: 'center', fontWeight: 600 }}>
+          {proforma.items?.length ? proforma.items.length : (proforma.itemCount || 1)}
+        </span>
+      ),
+    },
+    {
+      key: 'totalAmount',
+      label: 'Total Amount',
+      sortable: true,
+      tableWidth: 140,
+      style: { width: 140, minWidth: 120 },
+      headerStyle: { width: 140, minWidth: 120 },
+      sortValue: (proforma) => Number(proforma.totalAmount || 0),
+      render: (proforma) => (
+        <strong style={{ whiteSpace: 'nowrap', fontWeight: 600 }}>
+          {formatCurrency(proforma.totalAmount)}
+        </strong>
+      ),
+    },
+    {
+      key: 'status',
+      label: 'Status',
+      sortable: true,
+      mobileStatus: true,
+      tableWidth: 130,
+      style: { width: 130, minWidth: 115 },
+      headerStyle: { width: 130, minWidth: 115 },
+      render: (proforma) => {
+        const isConverted = String(proforma.status || '').toLowerCase() === 'converted'
+        return (
+          <StatusBadge
+            status={isConverted ? 'Converted' : (proforma.status || 'Active')}
+            type={isConverted ? 'info' : 'draft'}
+          />
+        )
+      },
+    },
+    {
+      key: 'actions',
+      label: 'Actions',
+      searchable: false,
+      hideable: false,
+      className: 'sales-page__col-actions',
+      tableWidth: 80,
+      style: { width: 80, minWidth: 70, maxWidth: 80 },
+      headerStyle: { width: 80, minWidth: 70, maxWidth: 80 },
+      render: (proforma) => {
+        const id = proforma.proformaId || proforma.id
+        const isConverted = String(proforma.status || '').toLowerCase() === 'converted' || Boolean(proforma.convertedInvoiceId)
+
+        return (
+          <ActionMenu
+            iconOnly
+            label={`Actions for ${proforma.customerName || 'Proforma'}`}
+            actions={[
+              {
+                key: 'view',
+                label: 'View',
+                icon: Eye,
+                onClick: () => handleViewDetails(proforma),
+              },
+              canEdit ? {
+                key: 'edit',
+                label: isConverted ? 'Edit (Converted)' : 'Edit',
+                icon: Pencil,
+                disabled: isConverted,
+                onClick: () => navigate(`/pos/sales/create?proformaId=${id}`),
+              } : null,
+              {
+                key: 'print',
+                label: actionId === `proforma-print-${id}` ? 'Preparing print...' : 'Print',
+                icon: actionId === `proforma-print-${id}` ? LoaderCircle : Printer,
+                disabled: actionId === `proforma-print-${id}`,
+                onClick: () => handlePrintInvoice(proforma),
+              },
+              {
+                key: 'pdf',
+                label: actionId === `proforma-pdf-${id}` ? 'Downloading...' : 'Download PDF',
+                icon: actionId === `proforma-pdf-${id}` ? LoaderCircle : Download,
+                disabled: actionId === `proforma-pdf-${id}`,
+                onClick: () => handleDownloadPdf(proforma),
+              },
+              canCreate ? {
+                key: 'convert',
+                label: isConverted ? 'Already Converted' : 'Convert to Sales Invoice',
+                icon: ArrowRightLeft,
+                disabled: isConverted,
+                onClick: () => handleConvertProforma(proforma),
+              } : null,
+              canDelete ? {
+                key: 'delete',
+                label: 'Delete',
+                icon: Trash2,
+                variant: 'danger',
+                disabled: isConverted || actionId === `delete-proforma-${id}`,
+                onClick: () => setDeleteProformaTarget(proforma),
+              } : null,
+            ]}
+          />
+        )
+      },
+    },
+  ]
+
+  const activeError = activeTab === 'proforma' ? proformaError : error
+  const activeLoading = activeTab === 'proforma' ? isProformaLoading : isLoading
+  const isDetailProforma = detailedInvoice?.invoiceType === 'PROFORMA'
+  const detailId = detailedInvoice?.proformaId || detailedInvoice?.invoiceId || detailedInvoice?.id
+  const isDetailConverted = isDetailProforma && (
+    String(detailedInvoice?.status || '').toLowerCase() === 'converted' ||
+    Boolean(detailedInvoice?.convertedInvoiceId)
+  )
+
   return (
     <div className="page sales-page">
       <header className="sales-page__compact-header" aria-label="Sales invoice summary">
         <div className="sales-page__compact-main">
           <h1>Sales</h1>
-          <div className="sales-page__metrics" aria-label="Invoice metrics">
-            <span className="sales-page__metric sales-page__metric--success">
-              <FileText size={13} className="sales-page__metric-icon" aria-hidden="true" />
-              <strong className="sales-page__metric-count">{summary.total}</strong>
-              <span className="sales-page__metric-label">Invoices</span>
-            </span>
-            <span className="sales-page__metric sales-page__metric--info">
-              <TrendingUp size={13} className="sales-page__metric-icon" aria-hidden="true" />
-              <strong className="sales-page__metric-count">{formatCurrency(summary.totalValue)}</strong>
-              <span className="sales-page__metric-label">Sales</span>
-            </span>
-            <span className="sales-page__metric sales-page__metric--value">
-              <CheckCircle2 size={13} className="sales-page__metric-icon" aria-hidden="true" />
-              <strong className="sales-page__metric-count">{formatCurrency(summary.paidValue)}</strong>
-              <span className="sales-page__metric-label">Paid</span>
-            </span>
-            <span className="sales-page__metric sales-page__metric--warning" title="Balance">
-              <Clock size={13} className="sales-page__metric-icon" aria-hidden="true" />
-              <strong className="sales-page__metric-count">{formatCurrency(summary.balanceValue)}</strong>
-              <span className="sales-page__metric-label">Balance</span>
-            </span>
-          </div>
+          {activeTab === 'sales' ? (
+            <div className="sales-page__metrics" aria-label="Invoice metrics">
+              <span className="sales-page__metric sales-page__metric--success">
+                <FileText size={13} className="sales-page__metric-icon" aria-hidden="true" />
+                <strong className="sales-page__metric-count">{summary.total}</strong>
+                <span className="sales-page__metric-label">Invoices</span>
+              </span>
+              <span className="sales-page__metric sales-page__metric--info">
+                <TrendingUp size={13} className="sales-page__metric-icon" aria-hidden="true" />
+                <strong className="sales-page__metric-count">{formatCurrency(summary.totalValue)}</strong>
+                <span className="sales-page__metric-label">Sales</span>
+              </span>
+              <span className="sales-page__metric sales-page__metric--value">
+                <CheckCircle2 size={13} className="sales-page__metric-icon" aria-hidden="true" />
+                <strong className="sales-page__metric-count">{formatCurrency(summary.paidValue)}</strong>
+                <span className="sales-page__metric-label">Paid</span>
+              </span>
+              <span className="sales-page__metric sales-page__metric--warning" title="Balance">
+                <Clock size={13} className="sales-page__metric-icon" aria-hidden="true" />
+                <strong className="sales-page__metric-count">{formatCurrency(summary.balanceValue)}</strong>
+                <span className="sales-page__metric-label">Balance</span>
+              </span>
+            </div>
+          ) : (
+            <div className="sales-page__metrics" aria-label="Proforma invoice metrics">
+              <span className="sales-page__metric sales-page__metric--success">
+                <FileText size={13} className="sales-page__metric-icon" aria-hidden="true" />
+                <strong className="sales-page__metric-count">{proformaSummary.total}</strong>
+                <span className="sales-page__metric-label">Proformas</span>
+              </span>
+              <span className="sales-page__metric sales-page__metric--info">
+                <Clock size={13} className="sales-page__metric-icon" aria-hidden="true" />
+                <strong className="sales-page__metric-count">{proformaSummary.activeCount}</strong>
+                <span className="sales-page__metric-label">Active</span>
+              </span>
+              <span className="sales-page__metric sales-page__metric--value">
+                <CheckCircle2 size={13} className="sales-page__metric-icon" aria-hidden="true" />
+                <strong className="sales-page__metric-count">{proformaSummary.convertedCount}</strong>
+                <span className="sales-page__metric-label">Converted</span>
+              </span>
+            </div>
+          )}
         </div>
         {canCreate ? (
           <button
@@ -592,121 +933,197 @@ export default function Sales({ customers = [] }) {
         ) : null}
       </header>
 
-      {error ? (
+      <div className="sales-page__tabs" role="tablist" aria-label="Invoice type tabs">
+        <button
+          type="button"
+          role="tab"
+          aria-selected={activeTab === 'sales'}
+          className={`sales-page__tab${activeTab === 'sales' ? ' is-active' : ''}`}
+          onClick={() => handleTabChange('sales')}
+        >
+          <ReceiptText size={14} aria-hidden="true" />
+          <span>Sales Invoices</span>
+          <span className="sales-page__tab-count">{invoices.length}</span>
+        </button>
+        <button
+          type="button"
+          role="tab"
+          aria-selected={activeTab === 'proforma'}
+          className={`sales-page__tab${activeTab === 'proforma' ? ' is-active' : ''}`}
+          onClick={() => handleTabChange('proforma')}
+        >
+          <FileText size={14} aria-hidden="true" />
+          <span>Proforma Invoices</span>
+          <span className="sales-page__tab-count">{proformaInvoices.length}</span>
+        </button>
+      </div>
+
+      {activeError ? (
         <div className="message-box message-box--error page-error-banner sales-page__error-banner" role="alert">
           <div className="sales-page__error-content">
             <AlertCircle size={18} className="sales-page__error-icon" aria-hidden="true" />
-            <span className="sales-page__error-text">{error}</span>
+            <span className="sales-page__error-text">{activeError}</span>
           </div>
           <button
             type="button"
             className="button button-secondary sales-page__error-retry-button"
-            onClick={() => loadInvoiceWorkspace()}
-            disabled={isLoading}
+            onClick={() => (activeTab === 'proforma' ? loadProformaWorkspace() : loadInvoiceWorkspace())}
+            disabled={activeLoading}
           >
-            <RefreshCw size={14} className={isLoading ? 'animate-spin' : ''} />
+            <RefreshCw size={14} className={activeLoading ? 'animate-spin' : ''} />
             Retry
           </button>
         </div>
       ) : null}
 
       <div className="card sales-page__table-card">
-        <DataTable
-          className="sales-page__table"
-          rows={filteredInvoices}
-          columns={invoiceColumns}
-          loading={isLoading}
-          defaultPageSize={20}
-          defaultSortKey="invoiceDate"
-          defaultSortDirection="desc"
-          splitToolbar
-          onRowClick={(invoice) => handleViewDetails(invoice)}
-          showSearch={true}
-          searchPlaceholder="Search sales by invoice, customer, or status"
-          toolbarContent={selectedInvoices.length === 0 ? (
-            <FilterBar className="sales-page__toolbar-actions">
-              <button
-                type="button"
-                className="button button-secondary"
-                onClick={() => loadInvoiceWorkspace()}
-                disabled={isLoading}
-              >
-                <RefreshCw size={15} className={isLoading ? 'animate-spin' : ''} />
-                Refresh
-              </button>
-            </FilterBar>
-          ) : null}
-          filterContent={selectedInvoices.length === 0 ? (
-            <div className="sales-page__filters">
-              <div className="sales-page__status-filter">
-                <select
-                  value={statusFilter}
-                  onChange={(e) => setStatusFilter(e.target.value)}
-                  aria-label="Filter by status"
-                >
-                  <option value="all">All statuses</option>
-                  <option value="paid">Paid</option>
-                  <option value="partial">Partial</option>
-                  <option value="unpaid">Unpaid</option>
-                  <option value="overdue">Overdue</option>
-                </select>
-              </div>
-            </div>
-          ) : (
-            <FilterBar className="sales-page__selection-actions" ariaLabel="Selected invoice actions">
-              <div className="sales-selection-summary" aria-live="polite">
-                <Check size={15} />
-                <strong>{selectedInvoices.length} selected</strong>
-              </div>
-              <button
-                type="button"
-                className="button button-secondary sales-page__selection-button"
-                onClick={async () => {
-                  for (const invoice of selectedInvoices) {
-                    await handleDownloadPdf(invoice)
-                  }
-                }}
-                disabled={Boolean(actionId)}
-              >
-                <Download size={15} />
-                PDFs
-              </button>
-              <button
-                type="button"
-                className="button button-secondary sales-page__selection-button"
-                onClick={async () => {
-                  for (const invoice of selectedInvoices) {
-                    await handleSendEmail(invoice)
-                  }
-                }}
-                disabled={Boolean(actionId)}
-              >
-                <Mail size={15} />
-                Email
-              </button>
-              {canDelete ? (
+        {activeTab === 'sales' ? (
+          <DataTable
+            key="sales-invoices-table"
+            className="sales-page__table"
+            rows={filteredInvoices}
+            columns={invoiceColumns}
+            loading={isLoading}
+            defaultPageSize={20}
+            defaultSortKey="invoiceDate"
+            defaultSortDirection="desc"
+            splitToolbar
+            onRowClick={(invoice) => handleViewDetails(invoice)}
+            showSearch={true}
+            searchPlaceholder="Search sales by invoice, customer, or status"
+            toolbarContent={selectedInvoices.length === 0 ? (
+              <FilterBar className="sales-page__toolbar-actions">
                 <button
                   type="button"
-                  className="button button-secondary sales-page__selection-button sales-page__selection-button--danger"
-                  onClick={() => setDeleteTarget({ invoices: selectedInvoices })}
+                  className="button button-secondary"
+                  onClick={() => loadInvoiceWorkspace()}
+                  disabled={isLoading}
+                >
+                  <RefreshCw size={15} className={isLoading ? 'animate-spin' : ''} />
+                  Refresh
+                </button>
+              </FilterBar>
+            ) : null}
+            filterContent={selectedInvoices.length === 0 ? (
+              <div className="sales-page__filters">
+                <div className="sales-page__status-filter">
+                  <select
+                    value={statusFilter}
+                    onChange={(e) => setStatusFilter(e.target.value)}
+                    aria-label="Filter by status"
+                  >
+                    <option value="all">All statuses</option>
+                    <option value="paid">Paid</option>
+                    <option value="partial">Partial</option>
+                    <option value="unpaid">Unpaid</option>
+                    <option value="overdue">Overdue</option>
+                  </select>
+                </div>
+              </div>
+            ) : (
+              <FilterBar className="sales-page__selection-actions" ariaLabel="Selected invoice actions">
+                <div className="sales-selection-summary" aria-live="polite">
+                  <Check size={15} />
+                  <strong>{selectedInvoices.length} selected</strong>
+                </div>
+                <button
+                  type="button"
+                  className="button button-secondary sales-page__selection-button"
+                  onClick={async () => {
+                    for (const invoice of selectedInvoices) {
+                      await handleDownloadPdf(invoice)
+                    }
+                  }}
                   disabled={Boolean(actionId)}
                 >
-                  <Trash2 size={15} />
-                  Delete
+                  <Download size={15} />
+                  PDFs
                 </button>
-              ) : null}
-            </FilterBar>
-          )}
-          columnStorageKey="ims.sales.visibleColumns.compact.v3"
-          defaultVisibleColumnKeys={['invoiceNumber', 'customerName', 'invoiceDate', 'itemCount', 'totalAmount', 'paidAmount', 'paymentMethod', 'status', 'actions']}
-          fitExplicitColumnsToContainer
-          enableRowSelection
-          hideSelectionSummary
-          selectedRowKeys={selectedInvoiceIds}
-          onSelectionChange={setSelectedInvoiceIds}
-          keyField="__rowKey"
-          emptyMessage="No invoices available."
-        />
+                <button
+                  type="button"
+                  className="button button-secondary sales-page__selection-button"
+                  onClick={async () => {
+                    for (const invoice of selectedInvoices) {
+                      await handleSendEmail(invoice)
+                    }
+                  }}
+                  disabled={Boolean(actionId)}
+                >
+                  <Mail size={15} />
+                  Email
+                </button>
+                {canDelete ? (
+                  <button
+                    type="button"
+                    className="button button-secondary sales-page__selection-button sales-page__selection-button--danger"
+                    onClick={() => setDeleteTarget({ invoices: selectedInvoices })}
+                    disabled={Boolean(actionId)}
+                  >
+                    <Trash2 size={15} />
+                    Delete
+                  </button>
+                ) : null}
+              </FilterBar>
+            )}
+            columnStorageKey="ims.sales.visibleColumns.compact.v3"
+            defaultVisibleColumnKeys={['invoiceNumber', 'customerName', 'invoiceDate', 'itemCount', 'totalAmount', 'paidAmount', 'paymentMethod', 'status', 'actions']}
+            fitExplicitColumnsToContainer
+            enableRowSelection
+            hideSelectionSummary
+            selectedRowKeys={selectedInvoiceIds}
+            onSelectionChange={setSelectedInvoiceIds}
+            keyField="__rowKey"
+            emptyMessage="No invoices available."
+          />
+        ) : (
+          <DataTable
+            key="proforma-invoices-table"
+            className="sales-page__table"
+            rows={filteredProformas}
+            columns={proformaColumns}
+            loading={isProformaLoading}
+            defaultPageSize={20}
+            defaultSortKey="proformaDate"
+            defaultSortDirection="desc"
+            splitToolbar
+            onRowClick={(proforma) => handleViewDetails(proforma)}
+            showSearch={true}
+            searchPlaceholder="Search proforma by customer, mobile, or status"
+            toolbarContent={(
+              <FilterBar className="sales-page__toolbar-actions">
+                <button
+                  type="button"
+                  className="button button-secondary"
+                  onClick={() => loadProformaWorkspace()}
+                  disabled={isProformaLoading}
+                >
+                  <RefreshCw size={15} className={isProformaLoading ? 'animate-spin' : ''} />
+                  Refresh
+                </button>
+              </FilterBar>
+            )}
+            filterContent={(
+              <div className="sales-page__filters">
+                <div className="sales-page__status-filter">
+                  <select
+                    value={proformaStatusFilter}
+                    onChange={(e) => setProformaStatusFilter(e.target.value)}
+                    aria-label="Filter proforma by status"
+                  >
+                    <option value="all">All statuses</option>
+                    <option value="active">Active</option>
+                    <option value="converted">Converted</option>
+                  </select>
+                </div>
+              </div>
+            )}
+            columnStorageKey="ims.proformaInvoices.visibleColumns.v1"
+            defaultVisibleColumnKeys={['serialNumber', 'proformaDate', 'customerName', 'customerMobile', 'itemCount', 'totalAmount', 'status', 'actions']}
+            fitExplicitColumnsToContainer
+            keyField="__rowKey"
+            emptyMessage="No proforma invoices available."
+          />
+        )}
       </div>
 
 
@@ -755,10 +1172,49 @@ export default function Sales({ customers = [] }) {
         </FormModal>
       ) : null}
 
+      {deleteProformaTarget ? (
+        <FormModal
+          title="Delete Proforma Invoice"
+          onClose={() => (actionId ? undefined : setDeleteProformaTarget(null))}
+          dialogClassName="sales-page__confirm-dialog"
+        >
+          <div className="sales-page__confirm-content">
+            <div className="sales-page__confirm-icon">
+              <AlertCircle size={22} />
+            </div>
+            <div>
+              <h3>{deleteProformaTarget.customerName || 'Proforma Invoice'}</h3>
+              <p>
+                This removes the proforma estimation record ({formatCurrency(deleteProformaTarget.totalAmount)}). Stock, sales, and financial records will not be affected.
+              </p>
+            </div>
+          </div>
+          <div className="button-row sales-page__confirm-actions">
+            <button
+              className="button button-cancel button-secondary"
+              type="button"
+              onClick={() => setDeleteProformaTarget(null)}
+              disabled={Boolean(actionId)}
+            >
+              Cancel
+            </button>
+            <button
+              type="button"
+              className="button button-danger"
+              onClick={confirmDeleteProforma}
+              disabled={Boolean(actionId)}
+            >
+              {actionId ? <LoaderCircle size={16} className="animate-spin" /> : <Trash2 size={16} />}
+              Delete Proforma
+            </button>
+          </div>
+        </FormModal>
+      ) : null}
+
       {detailsTarget ? (
         <FormModal
-          title={detailedInvoice ? `Invoice Preview: ${detailedInvoice.invoiceNumber || detailedInvoice.id}` : 'Loading Invoice Preview...'}
-          subtitle={detailedInvoice?.invoiceDate ? `Issued on ${formatDate(detailedInvoice.invoiceDate)}` : 'Please wait while we fetch the complete invoice information.'}
+          title={detailedInvoice ? (isDetailProforma ? 'Proforma Invoice Preview' : 'Invoice Preview') : 'Loading Preview...'}
+          subtitle={detailedInvoice ? undefined : 'Please wait while we fetch the complete information.'}
           onClose={() => {
             if (!detailsLoading) {
               setDetailsTarget(null)
@@ -770,7 +1226,7 @@ export default function Sales({ customers = [] }) {
         >
           {detailsLoading ? (
             <div style={{ display: 'flex', justifyContent: 'center', alignItems: 'center', minHeight: '200px' }}>
-              <LoaderCircle className="animate-spin" size={32} style={{ color: '#0284c7' }} />
+              <LoaderCircle className="animate-spin" size={32} style={{ color: '#059669' }} />
             </div>
           ) : detailedInvoice && detailDocumentModel ? (
             <div className="invoice-details">
@@ -781,29 +1237,44 @@ export default function Sales({ customers = [] }) {
                   type="button"
                   className="button button-primary"
                   onClick={() => handlePrintInvoice(detailedInvoice)}
-                  disabled={actionId === `print-${detailedInvoice.invoiceId || detailedInvoice.id}`}
+                  disabled={actionId === `${isDetailProforma ? 'proforma-print' : 'print'}-${detailId}`}
                 >
-                  {actionId === `print-${detailedInvoice.invoiceId || detailedInvoice.id}` ? <LoaderCircle className="animate-spin" size={15} /> : <Printer size={15} />}
-                  Print Invoice
+                  {actionId === `${isDetailProforma ? 'proforma-print' : 'print'}-${detailId}` ? <LoaderCircle className="animate-spin" size={15} /> : <Printer size={15} />}
+                  {isDetailProforma ? 'Print Proforma' : 'Print Invoice'}
                 </button>
                 <button
                   type="button"
                   className="button button-secondary"
                   onClick={() => handleDownloadPdf(detailedInvoice)}
-                  disabled={actionId === `pdf-${detailedInvoice.invoiceId || detailedInvoice.id}`}
+                  disabled={actionId === `${isDetailProforma ? 'proforma-pdf' : 'pdf'}-${detailId}`}
                 >
-                  {actionId === `pdf-${detailedInvoice.invoiceId || detailedInvoice.id}` ? <LoaderCircle className="animate-spin" size={15} /> : <Download size={15} />}
+                  {actionId === `${isDetailProforma ? 'proforma-pdf' : 'pdf'}-${detailId}` ? <LoaderCircle className="animate-spin" size={15} /> : <Download size={15} />}
                   Download PDF
                 </button>
-                <button
-                  type="button"
-                  className="button button-secondary"
-                  onClick={() => handleSendEmail(detailedInvoice)}
-                  disabled={actionId === `email-${detailedInvoice.invoiceId || detailedInvoice.id}`}
-                >
-                  {actionId === `email-${detailedInvoice.invoiceId || detailedInvoice.id}` ? <LoaderCircle className="animate-spin" size={15} /> : <Mail size={15} />}
-                  Send Email
-                </button>
+                {isDetailProforma && canCreate && !isDetailConverted ? (
+                  <button
+                    type="button"
+                    className="button button-secondary"
+                    onClick={() => {
+                      setDetailsTarget(null)
+                      handleConvertProforma(detailedInvoice)
+                    }}
+                  >
+                    <ArrowRightLeft size={15} />
+                    Convert to Sales Invoice
+                  </button>
+                ) : null}
+                {!isDetailProforma ? (
+                  <button
+                    type="button"
+                    className="button button-secondary"
+                    onClick={() => handleSendEmail(detailedInvoice)}
+                    disabled={actionId === `email-${detailId}`}
+                  >
+                    {actionId === `email-${detailId}` ? <LoaderCircle className="animate-spin" size={15} /> : <Mail size={15} />}
+                    Send Email
+                  </button>
+                ) : null}
                 <button
                   type="button"
                   className="button button-secondary"

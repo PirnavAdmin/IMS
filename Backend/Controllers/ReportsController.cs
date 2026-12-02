@@ -1212,7 +1212,8 @@ namespace IMSBackend.Controllers
                 join warehouse in _context.Warehouses.AsNoTracking()
                     on invoice.WarehouseId equals warehouse.WarehouseId into warehouseGroup
                 from warehouse in warehouseGroup.DefaultIfEmpty()
-                where includeCancelled || !invoice.IsCancelled
+                where (includeCancelled || !invoice.IsCancelled) &&
+                      (invoice.InvoiceType == "SALES" || invoice.InvoiceType == null)
                 select new
                 {
                     invoice.InvoiceId,

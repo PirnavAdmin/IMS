@@ -484,6 +484,9 @@ export function normalizeInvoice(item) {
     invoiceId: id,
     soId: idOf(item, ['soId', 'SoId']),
     customerId: idOf(item, ['customerId', 'CustomerId']),
+    invoiceType: (text(item?.invoiceType ?? item?.InvoiceType) || 'SALES').toUpperCase(),
+    proformaInvoiceId: idOf(item, ['proformaInvoiceId', 'ProformaInvoiceId']),
+    notes: text(item?.notes ?? item?.Notes),
     customerName: text(
       item?.customerName ??
         item?.CustomerName ??
@@ -497,6 +500,7 @@ export function normalizeInvoice(item) {
         item?.customerName ??
         item?.CustomerName,
     ),
+    customerMobile: text(item?.customerMobile ?? item?.CustomerMobile ?? item?.customerPhone ?? item?.CustomerPhone ?? item?.Customer?.phone ?? item?.Customer?.Phone),
     customerEmail: text(item?.customerEmail ?? item?.CustomerEmail ?? item?.Customer?.email ?? item?.Customer?.Email),
     invoiceNumber: text(item?.invoiceNumber ?? item?.InvoiceNumber),
     invoiceDate: dateOnly(item?.invoiceDate ?? item?.InvoiceDate),
@@ -511,6 +515,80 @@ export function normalizeInvoice(item) {
     returnStatus: text(item?.returnStatus ?? item?.ReturnStatus),
     returnReferences: item?.returnReferences ?? item?.ReturnReferences ?? [],
     itemCount: normalizedItems.length > 0 ? normalizedItems.length : number(item?.itemCount ?? item?.ItemCount ?? validRawItems.length),
+    items: normalizedItems,
+  }
+}
+
+export function normalizeProformaInvoice(item) {
+  const proformaId = idOf(item, ['proformaId', 'ProformaId', 'id', 'Id'])
+  const rawItems =
+    item?.items ??
+    item?.Items ??
+    item?.proformaItems ??
+    item?.ProformaItems ??
+    []
+
+  const normalizedItems = Array.isArray(rawItems)
+    ? rawItems.map((line) => {
+        const qty = number(line?.quantity ?? line?.Quantity)
+        const unitPrice = number(line?.unitPrice ?? line?.UnitPrice ?? line?.price ?? line?.Price)
+        const discPct = number(line?.discountPercent ?? line?.DiscountPercent)
+        const discAmt = number(line?.discountAmount ?? line?.DiscountAmount)
+        const taxPct = number(line?.taxPercent ?? line?.TaxPercent)
+        const taxAmt = number(line?.taxAmount ?? line?.TaxAmount)
+        const rawTotal = number(line?.total ?? line?.Total ?? line?.lineTotal ?? line?.LineTotal)
+
+        return {
+          ...line,
+          id: idOf(line, ['id', 'Id']),
+          productId: idOf(line, ['productId', 'ProductId']),
+          productName: text(line?.productName ?? line?.ProductName ?? line?.product?.name),
+          productSku: text(line?.productSku ?? line?.ProductSku ?? line?.sku ?? line?.SKU),
+          variantId: idOf(line, ['variantId', 'VariantId']),
+          unit: text(line?.unit ?? line?.Unit) || 'Nos',
+          hsn: text(line?.hsn ?? line?.Hsn ?? line?.HSN),
+          quantity: qty,
+          unitPrice,
+          price: unitPrice,
+          discountPercent: discPct,
+          discountAmount: discAmt,
+          taxPercent: taxPct,
+          taxAmount: taxAmt,
+          total: rawTotal,
+        }
+      })
+    : []
+
+  const proformaDate = dateOnly(item?.proformaDate ?? item?.ProformaDate ?? item?.invoiceDate ?? item?.InvoiceDate)
+
+  return {
+    ...item,
+    id: proformaId,
+    proformaId,
+    proformaUuid: text(item?.proformaUuid ?? item?.ProformaUuid),
+    invoiceType: 'PROFORMA',
+    customerId: idOf(item, ['customerId', 'CustomerId']),
+    warehouseId: idOf(item, ['warehouseId', 'WarehouseId']),
+    warehouseName: text(item?.warehouseName ?? item?.WarehouseName) || 'All Warehouses',
+    customerName: text(item?.customerName ?? item?.CustomerName ?? item?.customer?.name),
+    customerMobile: text(item?.customerMobile ?? item?.CustomerMobile ?? item?.customerPhone ?? item?.CustomerPhone),
+    customerPhone: text(item?.customerMobile ?? item?.CustomerMobile ?? item?.customerPhone ?? item?.CustomerPhone),
+    customerEmail: text(item?.customerEmail ?? item?.CustomerEmail),
+    billingAddress: text(item?.billingAddress ?? item?.BillingAddress),
+    proformaDate,
+    invoiceDate: proformaDate,
+    status: normalizeStatus(item?.status ?? item?.Status ?? 'Active', 'Active'),
+    subtotal: number(item?.subtotal ?? item?.Subtotal),
+    discountTotal: number(item?.discountTotal ?? item?.DiscountTotal),
+    taxTotal: number(item?.taxTotal ?? item?.TaxTotal),
+    totalAmount: number(item?.totalAmount ?? item?.TotalAmount),
+    notes: text(item?.notes ?? item?.Notes),
+    convertedInvoiceId: idOf(item, ['convertedInvoiceId', 'ConvertedInvoiceId']),
+    convertedInvoiceNumber: text(item?.convertedInvoiceNumber ?? item?.ConvertedInvoiceNumber),
+    convertedAt: dateOnly(item?.convertedAt ?? item?.ConvertedAt),
+    createdAt: dateOnly(item?.createdAt ?? item?.CreatedAt),
+    updatedAt: dateOnly(item?.updatedAt ?? item?.UpdatedAt),
+    itemCount: normalizedItems.length > 0 ? normalizedItems.length : number(item?.itemCount ?? item?.ItemCount),
     items: normalizedItems,
   }
 }
@@ -1013,6 +1091,93 @@ export function deleteInvoice(id) {
 export function sendInvoiceEmail(id) {
   return apiRequest(API_ENDPOINTS.invoices.sendEmail(id), {
     method: 'POST',
+    timeoutMs: 60000,
+  })
+}
+
+export async function getNextInvoiceNumber(invoiceDate) {
+  const response = await apiRequest(API_ENDPOINTS.invoices.nextNumber, {
+    query: invoiceDate ? { invoiceDate } : undefined,
+  })
+  if (!response.success) return response
+  const data = getResponseData(response, {})
+  return {
+    ...response,
+    data: {
+      invoiceNumber: text(data?.invoiceNumber ?? data?.InvoiceNumber),
+      provisional: Boolean(data?.provisional ?? true),
+    },
+  }
+}
+
+export async function getProformaInvoices(query = {}) {
+  const response = await apiRequest(API_ENDPOINTS.proformaInvoices.list, {
+    query: {
+      page: 1,
+      pageSize: 100,
+      ...query,
+    },
+  })
+  if (!response.success) {
+    if (response.status === 404) {
+      return {
+        ...response,
+        error: 'Proforma Invoices endpoint (/api/ProformaInvoices) was not found on the connected backend server. Please restart or deploy the updated Backend.',
+      }
+    }
+    return response
+  }
+  return {
+    ...response,
+    data: getResponseList(response).map(normalizeProformaInvoice),
+    meta: getResponseData(response, {}),
+  }
+}
+
+export async function getProformaInvoiceById(id) {
+  const response = await apiRequest(API_ENDPOINTS.proformaInvoices.byId(id))
+  if (!response.success) return response
+  const payload = response.data ?? {}
+  const raw = payload?.proforma ?? payload?.data ?? payload?.Data ?? payload
+  return {
+    ...response,
+    data: normalizeProformaInvoice(raw),
+  }
+}
+
+export async function createProformaInvoice(data) {
+  const response = await apiRequest(API_ENDPOINTS.proformaInvoices.list, {
+    method: 'POST',
+    body: data,
+    timeoutMs: 60000,
+  })
+  if (!response?.success && response?.status === 404) {
+    return {
+      ...response,
+      error: 'Proforma Invoices endpoint (/api/ProformaInvoices) was not found on the connected backend server. Please restart or deploy the updated Backend.',
+    }
+  }
+  return response
+}
+
+export async function updateProformaInvoice(id, data) {
+  const response = await apiRequest(API_ENDPOINTS.proformaInvoices.byId(id), {
+    method: 'PUT',
+    body: data,
+    timeoutMs: 60000,
+  })
+  if (!response?.success && response?.status === 404) {
+    return {
+      ...response,
+      error: 'Proforma Invoices endpoint (/api/ProformaInvoices) was not found on the connected backend server. Please restart or deploy the updated Backend.',
+    }
+  }
+  return response
+}
+
+export function deleteProformaInvoice(id) {
+  return apiRequest(API_ENDPOINTS.proformaInvoices.byId(id), {
+    method: 'DELETE',
     timeoutMs: 60000,
   })
 }

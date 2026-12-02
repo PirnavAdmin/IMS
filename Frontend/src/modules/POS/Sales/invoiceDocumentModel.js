@@ -564,8 +564,12 @@ export function buildInvoiceDocumentModel(invoice = {}, options = {}) {
     ? headerTotalSource.value
     : (headerTotalSource.found && headerTotalSource.value > 0 && items.length === 1 ? headerTotalSource.value : calculatedGrandTotal)
 
+  const rawInvoiceType = textValue(invoice, ['invoiceType', 'InvoiceType']).toUpperCase()
+  const invoiceType = rawInvoiceType === 'PROFORMA' ? 'PROFORMA' : 'SALES'
+  const isProforma = invoiceType === 'PROFORMA'
+
   const paidSource = numericValue(invoice, ['paidAmount', 'PaidAmount', 'amountPaid', 'AmountPaid'])
-  const paidAmount = paidSource.value
+  const paidAmount = isProforma ? 0 : paidSource.value
   const balanceSource = numericValue(invoice, [
     'balanceAmount',
     'BalanceAmount',
@@ -576,25 +580,30 @@ export function buildInvoiceDocumentModel(invoice = {}, options = {}) {
     'outstandingAmount',
     'OutstandingAmount',
   ])
-  const balanceAmount = balanceSource.found
-    ? balanceSource.value
-    : Math.max(0, grandTotal - paidAmount)
-  const invoiceNumber = textValue(invoice, [
-    'invoiceNumber',
-    'InvoiceNumber',
-    'invoiceNo',
-    'InvoiceNo',
-    'number',
-    'Number',
-  ]) || textValue(invoice, ['invoiceId', 'InvoiceId', 'id', 'Id'])
+  const balanceAmount = isProforma
+    ? 0
+    : (balanceSource.found
+      ? balanceSource.value
+      : Math.max(0, grandTotal - paidAmount))
+  const invoiceNumber = isProforma
+    ? EMPTY_VALUE
+    : (textValue(invoice, [
+      'invoiceNumber',
+      'InvoiceNumber',
+      'invoiceNo',
+      'InvoiceNo',
+      'number',
+      'Number',
+    ]) || textValue(invoice, ['invoiceId', 'InvoiceId', 'id', 'Id']))
 
   return {
-    id: textValue(invoice, ['invoiceId', 'InvoiceId', 'id', 'Id']),
+    id: textValue(invoice, ['invoiceId', 'InvoiceId', 'proformaId', 'ProformaId', 'id', 'Id']),
+    invoiceType,
     invoiceNumber,
-    invoiceDate: textValue(invoice, ['invoiceDate', 'InvoiceDate', 'date', 'Date']),
-    dueDate: textValue(invoice, ['dueDate', 'DueDate']),
-    paymentStatus: resolveStatus(invoice, grandTotal, paidAmount, balanceAmount),
-    reference: textValue(invoice, ['referenceNumber', 'ReferenceNumber', 'reference', 'Reference']),
+    invoiceDate: textValue(invoice, ['proformaDate', 'ProformaDate', 'invoiceDate', 'InvoiceDate', 'date', 'Date']),
+    dueDate: isProforma ? EMPTY_VALUE : textValue(invoice, ['dueDate', 'DueDate']),
+    paymentStatus: isProforma ? EMPTY_VALUE : resolveStatus(invoice, grandTotal, paidAmount, balanceAmount),
+    reference: isProforma ? EMPTY_VALUE : textValue(invoice, ['referenceNumber', 'ReferenceNumber', 'reference', 'Reference']),
     company: buildCompanyDetails(invoice, companyProfile),
     customer: buildPartyDetails(invoice, customer),
     items,
@@ -607,7 +616,7 @@ export function buildInvoiceDocumentModel(invoice = {}, options = {}) {
       balanceAmount,
       grandTotal,
     },
-    paymentTerms: textValue(invoice, ['paymentTerms', 'PaymentTerms', 'paymentTerm', 'PaymentTerm']),
+    paymentTerms: isProforma ? EMPTY_VALUE : textValue(invoice, ['paymentTerms', 'PaymentTerms', 'paymentTerm', 'PaymentTerm']),
     terms: normalizeTerms(firstValue(invoice, [
       'termsAndConditions',
       'TermsAndConditions',
@@ -635,11 +644,11 @@ export function buildInvoiceDocumentModel(invoice = {}, options = {}) {
 }
 
 export function validateInvoiceDocumentModel(model) {
-  if (!model?.invoiceNumber) {
+  if (model?.invoiceType !== 'PROFORMA' && !model?.invoiceNumber) {
     return 'Invoice number is unavailable. The invoice was not generated.'
   }
 
-  if (!Array.isArray(model.items) || model.items.length === 0) {
+  if (!Array.isArray(model?.items) || model.items.length === 0) {
     return 'Invoice item details are unavailable. The invoice was not generated.'
   }
 

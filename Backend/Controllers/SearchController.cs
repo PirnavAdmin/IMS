@@ -226,6 +226,7 @@ namespace IMSBackend.Controllers
                         on invoice.CustomerId equals customer.CustomerId into customerGroup
                     from customer in customerGroup.DefaultIfEmpty()
                     where !invoice.IsCancelled &&
+                          (invoice.InvoiceType == "SALES" || invoice.InvoiceType == null) &&
                           (
                               (invoice.InvoiceNumber != null && EF.Functions.Like(invoice.InvoiceNumber, likePattern, "\\")) ||
                               (invoice.Status != null && EF.Functions.Like(invoice.Status, likePattern, "\\")) ||
@@ -255,6 +256,7 @@ namespace IMSBackend.Controllers
                         on item.ProductId equals product.ProductId into productGroup
                     from product in productGroup.DefaultIfEmpty()
                     where !invoice.IsCancelled &&
+                          (invoice.InvoiceType == "SALES" || invoice.InvoiceType == null) &&
                           product != null &&
                           !product.IsDeleted &&
                           (

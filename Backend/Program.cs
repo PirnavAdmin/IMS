@@ -466,6 +466,112 @@ using (var scope = app.Services.CreateScope())
             "status",
             "VARCHAR(32) NOT NULL DEFAULT 'Active'");
 
+        // =====================================================
+        // INVOICE TYPE & PROFORMA INVOICES SCHEMA MIGRATION
+        // =====================================================
+
+        await EnsureColumnExistsAsync(
+            connection,
+            "invoices",
+            "invoice_type",
+            "VARCHAR(20) NOT NULL DEFAULT 'SALES'");
+
+        await EnsureColumnExistsAsync(
+            connection,
+            "invoices",
+            "notes",
+            "TEXT NULL");
+
+        await EnsureColumnExistsAsync(
+            connection,
+            "invoices",
+            "proforma_invoice_id",
+            "INT NULL");
+
+        await EnsureColumnExistsAsync(
+            connection,
+            "invoice_items",
+            "discount_percent",
+            "DECIMAL(18, 2) NOT NULL DEFAULT 0.00");
+
+        await EnsureColumnExistsAsync(
+            connection,
+            "invoice_items",
+            "discount_amount",
+            "DECIMAL(18, 2) NOT NULL DEFAULT 0.00");
+
+        await EnsureTableExistsAsync(
+            connection,
+            "invoice_number_sequences",
+            @"
+            CREATE TABLE `invoice_number_sequences` (
+                `date_key` VARCHAR(8) NOT NULL PRIMARY KEY,
+                `last_sequence` INT NOT NULL DEFAULT 0,
+                `updated_at` DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
+            )");
+
+        await EnsureTableExistsAsync(
+            connection,
+            "proforma_invoices",
+            @"
+            CREATE TABLE `proforma_invoices` (
+                `proforma_id` INT NOT NULL AUTO_INCREMENT PRIMARY KEY,
+                `proforma_uuid` CHAR(36) NOT NULL,
+                `invoice_type` VARCHAR(20) NOT NULL DEFAULT 'PROFORMA',
+                `customer_id` INT NULL,
+                `warehouse_id` INT NULL,
+                `business_name` VARCHAR(255) NULL,
+                `business_owner_name` VARCHAR(255) NULL,
+                `business_mobile` VARCHAR(50) NULL,
+                `business_email` VARCHAR(255) NULL,
+                `business_address` TEXT NULL,
+                `business_gst_number` VARCHAR(100) NULL,
+                `customer_name` VARCHAR(255) NULL,
+                `customer_mobile` VARCHAR(50) NULL,
+                `customer_email` VARCHAR(255) NULL,
+                `billing_address` TEXT NULL,
+                `proforma_date` DATETIME NOT NULL,
+                `status` VARCHAR(32) NOT NULL DEFAULT 'Active',
+                `subtotal` DECIMAL(18, 2) NOT NULL DEFAULT 0.00,
+                `discount_total` DECIMAL(18, 2) NOT NULL DEFAULT 0.00,
+                `tax_total` DECIMAL(18, 2) NOT NULL DEFAULT 0.00,
+                `total_amount` DECIMAL(18, 2) NOT NULL DEFAULT 0.00,
+                `notes` TEXT NULL,
+                `converted_invoice_id` INT NULL,
+                `converted_at` DATETIME NULL,
+                `created_by` INT NULL,
+                `is_deleted` TINYINT(1) NOT NULL DEFAULT 0,
+                `created_at` DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+                `updated_at` DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+                UNIQUE KEY `uq_proforma_uuid` (`proforma_uuid`),
+                INDEX `idx_proforma_customer_id` (`customer_id`),
+                INDEX `idx_proforma_warehouse_id` (`warehouse_id`),
+                INDEX `idx_proforma_status_deleted` (`status`, `is_deleted`),
+                INDEX `idx_proforma_converted_invoice` (`converted_invoice_id`)
+            )");
+
+        await EnsureTableExistsAsync(
+            connection,
+            "proforma_invoice_items",
+            @"
+            CREATE TABLE `proforma_invoice_items` (
+                `id` INT NOT NULL AUTO_INCREMENT PRIMARY KEY,
+                `proforma_id` INT NOT NULL,
+                `product_id` INT NOT NULL,
+                `variant_id` INT NULL,
+                `quantity` DECIMAL(18, 2) NOT NULL DEFAULT 0.00,
+                `price` DECIMAL(18, 2) NOT NULL DEFAULT 0.00,
+                `discount_percent` DECIMAL(18, 2) NOT NULL DEFAULT 0.00,
+                `discount_amount` DECIMAL(18, 2) NOT NULL DEFAULT 0.00,
+                `tax_percent` DECIMAL(18, 2) NOT NULL DEFAULT 0.00,
+                `tax_amount` DECIMAL(18, 2) NOT NULL DEFAULT 0.00,
+                `total` DECIMAL(18, 2) NOT NULL DEFAULT 0.00,
+                `unit` VARCHAR(64) NULL,
+                `hsn` VARCHAR(64) NULL,
+                INDEX `idx_proforma_items_proforma_id` (`proforma_id`),
+                INDEX `idx_proforma_items_product_id` (`product_id`)
+            )");
+
 
         // =====================================================
         // PUTAWAY AUDITS TABLE

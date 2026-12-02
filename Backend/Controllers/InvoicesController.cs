@@ -5,6 +5,8 @@ using IMSBackend.Models;
 using IMSBackend.Services;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.EntityFrameworkCore.Storage;
+using System.Data;
 
 namespace IMSBackend.Controllers
 {
@@ -55,7 +57,8 @@ namespace IMSBackend.Controllers
                 join warehouse in _context.Warehouses.AsNoTracking()
                     on invoice.WarehouseId equals warehouse.WarehouseId into warehouseGroup
                 from warehouse in warehouseGroup.DefaultIfEmpty()
-                where !invoice.IsCancelled
+                where !invoice.IsCancelled &&
+                      (invoice.InvoiceType == "SALES" || invoice.InvoiceType == null)
                 select new
                 {
                     Id = invoice.InvoiceId,
@@ -63,6 +66,9 @@ namespace IMSBackend.Controllers
                     invoice.SoId,
                     invoice.CustomerId,
                     invoice.WarehouseId,
+                    InvoiceType = invoice.InvoiceType ?? "SALES",
+                    invoice.ProformaInvoiceId,
+                    invoice.Notes,
                     CustomerName = !string.IsNullOrEmpty(invoice.CustomerName)
                         ? invoice.CustomerName
                         : (customer != null ? customer.Name : "No customer"),
@@ -148,6 +154,24 @@ namespace IMSBackend.Controllers
                 traceId: HttpContext.TraceIdentifier));
         }
 
+        [HttpGet("next-number")]
+        public async Task<IActionResult> GetNextInvoiceNumber(
+            [FromQuery] DateTime? invoiceDate = null,
+            CancellationToken cancellationToken = default)
+        {
+            var effectiveDate = invoiceDate ?? DateTime.UtcNow;
+            var previewNumber = await PreviewNextInvoiceNumberAsync(effectiveDate, cancellationToken);
+
+            return Ok(ApiResponse<object>.Ok(
+                new
+                {
+                    invoiceNumber = previewNumber,
+                    provisional = true,
+                    invoiceDate = effectiveDate.ToString("yyyy-MM-dd")
+                },
+                traceId: HttpContext.TraceIdentifier));
+        }
+
         [HttpPost]
         public async Task<IActionResult> CreateInvoice(
             [FromBody] InvoiceDto dto,
@@ -157,6 +181,17 @@ namespace IMSBackend.Controllers
             {
                 return BadRequest(ApiResponse<object>.Fail(
                     "Invoice payload is required.",
+                    traceId: HttpContext.TraceIdentifier));
+            }
+
+            var requestedType = string.IsNullOrWhiteSpace(dto.InvoiceType)
+                ? "SALES"
+                : dto.InvoiceType.Trim().ToUpperInvariant();
+
+            if (requestedType != "SALES")
+            {
+                return BadRequest(ApiResponse<object>.Fail(
+                    "Proforma invoices must be created via /api/ProformaInvoices and cannot generate official sales invoices.",
                     traceId: HttpContext.TraceIdentifier));
             }
 
@@ -188,29 +223,50 @@ namespace IMSBackend.Controllers
             }
 
             var lines = dto.Items
-    .Select(item => new InvoiceLineDraft(
-        item.ProductId,
-        item.VariantId,
-        item.Quantity,
-        item.Price,
-        item.TaxPercent,
-        item.TaxAmount))
-    .ToList();
+                .Select(item =>
+                {
+                    var gross = item.Quantity * item.Price;
+                    var discPercent = Math.Clamp(item.DiscountPercent, 0m, 100m);
+                    var discAmount = item.DiscountAmount > 0
+                        ? item.DiscountAmount
+                        : (discPercent > 0 ? Math.Round(gross * (discPercent / 100m), 2) : 0m);
+                    discAmount = Math.Clamp(discAmount, 0m, gross);
+                    var taxable = Math.Max(0m, gross - discAmount);
+                    var taxPercent = Math.Max(0m, item.TaxPercent);
+                    var taxAmount = item.TaxAmount > 0
+                        ? item.TaxAmount
+                        : (taxPercent > 0 ? Math.Round(taxable * (taxPercent / 100m), 2) : 0m);
+                    var lineTotal = taxable + taxAmount;
+
+                    return new InvoiceLineDraft(
+                        item.ProductId,
+                        item.VariantId,
+                        item.Quantity,
+                        item.Price,
+                        discPercent,
+                        discAmount,
+                        taxPercent,
+                        taxAmount,
+                        lineTotal);
+                })
+                .ToList();
 
             var invalidLine = lines.FirstOrDefault(item =>
                 item.ProductId <= 0 ||
                 item.Quantity <= 0 ||
-                item.Price < 0);
+                item.Price < 0 ||
+                item.DiscountPercent < 0 ||
+                item.DiscountPercent > 100 ||
+                item.TaxPercent < 0);
 
             if (invalidLine != null)
             {
                 return BadRequest(ApiResponse<object>.Fail(
-                    "Each invoice item must include a valid product, quantity greater than zero, and non-negative unit price.",
+                    "Each invoice item must include a valid product, quantity greater than zero, non-negative unit price, valid discount (0-100%), and non-negative tax.",
                     traceId: HttpContext.TraceIdentifier));
             }
 
-            var total = lines.Sum(item =>
-    (item.Quantity * item.Price) + item.TaxAmount);
+            var total = lines.Sum(item => item.LineTotal);
 
             if (total <= 0)
             {
@@ -405,6 +461,33 @@ namespace IMSBackend.Controllers
             {
                 var now = DateTime.UtcNow;
 
+                ProformaInvoice? sourceProforma = null;
+                if (dto.ProformaInvoiceId.HasValue && dto.ProformaInvoiceId.Value > 0)
+                {
+                    sourceProforma = await _context.ProformaInvoices
+                        .FromSqlRaw(
+                            "SELECT * FROM proforma_invoices WHERE proforma_id = {0} FOR UPDATE",
+                            dto.ProformaInvoiceId.Value)
+                        .FirstOrDefaultAsync(cancellationToken);
+
+                    if (sourceProforma == null || sourceProforma.IsDeleted)
+                    {
+                        await transaction.RollbackAsync(cancellationToken);
+                        return NotFound(ApiResponse<object>.Fail(
+                            "Source proforma invoice was not found.",
+                            traceId: HttpContext.TraceIdentifier));
+                    }
+
+                    if (string.Equals(sourceProforma.Status, "Converted", StringComparison.OrdinalIgnoreCase) ||
+                        sourceProforma.ConvertedInvoiceId.HasValue)
+                    {
+                        await transaction.RollbackAsync(cancellationToken);
+                        return Conflict(ApiResponse<object>.Fail(
+                            "This proforma invoice has already been converted to a Sales Invoice.",
+                            traceId: HttpContext.TraceIdentifier));
+                    }
+                }
+
                 // =========================================================
                 // CUSTOMER RESOLUTION & PERSISTENCE (Requirement 2 & 6)
                 // =========================================================
@@ -556,7 +639,7 @@ namespace IMSBackend.Controllers
 
                 var balance = total - dto.PaidAmount;
                 var status = ResolveInvoiceStatus(dto.PaidAmount, balance, dto.DueDate);
-                var invoiceNumber = await GenerateInvoiceNumber(invoiceDate, cancellationToken);
+                var invoiceNumber = await AllocateInvoiceNumberAsync(invoiceDate, cancellationToken);
                 var outstandingBeforeInvoice = customer.OutstandingBalance;
                 var outstandingAfterInvoiceDebit = outstandingBeforeInvoice + total;
                 var outstandingAfterOpeningPayment = outstandingBeforeInvoice + balance;
@@ -566,6 +649,7 @@ namespace IMSBackend.Controllers
                     SoId = dto.SoId,
                     CustomerId = customer.CustomerId,
                     WarehouseId = warehouseId,
+                    InvoiceType = "SALES",
 
                     BusinessName = snapBusinessName,
                     BusinessOwnerName = snapBusinessOwnerName,
@@ -577,6 +661,8 @@ namespace IMSBackend.Controllers
                     CustomerName = snapCustomerName,
                     CustomerMobile = snapCustomerMobile,
                     BillingAddress = snapBillingAddress,
+                    Notes = string.IsNullOrWhiteSpace(dto.Notes) ? null : dto.Notes.Trim(),
+                    ProformaInvoiceId = sourceProforma?.ProformaId,
 
                     InvoiceNumber = invoiceNumber,
                     InvoiceDate = invoiceDate,
@@ -590,10 +676,24 @@ namespace IMSBackend.Controllers
                 _context.Invoices.Add(invoice);
                 await _context.SaveChangesAsync(cancellationToken);
 
+                if (sourceProforma != null)
+                {
+                    sourceProforma.Status = "Converted";
+                    sourceProforma.ConvertedInvoiceId = invoice.InvoiceId;
+                    sourceProforma.ConvertedAt = now;
+                    sourceProforma.UpdatedAt = now;
+
+                    await _auditLogService.LogAsync(
+                        "CONVERT_PROFORMA_TO_INVOICE",
+                        "Sales",
+                        sourceProforma.ProformaId,
+                        $"Proforma invoice #{sourceProforma.ProformaId} converted to Sales Invoice {invoice.InvoiceNumber}",
+                        "proforma_invoices",
+                        cancellationToken);
+                }
+
                 foreach (var line in lines)
                 {
-                    var itemTotal = line.Quantity * line.Price;
-
                     _context.InvoiceItems.Add(new InvoiceItem
                     {
                         InvoiceId = invoice.InvoiceId,
@@ -601,7 +701,9 @@ namespace IMSBackend.Controllers
                         VariantId = line.VariantId,
                         Quantity = line.Quantity,
                         Price = line.Price,
-                        Total = itemTotal,
+                        DiscountPercent = line.DiscountPercent,
+                        DiscountAmount = line.DiscountAmount,
+                        Total = line.LineTotal,
                         TaxPercent = line.TaxPercent,
                         TaxAmount = line.TaxAmount
                     });
@@ -1201,6 +1303,8 @@ namespace IMSBackend.Controllers
                         item.VariantId,
                         item.Quantity,
                         item.Price,
+                        item.DiscountPercent,
+                        item.DiscountAmount,
                         item.TaxPercent,
                         item.TaxAmount,
                         item.Total,
@@ -1257,6 +1361,9 @@ namespace IMSBackend.Controllers
                 BusinessGstNumber = invoice.BusinessGstNumber,
                 WarehouseName = invoice.Warehouse?.Name ?? "All Warehouses",
 
+                InvoiceType = invoice.InvoiceType ?? "SALES",
+                invoice.Notes,
+                invoice.ProformaInvoiceId,
                 invoice.InvoiceNumber,
                 invoice.InvoiceDate,
                 invoice.DueDate,
@@ -1292,30 +1399,46 @@ namespace IMSBackend.Controllers
         }
 
 
-        private async Task<string> GenerateInvoiceNumber(DateTime invoiceDate, CancellationToken cancellationToken)
+        private async Task<string> PreviewNextInvoiceNumberAsync(DateTime invoiceDate, CancellationToken cancellationToken)
         {
-            var prefix = $"INV-{invoiceDate:yyyyMMdd}-";
-            var lastInvoiceNumber = await _context.Invoices
-                .AsNoTracking()
-                .Where(invoice =>
-                    invoice.InvoiceNumber != null &&
-                    invoice.InvoiceNumber.StartsWith(prefix))
-                .OrderByDescending(invoice => invoice.InvoiceNumber)
-                .Select(invoice => invoice.InvoiceNumber)
-                .FirstOrDefaultAsync(cancellationToken);
+            var dateKey = invoiceDate.ToString("yyyyMMdd");
+            var prefix = $"INV-{dateKey}-";
 
-            var sequence = 1;
+            var maxExistingSequence = await GetMaxInvoiceSequenceForPrefixAsync(prefix, cancellationToken);
+            var storedSequence = 0;
 
-            if (!string.IsNullOrWhiteSpace(lastInvoiceNumber) &&
-                int.TryParse(lastInvoiceNumber.Split('-').LastOrDefault(), out var lastSequence))
+            try
             {
-                sequence = lastSequence + 1;
+                var connection = _context.Database.GetDbConnection();
+                if (connection.State != ConnectionState.Open)
+                {
+                    await connection.OpenAsync(cancellationToken);
+                }
+
+                await using var cmd = connection.CreateCommand();
+                cmd.CommandText = "SELECT last_sequence FROM invoice_number_sequences WHERE date_key = @dateKey LIMIT 1;";
+                var p = cmd.CreateParameter();
+                p.ParameterName = "@dateKey";
+                p.Value = dateKey;
+                cmd.Parameters.Add(p);
+
+                var scalar = await cmd.ExecuteScalarAsync(cancellationToken);
+                if (scalar != null && scalar != DBNull.Value)
+                {
+                    storedSequence = Convert.ToInt32(scalar);
+                }
+            }
+            catch
+            {
+                // Fallback safely to maxExistingSequence if sequence table has not been created yet
             }
 
+            var sequence = Math.Max(maxExistingSequence, storedSequence) + 1;
             while (true)
             {
                 var candidate = $"{prefix}{sequence:000}";
                 var exists = await _context.Invoices
+                    .AsNoTracking()
                     .AnyAsync(invoice => invoice.InvoiceNumber == candidate, cancellationToken);
 
                 if (!exists)
@@ -1325,6 +1448,103 @@ namespace IMSBackend.Controllers
 
                 sequence++;
             }
+        }
+
+        private async Task<string> AllocateInvoiceNumberAsync(DateTime invoiceDate, CancellationToken cancellationToken)
+        {
+            var dateKey = invoiceDate.ToString("yyyyMMdd");
+            var prefix = $"INV-{dateKey}-";
+
+            var connection = _context.Database.GetDbConnection();
+            if (connection.State != ConnectionState.Open)
+            {
+                await connection.OpenAsync(cancellationToken);
+            }
+
+            var currentTransaction = _context.Database.CurrentTransaction?.GetDbTransaction();
+
+            // Ensure a row exists for this date_key and lock it with FOR UPDATE inside the active transaction
+            // so concurrent CreateInvoice requests serialize cleanly and rollbacks never consume a sequence number.
+            await using (var insertCmd = connection.CreateCommand())
+            {
+                insertCmd.Transaction = currentTransaction;
+                insertCmd.CommandText = "INSERT IGNORE INTO invoice_number_sequences (date_key, last_sequence) VALUES (@dateKey, 0);";
+                var p = insertCmd.CreateParameter();
+                p.ParameterName = "@dateKey";
+                p.Value = dateKey;
+                insertCmd.Parameters.Add(p);
+                await insertCmd.ExecuteNonQueryAsync(cancellationToken);
+            }
+
+            var lockedSequence = 0;
+            await using (var lockCmd = connection.CreateCommand())
+            {
+                lockCmd.Transaction = currentTransaction;
+                lockCmd.CommandText = "SELECT last_sequence FROM invoice_number_sequences WHERE date_key = @dateKey FOR UPDATE;";
+                var p = lockCmd.CreateParameter();
+                p.ParameterName = "@dateKey";
+                p.Value = dateKey;
+                lockCmd.Parameters.Add(p);
+                var scalar = await lockCmd.ExecuteScalarAsync(cancellationToken);
+                if (scalar != null && scalar != DBNull.Value)
+                {
+                    lockedSequence = Convert.ToInt32(scalar);
+                }
+            }
+
+            var maxExistingSequence = await GetMaxInvoiceSequenceForPrefixAsync(prefix, cancellationToken);
+            var sequence = Math.Max(lockedSequence, maxExistingSequence) + 1;
+
+            while (true)
+            {
+                var candidate = $"{prefix}{sequence:000}";
+                var exists = await _context.Invoices
+                    .AnyAsync(invoice => invoice.InvoiceNumber == candidate, cancellationToken);
+
+                if (!exists)
+                {
+                    await using var updateCmd = connection.CreateCommand();
+                    updateCmd.Transaction = currentTransaction;
+                    updateCmd.CommandText = "UPDATE invoice_number_sequences SET last_sequence = @seq, updated_at = UTC_TIMESTAMP() WHERE date_key = @dateKey;";
+                    var seqParam = updateCmd.CreateParameter();
+                    seqParam.ParameterName = "@seq";
+                    seqParam.Value = sequence;
+                    updateCmd.Parameters.Add(seqParam);
+
+                    var keyParam = updateCmd.CreateParameter();
+                    keyParam.ParameterName = "@dateKey";
+                    keyParam.Value = dateKey;
+                    updateCmd.Parameters.Add(keyParam);
+
+                    await updateCmd.ExecuteNonQueryAsync(cancellationToken);
+                    return candidate;
+                }
+
+                sequence++;
+            }
+        }
+
+        private async Task<int> GetMaxInvoiceSequenceForPrefixAsync(string prefix, CancellationToken cancellationToken)
+        {
+            var matchingNumbers = await _context.Invoices
+                .AsNoTracking()
+                .Where(invoice =>
+                    invoice.InvoiceNumber != null &&
+                    invoice.InvoiceNumber.StartsWith(prefix))
+                .Select(invoice => invoice.InvoiceNumber!)
+                .ToListAsync(cancellationToken);
+
+            var maxSequence = 0;
+            foreach (var number in matchingNumbers)
+            {
+                var suffix = number.Length > prefix.Length ? number.Substring(prefix.Length) : string.Empty;
+                if (int.TryParse(suffix, out var parsed) && parsed > maxSequence)
+                {
+                    maxSequence = parsed;
+                }
+            }
+
+            return maxSequence;
         }
 
         private static string ResolveInvoiceStatus(decimal paidAmount, decimal balance, DateTime? dueDate)
@@ -1397,12 +1617,15 @@ namespace IMSBackend.Controllers
         }
 
         public record InvoiceLineDraft(
-    int ProductId,
-    int? VariantId,
-    decimal Quantity,
-    decimal Price,
-    decimal TaxPercent,
-    decimal TaxAmount);
+            int ProductId,
+            int? VariantId,
+            decimal Quantity,
+            decimal Price,
+            decimal DiscountPercent,
+            decimal DiscountAmount,
+            decimal TaxPercent,
+            decimal TaxAmount,
+            decimal LineTotal);
 
         private sealed record StockDemand(
             int ProductId,

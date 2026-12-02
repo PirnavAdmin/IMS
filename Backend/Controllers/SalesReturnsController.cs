@@ -185,7 +185,7 @@ namespace IMSBackend.Controllers
                 .AsNoTracking()
                 .Include(i => i.Customer)
                 .Include(i => i.InvoiceItems)
-                .Where(i => !i.IsCancelled && i.Status != "Cancelled");
+                .Where(i => !i.IsCancelled && i.Status != "Cancelled" && (i.InvoiceType == "SALES" || i.InvoiceType == null));
 
             if (customerId.HasValue && customerId.Value > 0)
             {

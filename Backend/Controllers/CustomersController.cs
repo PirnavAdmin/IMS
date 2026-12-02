@@ -643,7 +643,8 @@ namespace IMSBackend.Controllers
                             .Where(x =>
                                 x.CustomerId.HasValue &&
                                 customerIds.Contains(x.CustomerId.Value) &&
-                                !x.IsCancelled)
+                                !x.IsCancelled &&
+                                (x.InvoiceType == "SALES" || x.InvoiceType == null))
                             .GroupBy(x => x.CustomerId!.Value)
                             .Select(g => new
                             {
@@ -688,7 +689,8 @@ namespace IMSBackend.Controllers
                             .Where(x =>
                                 x.CustomerId.HasValue &&
                                 customerIds.Contains(x.CustomerId.Value) &&
-                                !x.IsCancelled)
+                                !x.IsCancelled &&
+                                (x.InvoiceType == "SALES" || x.InvoiceType == null))
                             .GroupBy(x => x.CustomerId!.Value)
                             .Select(g => new
                             {
