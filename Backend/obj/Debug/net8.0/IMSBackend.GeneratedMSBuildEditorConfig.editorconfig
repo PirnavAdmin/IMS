@@ -12,13 +12,21 @@ build_property.EntryPointFilePath =
 build_property._SupportedPlatformList = Linux,macOS,Windows
 build_property.RootNamespace = IMSBackend
 build_property.RootNamespace = IMSBackend
+<<<<<<< HEAD
 build_property.ProjectDir = c:\Users\ADMIN\Desktop\IMS-PROJECT FILE\IMS-PROJECT FILE\Backend\
+=======
+build_property.ProjectDir = C:\Users\ADMIN\Desktop\IMS\Backend\
+>>>>>>> a40f2a37481fbf20eb441f86d004eb0591e2b395
 build_property.EnableComHosting = 
 build_property.EnableGeneratedComInterfaceComImportInterop = 
 build_property.RazorLangVersion = 8.0
 build_property.SupportLocalizedComponentNames = 
 build_property.GenerateRazorMetadataSourceChecksumAttributes = 
+<<<<<<< HEAD
 build_property.MSBuildProjectDirectory = c:\Users\ADMIN\Desktop\IMS-PROJECT FILE\IMS-PROJECT FILE\Backend
+=======
+build_property.MSBuildProjectDirectory = C:\Users\ADMIN\Desktop\IMS\Backend
+>>>>>>> a40f2a37481fbf20eb441f86d004eb0591e2b395
 build_property._RazorSourceGeneratorDebug = 
 build_property.EffectiveAnalysisLevelStyle = 8.0
 build_property.EnableCodeStyleSeverity = 
