@@ -1,4 +1,6 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
+import { flushSync } from 'react-dom'
+import { createRoot } from 'react-dom/client'
 import { jsPDF } from 'jspdf'
 import { autoTable } from 'jspdf-autotable'
 import {
@@ -35,7 +37,17 @@ import FormModal from '../../layouts/FormModal'
 import { useAuth } from '../../hooks/useAuth'
 import { formatCurrency, formatDate, formatDateTime, getNumberError, getRequiredError, getToday } from '../../utils/helpers'
 import { formatPersonName } from '../../validators/nameValidator'
-import { getInvoices, getPurchaseOrders } from '../../api/businessApi'
+import {
+  getBusinessDetails,
+  getInvoiceById,
+  getInvoiceCompanyProfile,
+  getInvoices,
+  getPurchaseOrders,
+} from '../../api/businessApi'
+import { numberToWordsINR } from '../POS/Sales/invoiceDocumentModel'
+import PaymentReceiptModal from './PaymentReceiptModal'
+import PaymentReceiptPrint from './PaymentReceiptPrint'
+import paymentReceiptPrintCss from './PaymentReceiptPrint.css?raw'
 import './Payments.css'
 
 const PAYMENT_METHODS = [
@@ -1117,6 +1129,182 @@ async function downloadPaymentReceiptPdf({ payment, invoice, allPayments, genera
   URL.revokeObjectURL(url)
 }
 
+async function printCustomerPaymentReceipts({
+  rows = [],
+  invoiceById = new Map(),
+  allPayments = [],
+  businessProfile = {},
+  onBusinessProfileUpdate,
+  title = 'Customer Payments',
+}) {
+  if (!Array.isArray(rows) || rows.length === 0) {
+    showToast({ type: 'warning', title, message: 'Select a payment to print.' })
+    return
+  }
+
+  const missingInvoiceIds = Array.from(new Set(
+    rows
+      .map((payment) => payment.invoiceId)
+      .filter((invoiceId) => {
+        if (!invoiceId) return false
+        const existing = invoiceById.get(String(invoiceId))
+        return !(existing?.businessName || existing?.BusinessName || existing?.companyName || existing?.CompanyName)
+      })
+      .map((invoiceId) => String(invoiceId)),
+  ))
+
+  let activeBusinessProfile = businessProfile || {}
+  const hasConfiguredBusinessName = Boolean(
+    activeBusinessProfile?.companyName
+    || activeBusinessProfile?.businessName
+    || activeBusinessProfile?.name,
+  )
+
+  const [fetchedInvoices, fetchedCompanyProfile, fetchedBusinessDetails] = await Promise.all([
+    Promise.all(
+      missingInvoiceIds.map(async (invoiceId) => {
+        try {
+          const response = await getInvoiceById(invoiceId)
+          return [invoiceId, response?.success ? response.data : null]
+        } catch {
+          return [invoiceId, null]
+        }
+      }),
+    ),
+    hasConfiguredBusinessName ? Promise.resolve(null) : getInvoiceCompanyProfile().catch(() => null),
+    hasConfiguredBusinessName ? Promise.resolve(null) : getBusinessDetails().catch(() => null),
+  ])
+
+  if (fetchedCompanyProfile?.success || fetchedBusinessDetails?.success) {
+    activeBusinessProfile = {
+      ...activeBusinessProfile,
+      ...(fetchedBusinessDetails?.success && fetchedBusinessDetails?.data ? fetchedBusinessDetails.data : {}),
+      ...(fetchedCompanyProfile?.success && fetchedCompanyProfile?.data ? fetchedCompanyProfile.data : {}),
+    }
+    onBusinessProfileUpdate?.(activeBusinessProfile)
+  }
+
+  const detailedInvoiceById = new Map(
+    fetchedInvoices.filter(([, invoiceData]) => Boolean(invoiceData)),
+  )
+
+  const receiptPrintModels = rows.map((payment) => {
+    const listInvoice = invoiceById.get(String(payment.invoiceId))
+    const detailInvoice = detailedInvoiceById.get(String(payment.invoiceId))
+    const invoice = detailInvoice ? { ...listInvoice, ...detailInvoice } : listInvoice
+    const metrics = getReceiptAllocationMetrics(payment, invoice, allPayments)
+    const invoiceStatusLabel = getInvoiceStatusMeta(payment.invoiceStatus).label
+    const paymentStatusLabel = getPaymentStatusMeta(payment.status).label
+    const resolvedBusinessName = String(
+      invoice?.businessName
+      || invoice?.BusinessName
+      || invoice?.companyName
+      || invoice?.CompanyName
+      || payment?.businessName
+      || payment?.BusinessName
+      || activeBusinessProfile?.companyName
+      || activeBusinessProfile?.businessName
+      || activeBusinessProfile?.name
+      || '',
+    ).trim()
+
+    return {
+      key: getPaymentRowId(payment),
+      businessName: resolvedBusinessName,
+      companyLines: getReceiptCompanyLines(),
+      receiptNumber: paymentNumberFrom(payment),
+      receiptDate: formatReceiptDate(payment.paymentDate),
+      customerName: formatPersonName(payment.partyName) || 'Customer',
+      invoiceNumber: getInvoiceNumber(payment, invoice),
+      invoiceDate: formatReceiptDate(invoice?.invoiceDate || payment.invoiceDate || payment.paymentDate),
+      invoiceTotalFormatted: formatReceiptCurrency(metrics.invoiceTotal),
+      previousPaymentsFormatted: formatReceiptCurrency(metrics.previousPayments),
+      currentPaymentFormatted: formatReceiptCurrency(payment.amount),
+      balanceAfterPaymentFormatted: formatReceiptCurrency(metrics.outstandingAfter),
+      amountInWords: numberToWordsINR(payment.amount),
+      paymentMethod: payment.paymentMethod || 'Bank Transfer',
+      referenceNumber: payment.referenceNumber || 'N/A',
+      paymentStatus: paymentStatusLabel,
+      invoiceStatus: invoiceStatusLabel,
+    }
+  })
+
+  const existingPrintFrame = document.getElementById('customer-payment-print-frame')
+  if (existingPrintFrame) {
+    existingPrintFrame.remove()
+  }
+
+  const printFrame = document.createElement('iframe')
+  printFrame.id = 'customer-payment-print-frame'
+  printFrame.setAttribute('aria-hidden', 'true')
+  printFrame.setAttribute(
+    'style',
+    'position: fixed; left: -10000px; top: 0; width: 210mm; height: 297mm; border: 0; opacity: 0; pointer-events: none; z-index: -99999;',
+  )
+  document.body.appendChild(printFrame)
+
+  const printWindow = printFrame.contentWindow
+  const printDocument = printWindow?.document
+  if (!printWindow || !printDocument) {
+    printFrame.remove()
+    showToast({ type: 'error', title, message: 'Unable to open print dialog.' })
+    return
+  }
+
+  let printRoot = null
+  const cleanupPrintFrame = () => {
+    window.setTimeout(() => {
+      try {
+        printRoot?.unmount()
+      } catch {
+        // Ignore unmount errors during iframe teardown
+      }
+      if (printFrame.isConnected) {
+        printFrame.remove()
+      }
+    }, 500)
+  }
+
+  printDocument.open()
+  printDocument.write(`<!doctype html><html><head><meta charset="utf-8" /><title></title><style>${paymentReceiptPrintCss}</style></head><body style="margin: 0; padding: 0; background: #ffffff;"><div id="payment-receipt-print-root"></div></body></html>`)
+  printDocument.close()
+
+  const mountNode = printDocument.getElementById('payment-receipt-print-root')
+  if (!mountNode) {
+    cleanupPrintFrame()
+    showToast({ type: 'error', title, message: 'Unable to prepare print receipt.' })
+    return
+  }
+
+  printRoot = createRoot(mountNode)
+  flushSync(() => {
+    printRoot.render(<PaymentReceiptPrint receipts={receiptPrintModels} />)
+  })
+
+  let printTriggered = false
+  const printWhenReady = () => {
+    if (printTriggered || !printFrame.isConnected) return
+    printTriggered = true
+    window.setTimeout(() => {
+      if (!printFrame.isConnected) return
+      try {
+        printWindow.addEventListener('afterprint', cleanupPrintFrame, { once: true })
+        printWindow.focus()
+        printWindow.print()
+      } catch {
+        cleanupPrintFrame()
+        showToast({ type: 'error', title, message: 'Unable to open print dialog.' })
+      }
+    }, 150)
+  }
+
+  if (printDocument.fonts?.ready) {
+    printDocument.fonts.ready.then(printWhenReady).catch(printWhenReady)
+  } else {
+    printWhenReady()
+  }
+}
+
 function getPaymentLoadErrorMessage(message) {
   const rawMessage = String(message || '').trim()
 
@@ -1288,8 +1476,7 @@ function PaymentDetailsDrawer({ payment, invoice, allPayments = [], onClose, onP
     return () => window.clearTimeout(timeoutId)
   }, [copiedKey])
 
-  const status = normalizePaymentStatus(activePayment)
-  const invoiceStatus = normalizeInvoiceStatus(activePayment.invoiceStatus)
+  const invoiceStatus = normalizeInvoiceStatus(invoice?.status || activePayment.invoiceStatus)
   const metrics = getReceiptAllocationMetrics(activePayment, invoice, allPayments)
   const paymentHistory = getInvoicePaymentHistory(activePayment, invoice, allPayments)
   const balanceTone = getBalanceTone(metrics, invoiceStatus)
@@ -1297,15 +1484,21 @@ function PaymentDetailsDrawer({ payment, invoice, allPayments = [], onClose, onP
   const invoiceTotal = Number(metrics.invoiceTotal || 0)
   const paidAmount = Math.max(0, Math.min(invoiceTotal, invoiceTotal - Number(metrics.outstandingAfter || 0)))
   const timelineTotalCollected = paymentHistory.reduce((sum, historyPayment) => sum + Number(historyPayment.amount || 0), 0)
+  const hasCurrentOutstanding = Boolean(
+    invoice
+    && invoice.balanceAmount !== undefined
+    && invoice.balanceAmount !== null,
+  )
+  const currentOutstanding = hasCurrentOutstanding ? Math.max(0, Number(invoice.balanceAmount)) : metrics.outstandingAfter
+  const currentCollected = hasCurrentOutstanding
+    ? (timelineTotalCollected > 0 ? timelineTotalCollected : metrics.alreadyPaid)
+    : paidAmount
+  const invoiceProgressPercent = hasCurrentOutstanding
+    ? getPaymentProgressPercent({ ...metrics, invoiceTotal, previousPayments: 0 }, { amount: currentCollected })
+    : progressPercent
   const activePaymentRowId = getPaymentRowId(activePayment)
   const invoiceNumber = getInvoiceNumber(activePayment, invoice)
   const referenceNumber = activePayment.referenceNumber || ''
-  const paymentSummaryRows = [
-    { label: 'Invoice Total', value: formatCurrency(metrics.invoiceTotal) },
-    { label: 'Previous Payments', value: formatCurrency(metrics.previousPayments) },
-    { label: 'Current Payment', value: formatCurrency(activePayment.amount), emphasis: true },
-    { label: 'Remaining Balance', value: formatCurrency(metrics.outstandingAfter), strong: true, tone: balanceTone },
-  ]
   const handleCopy = async (value, key) => {
     try {
       const didCopy = await copyToClipboard(value)
@@ -1319,204 +1512,34 @@ function PaymentDetailsDrawer({ payment, invoice, allPayments = [], onClose, onP
   }
 
   return (
-    <div className="payment-drawer payment-drawer--landscape" role="dialog" aria-modal="true" aria-labelledby="payment-drawer-title">
-      <button type="button" className="payment-drawer__backdrop" aria-label="Close payment details" onClick={onClose} />
-      <aside className="payment-drawer__panel">
-        <header className="payment-drawer__header">
-          <div className="payment-drawer__title-group">
-            <p className="payment-drawer__eyebrow">Receipt</p>
-            <h2 id="payment-drawer-title">{paymentNumberFrom(activePayment)}</h2>
-            <div className="payment-drawer__header-meta">
-              <PaymentStatusBadge status={status} />
-              <span>{formatDate(activePayment.paymentDate)}</span>
-            </div>
-          </div>
-          <button type="button" className="button button-secondary payment-drawer__close" onClick={onClose} aria-label="Close payment details">
-            <X size={15} />
-          </button>
-        </header>
-
-        <section className="payment-drawer__summary-card" aria-label="Payment summary">
-          <div className="payment-drawer__summary-main">
-            <div>
-              <h3>
-                <span>{paymentNumberFrom(activePayment)}</span>
-                <button
-                  type="button"
-                  className={`payment-copy-button ${copiedKey === 'payment-number' ? 'is-copied' : ''}`.trim()}
-                  onClick={() => handleCopy(paymentNumberFrom(activePayment), 'payment-number')}
-                  aria-label="Copy payment number"
-                  title={copiedKey === 'payment-number' ? 'Copied' : 'Copy payment number'}
-                >
-                  <Copy size={13} />
-                </button>
-              </h3>
-              <div className="payment-drawer__summary-meta">
-                <PaymentStatusBadge status={status} />
-                <span>{formatDate(activePayment.paymentDate)}</span>
-              </div>
-            </div>
-            <strong style={{ color: '#0f172a' }}>{formatCurrency(activePayment.amount)}</strong>
-          </div>
-          <div className="payment-drawer__summary-customer">
-            <span>Customer</span>
-            <strong>{formatPersonName(activePayment.partyName) || 'Customer'}</strong>
-          </div>
-        </section>
-
-        <div className="payment-drawer__content">
-          <section className="payment-drawer__finance-card" aria-label="Financial summary">
-            <div className="payment-drawer__section-header">
-              <h3>Financial Summary</h3>
-              <InvoiceStatusBadge status={invoiceStatus} />
-            </div>
-
-            <div className="payment-drawer__progress">
-              <div className="payment-drawer__progress-copy">
-                <span>Payment Progress</span>
-              </div>
-              <div className={`payment-drawer__progress-track payment-drawer__progress-track--${balanceTone}`} aria-label={`Payment progress ${progressPercent}%`}>
-                <span style={{ width: `${progressPercent}%` }} />
-              </div>
-              <div className="payment-drawer__progress-values">
-                <span>Paid <strong style={{ color: '#0f172a' }}>{formatCurrency(paidAmount)}</strong></span>
-                <span>Remaining <strong style={{ color: '#0f172a' }}>{formatCurrency(metrics.outstandingAfter)}</strong></span>
-              </div>
-            </div>
-
-            <div className="payment-receipt__summary" aria-label="Payment allocation summary">
-              {paymentSummaryRows.map((row) => (
-                <div
-                  key={row.label}
-                  className={[
-                    'payment-receipt__summary-row',
-                    row.emphasis ? 'payment-receipt__summary-row--emphasis' : '',
-                    row.strong ? 'payment-receipt__summary-row--strong' : '',
-                    row.tone ? `payment-receipt__summary-row--${row.tone}` : '',
-                  ].filter(Boolean).join(' ')}
-                >
-                  <span>{row.label}</span>
-                  <strong>{row.value}</strong>
-                </div>
-              ))}
-            </div>
-          </section>
-
-          <section className="payment-drawer__section payment-drawer__section--compact">
-            <div className="payment-drawer__section-header">
-              <h3>Payment Information</h3>
-            </div>
-            <dl className="payment-info-inline">
-              <DetailItem
-                label="Invoice Number"
-                value={
-                  invoiceNumber && invoiceNumber !== 'Not Linked' ? (
-                    <span className="payment-detail-copy-value">
-                      <button
-                        type="button"
-                        className="payment-drawer__invoice-link"
-                        onClick={() => onOpenInvoice?.(activePayment, invoice)}
-                      >
-                        {invoiceNumber}
-                      </button>
-                      <button
-                        type="button"
-                        className={`payment-copy-button ${copiedKey === 'invoice-number' ? 'is-copied' : ''}`.trim()}
-                        onClick={() => handleCopy(invoiceNumber, 'invoice-number')}
-                        aria-label="Copy invoice number"
-                        title={copiedKey === 'invoice-number' ? 'Copied' : 'Copy invoice number'}
-                      >
-                        <Copy size={13} />
-                      </button>
-                    </span>
-                  ) : (
-                    'Not Linked'
-                  )
-                }
-              />
-              <DetailItem label="Method" value={activePayment.paymentMethod || 'Not Provided'} />
-              <DetailItem
-                label="Reference Number"
-                value={referenceNumber ? (
-                  <span className="payment-detail-copy-value">
-                    <span>{referenceNumber}</span>
-                    <button
-                      type="button"
-                      className={`payment-copy-button ${copiedKey === 'reference-number' ? 'is-copied' : ''}`.trim()}
-                      onClick={() => handleCopy(referenceNumber, 'reference-number')}
-                      aria-label="Copy reference number"
-                      title={copiedKey === 'reference-number' ? 'Copied' : 'Copy reference number'}
-                    >
-                      <Copy size={13} />
-                    </button>
-                  </span>
-                ) : 'Not Provided'}
-              />
-              <DetailItem label="Notes" value={activePayment.notes || 'No Notes Available'} wide />
-            </dl>
-          </section>
-
-          <section className="payment-drawer__section payment-drawer__timeline-card">
-            <div className="payment-drawer__timeline-header">
-              <div>
-                <h3>Payment History</h3>
-                <span>{paymentHistory.length} Payment{paymentHistory.length === 1 ? '' : 's'} Recorded</span>
-              </div>
-              <strong>Total Collected: {formatCurrency(timelineTotalCollected)}</strong>
-            </div>
-            {paymentHistory.length > 0 ? (
-              <ol className="payment-drawer__timeline-list">
-                {paymentHistory.map((historyPayment) => {
-                  const historyPaymentRowId = getPaymentRowId(historyPayment)
-                  const isActiveTimelinePayment = historyPaymentRowId === activePaymentRowId
-
-                  return (
-                    <li key={historyPaymentRowId} className={isActiveTimelinePayment ? 'is-active' : ''}>
-                      <span aria-hidden="true" />
-                      <button type="button" onClick={() => setActivePayment(historyPayment)} aria-current={isActiveTimelinePayment ? 'true' : undefined}>
-                        <strong>{paymentNumberFrom(historyPayment)}</strong>
-                        <span className="payment-drawer__timeline-amount">{formatCurrency(historyPayment.amount)}</span>
-                        <time>{formatDate(historyPayment.paymentDate || historyPayment.createdAt)}</time>
-                      </button>
-                    </li>
-                  )
-                })}
-              </ol>
-            ) : (
-              <div className="payment-drawer__empty-state">
-                No Previous Payments
-              </div>
-            )}
-          </section>
-        </div>
-
-        <footer className="payment-drawer__footer">
-          <p className="payment-drawer__recorded-line">
-            Recorded on {formatDate(activePayment.createdAt || activePayment.paymentDate)} by {activePayment.createdBy || 'System'}
-          </p>
-          <div className="payment-drawer__actions">
-            <button
-              type="button"
-              className="button button-secondary"
-              onClick={() => onDownloadReceipt(activePayment)}
-              title="Download official payment receipt PDF"
-            >
-              <ReceiptText size={16} />
-              Receipt PDF
-            </button>
-            <button
-              type="button"
-              className="button button-primary"
-              onClick={() => onPrint([activePayment])}
-              title="Print official payment receipt"
-            >
-              <Printer size={16} />
-              Print Receipt
-            </button>
-          </div>
-        </footer>
-      </aside>
-    </div>
+    <PaymentReceiptModal
+      activePayment={activePayment}
+      invoice={invoice}
+      invoiceStatusMeta={getInvoiceStatusMeta(invoiceStatus)}
+      balanceTone={balanceTone}
+      metrics={metrics}
+      progressPercent={progressPercent}
+      invoiceProgressPercent={invoiceProgressPercent}
+      invoiceTotal={invoiceTotal}
+      paidAmount={paidAmount}
+      timelineTotalCollected={timelineTotalCollected}
+      hasCurrentOutstanding={hasCurrentOutstanding}
+      currentCollected={currentCollected}
+      currentOutstanding={currentOutstanding}
+      paymentHistory={paymentHistory}
+      activePaymentRowId={activePaymentRowId}
+      getPaymentNumber={paymentNumberFrom}
+      getRowId={getPaymentRowId}
+      invoiceNumber={invoiceNumber}
+      referenceNumber={referenceNumber}
+      copiedKey={copiedKey}
+      onCopy={handleCopy}
+      onSelectPayment={setActivePayment}
+      onOpenInvoice={onOpenInvoice}
+      onDownloadReceipt={onDownloadReceipt}
+      onPrint={onPrint}
+      onClose={onClose}
+    />
   )
 }
 
@@ -1975,6 +1998,14 @@ export default function CustomerPaymentModule({
   const paymentColumnsStorageKey = PAYMENT_COLUMNS_STORAGE_KEYS.customer
   const [payments, setPayments] = useState([])
   const [invoices, setInvoices] = useState([])
+  const [businessProfile, setBusinessProfile] = useState(() => {
+    try {
+      if (typeof window === 'undefined') return {}
+      return JSON.parse(window.localStorage.getItem('imsBusinessDetails') || '{}') || {}
+    } catch {
+      return {}
+    }
+  })
   const [isLoading, setIsLoading] = useState(true)
   const [isSaving, setIsSaving] = useState(false)
   const [error, setError] = useState('')
@@ -2007,13 +2038,23 @@ export default function CustomerPaymentModule({
     setError('')
 
     try {
-      const [paymentsResponse, invoicesResponse] = await Promise.all([
+      const [paymentsResponse, invoicesResponse, companyResponse, businessResponse] = await Promise.all([
         fetchPayments(),
         getInvoices(),
+        getInvoiceCompanyProfile().catch(() => ({ success: false })),
+        getBusinessDetails().catch(() => ({ success: false })),
       ])
 
       if (!isMounted()) {
         return
+      }
+
+      const mergedBusinessProfile = {
+        ...(businessResponse?.success && businessResponse?.data ? businessResponse.data : {}),
+        ...(companyResponse?.success && companyResponse?.data ? companyResponse.data : {}),
+      }
+      if (Object.keys(mergedBusinessProfile).length > 0) {
+        setBusinessProfile((prev) => ({ ...prev, ...mergedBusinessProfile }))
       }
 
       if (!paymentsResponse.success) {
@@ -2227,226 +2268,16 @@ export default function CustomerPaymentModule({
     }
   }, [invoiceById, payments, title, user])
 
-  function handlePrint(rows = selectedPayments) {
+  async function handlePrint(rows = selectedPayments) {
     const printRows = rows.length > 0 ? rows : filteredPayments.slice(0, 1)
-    if (printRows.length === 0) {
-      showToast({ type: 'warning', title, message: 'Select a payment to print.' })
-      return
-    }
-
-    const receiptHtml = printRows.map((payment) => {
-      const invoice = invoiceById.get(String(payment.invoiceId))
-      const metrics = getReceiptAllocationMetrics(payment, invoice, payments)
-      const remainingBalance = Number(metrics.outstandingAfter || 0)
-      const invoiceStatusLabel = getInvoiceStatusMeta(payment.invoiceStatus).label
-      const paymentStatusLabel = getPaymentStatusMeta(payment.status).label
-      const companyLines = getReceiptCompanyLines()
-
-      return `
-        <section class="receipt-sheet">
-          <div class="receipt-top-banner">
-            <div class="receipt-brand-container">
-              <div class="receipt-logo-badge">IMS</div>
-              <div class="receipt-brand-details">
-                <strong class="company-name">${escapeXml(RECEIPT_COMPANY_PROFILE.name || RECEIPT_COMPANY_NAME)}</strong>
-                <span class="company-sub">Inventory &amp; Financial Management System</span>
-                ${companyLines.map((line) => `<span class="company-line">${escapeXml(line)}</span>`).join('')}
-              </div>
-            </div>
-            <div class="receipt-header-meta">
-              <span class="receipt-document-tag">CUSTOMER PAYMENT RECEIPT</span>
-              <div class="receipt-number-badge">
-                <span class="meta-label">RECEIPT NO:</span>
-                <span class="meta-val">${escapeXml(paymentNumberFrom(payment))}</span>
-              </div>
-            </div>
-          </div>
-
-          <div class="receipt-watermark-stamp">
-            <span class="stamp-icon">✓</span>
-            <span class="stamp-text">OFFICIAL PAYMENT RECEIPT — RECORDED</span>
-          </div>
-
-          <div class="receipt-section-title">Customer &amp; Invoice Details</div>
-          <div class="receipt-info-card">
-            <div class="info-cell">
-              <span class="info-label">Customer Name</span>
-              <span class="info-value info-value--large">${escapeXml(formatPersonName(payment.partyName) || 'Customer')}</span>
-            </div>
-            <div class="info-cell">
-              <span class="info-label">Invoice Number</span>
-              <span class="info-value">${escapeXml(getInvoiceNumber(payment, invoice))}</span>
-            </div>
-            <div class="info-cell">
-              <span class="info-label">Invoice Date</span>
-              <span class="info-value">${escapeXml(formatReceiptDate(invoice?.invoiceDate || payment.invoiceDate || payment.paymentDate))}</span>
-            </div>
-            <div class="info-cell">
-              <span class="info-label">Invoice Status</span>
-              <span class="badge ${getInvoiceReceiptStatusClass(invoiceStatusLabel)}">${escapeXml(invoiceStatusLabel)}</span>
-            </div>
-          </div>
-
-          <div class="receipt-section-title">Financial Settlement Breakdown</div>
-          <div class="receipt-table-card">
-            <table class="receipt-table">
-              <thead>
-                <tr>
-                  <th>Description</th>
-                  <th class="text-right">Amount</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr>
-                  <td>Invoice Total Amount</td>
-                  <td class="text-right font-mono">${escapeXml(formatReceiptCurrency(metrics.invoiceTotal))}</td>
-                </tr>
-                <tr>
-                  <td>Previous Cumulative Payments</td>
-                  <td class="text-right font-mono">${escapeXml(formatReceiptCurrency(metrics.previousPayments))}</td>
-                </tr>
-                <tr class="row-current-payment">
-                  <td><strong>Current Payment Settled</strong></td>
-                  <td class="text-right font-mono"><strong>${escapeXml(formatReceiptCurrency(payment.amount))}</strong></td>
-                </tr>
-                <tr class="${remainingBalance > 0 ? 'row-balance-open' : 'row-balance-paid'}">
-                  <td><strong>Remaining Outstanding Balance</strong></td>
-                  <td class="text-right font-mono"><strong>${escapeXml(formatReceiptCurrency(metrics.outstandingAfter))}</strong></td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
-
-          <div class="receipt-section-title">Payment Method &amp; Execution</div>
-          <div class="receipt-info-card receipt-info-card--three">
-            <div class="info-cell">
-              <span class="info-label">Payment Method</span>
-              <span class="info-value">${escapeXml(payment.paymentMethod || 'Bank Transfer')}</span>
-            </div>
-            <div class="info-cell">
-              <span class="info-label">Reference / UTR Number</span>
-              <span class="info-value font-mono">${escapeXml(payment.referenceNumber || 'N/A')}</span>
-            </div>
-            <div class="info-cell">
-              <span class="info-label">Payment Status</span>
-              <span class="badge ${getPaymentReceiptStatusClass(payment.status)}">${escapeXml(paymentStatusLabel)}</span>
-            </div>
-          </div>
-
-          <div class="receipt-validation-card">
-            <div class="validation-badge">✓</div>
-            <div class="validation-copy">
-              <span class="validation-title">Electronic Validation &amp; Audit Trail</span>
-              <p class="validation-text">This is a computer-generated official payment receipt issued by StockPilot IMS. Valid without physical signature.</p>
-            </div>
-          </div>
-
-          <footer class="receipt-footer">
-            <div class="footer-meta">
-              <span><b>Generated On:</b> ${escapeXml(getGeneratedTimestamp())}</span>
-              <span><b>Issued By:</b> ${escapeXml(user?.email || user?.name || 'System Administrator')}</span>
-              <span><b>System:</b> ${escapeXml(RECEIPT_SYSTEM_NAME)}</span>
-            </div>
-          </footer>
-        </section>
-      `
-    }).join('')
-
-    const printWindow = window.open('', '_blank', 'width=800,height=850')
-    if (!printWindow) {
-      showToast({ type: 'error', title, message: 'Unable to open print window.' })
-      return
-    }
-
-    try {
-      printWindow.opener = null
-    } catch {
-      // Ignore security policy warnings
-    }
-
-    let printTriggered = false
-    const printWhenReady = () => {
-      if (printTriggered || printWindow.closed) return
-      printTriggered = true
-      window.setTimeout(() => {
-        if (printWindow.closed) return
-        printWindow.focus()
-        printWindow.print()
-      }, 150)
-    }
-
-    printWindow.addEventListener('load', printWhenReady, { once: true })
-    printWindow.document.open()
-    printWindow.document.write(`<!doctype html><html><head><title>Customer Payment Receipt - IMS</title><style>
-      @page { size: A4 portrait; margin: 12mm 14mm; }
-      * { box-sizing: border-box; -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
-      body { margin: 0; padding: 0; background: #f8fafc; color: #0f172a; font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; font-size: 13px; line-height: 1.5; }
-      .receipt-sheet { background: #ffffff; max-width: 800px; margin: 0 auto; padding: 28px 32px; border: 1px solid #e2e8f0; border-radius: 16px; box-shadow: 0 4px 20px rgba(0,0,0,0.06); position: relative; page-break-after: always; }
-      .receipt-sheet:last-child { page-break-after: auto; }
-      
-      .receipt-top-banner { display: flex; justify-content: space-between; align-items: flex-start; gap: 20px; padding: 20px 24px; background: linear-gradient(135deg, #0f172a 0%, #1e293b 50%, #2563eb 100%); border-radius: 12px; color: #ffffff; margin-bottom: 20px; }
-      .receipt-brand-container { display: flex; align-items: center; gap: 14px; }
-      .receipt-logo-badge { width: 50px; height: 50px; border-radius: 12px; background: rgba(255,255,255,0.15); backdrop-filter: blur(4px); border: 1px solid rgba(255,255,255,0.25); display: flex; align-items: center; justify-content: center; font-weight: 900; font-size: 18px; letter-spacing: 1.5px; color: #ffffff; }
-      .receipt-brand-details { display: flex; flex-direction: column; }
-      .company-name { font-size: 20px; font-weight: 800; letter-spacing: -0.01em; color: #ffffff; line-height: 1.2; }
-      .company-sub { font-size: 11px; color: #94a3b8; font-weight: 500; margin-top: 2px; }
-      .company-line { font-size: 11px; color: #cbd5e1; margin-top: 1px; }
-
-      .receipt-header-meta { display: flex; flex-direction: column; align-items: flex-end; gap: 6px; text-align: right; }
-      .receipt-document-tag { font-size: 11px; font-weight: 800; letter-spacing: 0.1em; color: #60a5fa; text-transform: uppercase; background: rgba(96,165,250,0.15); padding: 4px 10px; border-radius: 999px; border: 1px solid rgba(96,165,250,0.3); }
-      .receipt-number-badge, .receipt-date-badge { display: flex; align-items: center; gap: 8px; font-size: 12px; }
-      .meta-label { color: #94a3b8; font-size: 10px; font-weight: 700; letter-spacing: 0.05em; }
-      .meta-val { color: #ffffff; font-weight: 800; font-family: "JetBrains Mono", Consolas, monospace; }
-
-      .receipt-watermark-stamp { display: flex; align-items: center; justify-content: center; gap: 8px; background: #f0fdf4; border: 1px solid #bbf7d0; padding: 8px 16px; border-radius: 8px; color: #166534; font-size: 12px; font-weight: 800; letter-spacing: 0.04em; margin-bottom: 20px; }
-      .stamp-icon { width: 20px; height: 20px; background: #16a34a; color: #ffffff; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 900; }
-      .stamp-text { text-transform: uppercase; letter-spacing: 0.06em; }
-
-      .receipt-section-title { font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.08em; color: #475569; margin: 18px 0 8px 2px; }
-      
-      .receipt-info-card { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 10px; padding: 14px 16px; margin-bottom: 16px; }
-      .receipt-info-card--three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-      .info-cell { display: flex; flex-direction: column; gap: 4px; }
-      .info-label { font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: #64748b; }
-      .info-value { font-size: 13px; font-weight: 700; color: #0f172a; overflow-wrap: anywhere; }
-      .info-value--large { font-size: 14px; font-weight: 800; color: #0f172a; }
-
-      .badge { display: inline-flex; align-items: center; align-self: flex-start; padding: 3px 10px; border-radius: 999px; font-size: 11px; font-weight: 800; }
-      .badge-green { color: #15803d; background: #dcfce7; border: 1px solid #86efac; }
-      .badge-amber { color: #c2410c; background: #fff7ed; border: 1px solid #fed7aa; }
-      .badge-red { color: #b91c1c; background: #fef2f2; border: 1px solid #fca5a5; }
-
-      .receipt-table-card { border: 1px solid #e2e8f0; border-radius: 10px; overflow: hidden; margin-bottom: 16px; }
-      .receipt-table { width: 100%; border-collapse: collapse; text-align: left; }
-      .receipt-table th { background: #f1f5f9; padding: 10px 16px; font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.06em; color: #475569; border-bottom: 1px solid #e2e8f0; }
-      .receipt-table td { padding: 12px 16px; border-bottom: 1px solid #f1f5f9; font-size: 13px; color: #334155; }
-      .receipt-table tr:last-child td { border-bottom: none; }
-      .text-right { text-align: right !important; }
-      .font-mono { font-family: "JetBrains Mono", Consolas, monospace; }
-
-      .row-current-payment { background: #f0fdf4 !important; border-left: 4px solid #10b981; }
-      .row-current-payment td { color: #15803d !important; font-size: 14px; }
-      .row-balance-open { background: #fff7ed !important; border-left: 4px solid #f97316; }
-      .row-balance-open td { color: #c2410c !important; font-size: 14px; }
-      .row-balance-paid { background: #f0fdf4 !important; border-left: 4px solid #10b981; }
-      .row-balance-paid td { color: #15803d !important; font-size: 14px; }
-
-      .receipt-validation-card { display: flex; align-items: center; gap: 14px; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 10px; padding: 14px 18px; margin-top: 24px; }
-      .validation-badge { width: 26px; height: 26px; border-radius: 50%; background: #16a34a; color: #ffffff; display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 900; flex-shrink: 0; }
-      .validation-copy { display: flex; flex-direction: column; gap: 2px; }
-      .validation-title { font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.06em; color: #0f172a; }
-      .validation-text { font-size: 11px; color: #64748b; margin: 0; font-weight: 500; }
-
-      .receipt-footer { margin-top: 18px; text-align: center; color: #64748b; }
-      .footer-meta { display: flex; justify-content: space-between; gap: 12px; font-size: 11px; color: #94a3b8; background: #f8fafc; padding: 8px 14px; border-radius: 6px; border: 1px solid #e2e8f0; }
-
-      @media print {
-        body { background: #ffffff; }
-        .receipt-sheet { border: none; box-shadow: none; padding: 0; }
-      }
-    </style></head><body>${receiptHtml}</body></html>`)
-    printWindow.document.close()
-    if (printWindow.document.readyState === 'complete') printWhenReady()
+    await printCustomerPaymentReceipts({
+      rows: printRows,
+      invoiceById,
+      allPayments: payments,
+      businessProfile,
+      onBusinessProfileUpdate: setBusinessProfile,
+      title,
+    })
   }
 
   async function handleBulkDelete() {
@@ -3219,5 +3050,66 @@ export default function CustomerPaymentModule({
       ) : null}
 
     </div>
+  )
+}
+
+export function CustomerPaymentReceiptDialog({
+  payment,
+  invoice,
+  allPayments = [],
+  businessProfile = {},
+  onClose,
+  onOpenInvoice,
+}) {
+  const { user } = useAuth()
+
+  if (!payment) {
+    return null
+  }
+
+  const invoiceMap = new Map()
+  if (invoice) {
+    const id = getInvoiceId(invoice)
+    if (id) invoiceMap.set(id, invoice)
+  }
+
+  const handleDownload = async (selectedPayment) => {
+    try {
+      await downloadPaymentReceiptPdf({
+        payment: selectedPayment,
+        invoice: invoiceMap.get(String(selectedPayment.invoiceId)) || invoice,
+        allPayments,
+        generatedBy: user?.email || user?.name || 'System',
+      })
+      showToast({ type: 'success', title: 'Customer Payments', message: 'Receipt PDF downloaded.' })
+    } catch (downloadError) {
+      showToast({
+        type: 'error',
+        title: 'Customer Payments',
+        message: downloadError instanceof Error ? downloadError.message : 'Unable to generate receipt PDF.',
+      })
+    }
+  }
+
+  const handlePrint = async (rows = [payment]) => {
+    await printCustomerPaymentReceipts({
+      rows,
+      invoiceById: invoiceMap,
+      allPayments,
+      businessProfile,
+      title: 'Customer Payments',
+    })
+  }
+
+  return (
+    <PaymentDetailsDrawer
+      payment={payment}
+      invoice={invoice}
+      allPayments={allPayments}
+      onClose={onClose}
+      onPrint={handlePrint}
+      onDownloadReceipt={handleDownload}
+      onOpenInvoice={onOpenInvoice}
+    />
   )
 }

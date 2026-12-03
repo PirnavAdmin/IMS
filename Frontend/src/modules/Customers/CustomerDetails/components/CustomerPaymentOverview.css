@@ -1,0 +1,186 @@
+.c360-payment-overview {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.c360-payment-overview__body {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.c360-payment-overview__chart-row {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+  flex-wrap: wrap;
+}
+
+.c360-donut-wrap {
+  position: relative;
+  flex: 0 0 auto;
+  width: 152px;
+  height: 152px;
+}
+
+.c360-donut {
+  display: block;
+}
+
+.c360-donut__center {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  pointer-events: none;
+}
+
+.c360-donut__center strong {
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 1.2;
+  color: #0f172a;
+  font-variant-numeric: tabular-nums;
+}
+
+.c360-donut__center span {
+  font-size: 12px;
+  font-weight: 500;
+  color: #64748b;
+  margin-top: 2px;
+}
+
+.c360-payment-overview__legend {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  flex: 1 1 160px;
+  min-width: 0;
+}
+
+.c360-legend-item {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.c360-legend-item__label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  font-weight: 500;
+  color: #64748b;
+}
+
+.c360-legend-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 999px;
+  flex: 0 0 auto;
+}
+
+.c360-legend-dot--emerald {
+  background: #059669;
+}
+
+.c360-legend-dot--amber {
+  background: #d97706;
+}
+
+.c360-legend-item__amount {
+  padding-left: 18px;
+  font-size: 18px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  color: #0f172a;
+}
+
+.c360-legend-item__amount--emerald {
+  color: #059669;
+}
+
+.c360-legend-item__amount--amber {
+  color: #d97706;
+}
+
+.c360-payment-overview__footer {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px 10px;
+  padding-top: 14px;
+  border-top: 1px solid #e2e8f0;
+  font-size: 13.5px;
+  color: #64748b;
+}
+
+.c360-payment-overview__footer strong {
+  color: #0f172a;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.c360-payment-overview__note {
+  font-size: 12px;
+  color: #64748b;
+  margin-left: auto;
+}
+
+.c360-payment-overview__empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 180px;
+  padding: 20px;
+  text-align: center;
+  color: #64748b;
+  font-size: 13.5px;
+}
+
+.c360-payment-overview__empty p {
+  margin: 0;
+}
+
+.c360-payment-overview__skeleton {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  padding: 12px 0;
+}
+
+.c360-skeleton--donut {
+  width: 144px;
+  height: 144px;
+  border-radius: 999px;
+}
+
+.c360-payment-overview__legend-skel {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  flex: 1 1 auto;
+}
+
+@media (max-width: 480px) {
+  .c360-payment-overview__chart-row {
+    justify-content: center;
+    gap: 18px;
+  }
+
+  .c360-payment-overview__legend {
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: space-between;
+  }
+
+  .c360-payment-overview__note {
+    margin-left: 0;
+  }
+}

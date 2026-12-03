@@ -1,0 +1,566 @@
+/* Scoped exclusively to Customer 360° Dashboard */
+
+.customers-page:has(.c360-dashboard) {
+  padding: 0 !important;
+  gap: 0 !important;
+}
+
+.c360-dashboard {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 16px 20px;
+  background: #f8fafc;
+  min-height: 100%;
+  color: #0f172a;
+}
+
+/* Shared Card */
+.c360-card {
+  padding: 16px 18px;
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
+}
+
+.c360-card__header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.c360-card__header--between {
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
+
+.c360-card__title {
+  margin: 0;
+  font-size: 17px;
+  font-weight: 600;
+  line-height: 1.3;
+  color: #0f172a;
+}
+
+/* Buttons */
+.c360-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  height: 40px;
+  padding: 0 16px;
+  border-radius: 8px;
+  font-size: 13.5px;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  border: 1px solid transparent;
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+.c360-btn--sm {
+  height: 36px;
+  padding: 0 12px;
+  font-size: 13px;
+}
+
+.c360-btn--primary {
+  background: #059669;
+  border-color: #059669;
+  color: #ffffff;
+}
+
+.c360-btn--primary:hover,
+.c360-btn--primary:focus-visible {
+  background: #047857;
+  border-color: #047857;
+  outline: none;
+}
+
+.c360-btn--ghost {
+  background: #ffffff;
+  border-color: #e2e8f0;
+  color: #0f172a;
+}
+
+.c360-btn--ghost:hover,
+.c360-btn--ghost:focus-visible {
+  background: #f8fafc;
+  border-color: #cbd5e1;
+  outline: none;
+}
+
+.c360-btn--danger {
+  background: #ffffff;
+  border-color: #fecaca;
+  color: #dc2626;
+}
+
+.c360-btn--danger:hover,
+.c360-btn--danger:focus-visible {
+  background: #fef2f2;
+  border-color: #fca5a5;
+  outline: none;
+}
+
+.c360-btn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.c360-link-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 8px;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: #059669;
+  font-size: 13.5px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.c360-link-btn:hover,
+.c360-link-btn:focus-visible {
+  background: #ecfdf5;
+  color: #047857;
+  outline: none;
+}
+
+.c360-action-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  height: 32px;
+  padding: 0 11px;
+  border: 1px solid #e2e8f0;
+  border-radius: 7px;
+  background: #ffffff;
+  color: #0f172a;
+  font-size: 12.5px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+.c360-action-btn:hover,
+.c360-action-btn:focus-visible {
+  background: #ecfdf5;
+  border-color: #a7f3d0;
+  color: #047857;
+  outline: none;
+}
+
+/* Tab Navigation */
+.c360-tabs {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  border-bottom: 1px solid #e2e8f0;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.c360-tabs::-webkit-scrollbar {
+  display: none;
+}
+
+.c360-tab {
+  position: relative;
+  flex: 0 0 auto;
+  padding: 10px 14px;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  background: transparent;
+  color: #64748b;
+  font-size: 13.5px;
+  font-weight: 500;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: color 0.15s ease, border-color 0.15s ease, background-color 0.15s ease;
+}
+
+.c360-tab:hover,
+.c360-tab:focus-visible {
+  color: #0f172a;
+  outline: none;
+}
+
+.c360-tab.is-active {
+  color: #059669;
+  font-weight: 600;
+  border-bottom-color: #059669;
+}
+
+.c360-tab-panel {
+  min-width: 0;
+}
+
+/* Filter Toolbar */
+.c360-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 16px;
+}
+
+.c360-search-field {
+  position: relative;
+  flex: 1 1 240px;
+  max-width: 340px;
+  display: flex;
+  align-items: center;
+}
+
+.c360-search-field svg {
+  position: absolute;
+  left: 12px;
+  color: #64748b;
+  pointer-events: none;
+}
+
+.c360-search-field input {
+  width: 100%;
+  height: 36px;
+  padding: 0 12px 0 34px;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  background: #ffffff;
+  color: #0f172a;
+  font-size: 13.5px;
+}
+
+.c360-search-field input:focus {
+  border-color: #059669;
+  outline: none;
+}
+
+.c360-filter-group {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.c360-select,
+.c360-date-input {
+  height: 36px;
+  padding: 0 10px;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  background: #ffffff;
+  color: #0f172a;
+  font-size: 13px;
+}
+
+.c360-select:focus,
+.c360-date-input:focus {
+  border-color: #059669;
+  outline: none;
+}
+
+/* Tables */
+.c360-table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
+}
+
+.c360-table {
+  width: 100%;
+  min-width: 680px;
+  border-collapse: collapse;
+  text-align: left;
+}
+
+.c360-table thead th {
+  padding: 9px 12px;
+  background: #f8fafc;
+  border-bottom: 1px solid #e2e8f0;
+  font-size: 12px;
+  font-weight: 600;
+  color: #64748b;
+  white-space: nowrap;
+}
+
+.c360-table tbody tr {
+  height: 44px;
+  transition: background-color 0.12s ease;
+}
+
+.c360-table tbody tr:not(:last-child) td {
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.c360-table tbody tr:hover {
+  background: #f8fafc;
+}
+
+.c360-table td {
+  padding: 8px 12px;
+  font-size: 13.5px;
+  color: #0f172a;
+  vertical-align: middle;
+}
+
+.c360-table .is-right {
+  text-align: right;
+}
+
+.c360-table__primary {
+  font-weight: 600;
+  color: #0f172a;
+  white-space: nowrap;
+}
+
+.c360-mono {
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.c360-font-semibold {
+  font-weight: 600;
+}
+
+.c360-text-emerald {
+  color: #059669;
+}
+
+.c360-text-amber {
+  color: #d97706;
+}
+
+.c360-text-red {
+  color: #dc2626;
+}
+
+/* Status badges scoped cleanly inside Customer 360 */
+.c360-dashboard .status-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+
+.c360-dashboard .status-badge.status-success,
+.c360-dashboard .status-badge.status-active,
+.c360-dashboard .status-badge.status-paid {
+  background: #ecfdf5;
+  color: #047857;
+  border: 1px solid #a7f3d0;
+}
+
+.c360-dashboard .status-badge.status-partial,
+.c360-dashboard .status-badge.status-partially-paid,
+.c360-dashboard .status-badge.status-warning,
+.c360-dashboard .status-badge.status-pending {
+  background: #fff7ed;
+  color: #c2410c;
+  border: 1px solid #fed7aa;
+}
+
+.c360-dashboard .status-badge.status-failed,
+.c360-dashboard .status-badge.status-overdue,
+.c360-dashboard .status-badge.status-unpaid,
+.c360-dashboard .status-badge.status-critical {
+  background: #fef2f2;
+  color: #b91c1c;
+  border: 1px solid #fecaca;
+}
+
+.c360-dashboard .status-badge.status-cancelled,
+.c360-dashboard .status-badge.status-draft {
+  background: #f1f5f9;
+  color: #475569;
+  border: 1px solid #cbd5e1;
+}
+
+/* Pagination */
+.c360-pagination {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-top: 14px;
+  padding-top: 14px;
+  border-top: 1px solid #e2e8f0;
+}
+
+.c360-pagination__info,
+.c360-pagination__page {
+  font-size: 13px;
+  color: #64748b;
+}
+
+.c360-pagination__controls {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+/* States & Skeletons */
+.c360-inline-state {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 28px 16px;
+  border: 1px dashed #e2e8f0;
+  border-radius: 10px;
+  background: #f8fafc;
+  color: #64748b;
+  font-size: 13.5px;
+  text-align: center;
+  flex-wrap: wrap;
+}
+
+.c360-inline-state--error {
+  border-color: #fecaca;
+  background: #fef2f2;
+  color: #b91c1c;
+}
+
+.c360-error-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 10px;
+  padding: 40px 24px;
+}
+
+.c360-error-state__icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 12px;
+  background: #fef2f2;
+  color: #dc2626;
+}
+
+.c360-error-state h2 {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 600;
+  color: #0f172a;
+}
+
+.c360-error-state p {
+  margin: 0;
+  font-size: 14px;
+  color: #64748b;
+}
+
+.c360-error-state__actions {
+  display: flex;
+  gap: 10px;
+  margin-top: 8px;
+}
+
+.c360-table-skeleton {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.c360-skeleton {
+  border-radius: 6px;
+  background: linear-gradient(90deg, #f1f5f9 25%, #e2e8f0 50%, #f1f5f9 75%);
+  background-size: 200% 100%;
+  animation: c360-shimmer 1.4s infinite linear;
+}
+
+.c360-skeleton--row {
+  width: 100%;
+  height: 44px;
+}
+
+@keyframes c360-shimmer {
+  0% {
+    background-position: 200% 0;
+  }
+  100% {
+    background-position: -200% 0;
+  }
+}
+
+/* Invoice Preview Modal inside Customer 360 */
+.c360-invoice-modal {
+  width: min(96vw, 1180px) !important;
+  max-width: 1180px !important;
+}
+
+.c360-modal-loading {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 200px;
+  color: #059669;
+}
+
+.c360-invoice-preview {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  min-width: 0;
+}
+
+.c360-invoice-preview__actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 10px;
+  border-top: 1px solid #e2e8f0;
+  padding-top: 16px;
+}
+
+@media (max-width: 768px) {
+  .c360-dashboard {
+    padding: 16px;
+    gap: 16px;
+  }
+
+  .c360-card {
+    padding: 16px;
+  }
+
+  .c360-search-field {
+    max-width: none;
+    width: 100%;
+  }
+}
+
+@media (max-width: 560px) {
+  .c360-dashboard {
+    padding: 12px;
+  }
+
+  .c360-invoice-modal {
+    width: 100vw !important;
+  }
+
+  .c360-invoice-preview__actions {
+    justify-content: stretch;
+  }
+
+  .c360-invoice-preview__actions .button {
+    flex: 1 1 140px;
+  }
+}

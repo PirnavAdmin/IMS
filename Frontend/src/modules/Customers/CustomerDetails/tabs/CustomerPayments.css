@@ -1,0 +1,17 @@
+.c360-payments {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.c360-payment-stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+
+@media (max-width: 768px) {
+  .c360-payment-stats {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

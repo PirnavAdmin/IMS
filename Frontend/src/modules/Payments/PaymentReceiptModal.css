@@ -1,0 +1,683 @@
+/* Scoped exclusively to the Customer Payment Receipt View Modal */
+
+.receipt-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 500;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.receipt-modal__backdrop {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  padding: 0;
+  background: rgba(15, 23, 42, 0.55);
+  backdrop-filter: blur(4px);
+  cursor: pointer;
+}
+
+.receipt-modal__panel {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  width: min(800px, 100%);
+  max-height: 90vh;
+  max-height: 90dvh;
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 16px;
+  box-shadow: 0 24px 60px -12px rgba(15, 23, 42, 0.22), 0 4px 16px -2px rgba(15, 23, 42, 0.08);
+  overflow: hidden;
+  color: #0f172a;
+}
+
+/* Header */
+.receipt-modal__header {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 22px;
+  background: #ffffff;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.receipt-modal__header-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.receipt-modal__icon-box {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  background: #ecfdf5;
+  color: #059669;
+  border: 1px solid #d1fae5;
+}
+
+.receipt-modal__title {
+  margin: 0;
+  font-size: 17px;
+  font-weight: 600;
+  line-height: 1.25;
+  color: #0f172a;
+  letter-spacing: -0.01em;
+}
+
+.receipt-modal__copy-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 auto;
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: #64748b;
+  cursor: pointer;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.receipt-modal__copy-btn:hover,
+.receipt-modal__copy-btn:focus-visible {
+  background: #ecfdf5;
+  color: #059669;
+  outline: none;
+}
+
+.receipt-modal__copy-btn.is-copied {
+  background: #ecfdf5;
+  color: #059669;
+}
+
+.receipt-modal__close-btn {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  background: transparent;
+  color: #64748b;
+  cursor: pointer;
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+.receipt-modal__close-btn:hover,
+.receipt-modal__close-btn:focus-visible {
+  background: #f8fafc;
+  border-color: #e2e8f0;
+  color: #0f172a;
+  outline: none;
+}
+
+/* Body */
+.receipt-modal__body {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 18px 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  background: #ffffff;
+}
+
+.receipt-modal .status-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 11px;
+  border-radius: 999px;
+  font-size: 12.5px;
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.receipt-modal .status-badge.status-success {
+  background: #ecfdf5;
+  color: #047857;
+  border: 1px solid #a7f3d0;
+}
+
+.receipt-modal .status-badge.status-received {
+  background: #fff7ed;
+  color: #c2410c;
+  border: 1px solid #fed7aa;
+}
+
+.receipt-modal .status-badge.status-pending,
+.receipt-modal .status-badge.status-draft {
+  background: #f8fafc;
+  color: #475569;
+  border: 1px solid #dbe4ef;
+}
+
+.receipt-modal .status-badge.status-failed,
+.receipt-modal .status-badge.status-cancelled {
+  background: #fef2f2;
+  color: #b91c1c;
+  border: 1px solid #fecaca;
+}
+
+.receipt-modal .status-badge.status-info {
+  background: #eff6ff;
+  color: #1d4ed8;
+  border: 1px solid #bfdbfe;
+}
+
+/* Customer & Payment Information */
+.receipt-modal__details {
+  padding-bottom: 16px;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.receipt-modal__detail-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px 20px;
+}
+
+.receipt-modal__detail-item {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+}
+
+.receipt-modal__detail-item--full {
+  grid-column: 2 / -1;
+}
+
+.receipt-modal__detail-label {
+  font-size: 12.5px;
+  font-weight: 500;
+  color: #64748b;
+}
+
+.receipt-modal__detail-value {
+  font-size: 14.5px;
+  font-weight: 500;
+  line-height: 1.45;
+  color: #0f172a;
+  overflow-wrap: anywhere;
+}
+
+.receipt-modal__inline-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.receipt-modal__invoice-link {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: #059669;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+  text-align: left;
+  text-decoration: none;
+  transition: color 0.15s ease;
+}
+
+.receipt-modal__invoice-link:hover,
+.receipt-modal__invoice-link:focus-visible {
+  color: #047857;
+  text-decoration: underline;
+  outline: none;
+}
+
+.receipt-modal__notes {
+  color: #334155;
+  font-weight: 400;
+}
+
+/* Financial Summary */
+.receipt-modal__finance {
+  padding-bottom: 16px;
+  border-bottom: 1px solid #e2e8f0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.receipt-modal__section-title {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.3;
+  color: #0f172a;
+}
+
+.receipt-modal__finance-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px 20px;
+}
+
+.receipt-modal__finance-metric {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+}
+
+.receipt-modal__finance-label {
+  font-size: 12.5px;
+  font-weight: 500;
+  color: #64748b;
+}
+
+.receipt-modal__finance-value {
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 1.25;
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+
+.receipt-modal__finance-value--navy {
+  color: #0f172a;
+}
+
+.receipt-modal__finance-value--emerald {
+  color: #059669;
+}
+
+.receipt-modal__finance-value--amber {
+  color: #d97706;
+}
+
+.receipt-modal__progress-block {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.receipt-modal__progress-track {
+  width: 100%;
+  height: 8px;
+  border-radius: 999px;
+  background: #e2e8f0;
+  overflow: hidden;
+}
+
+.receipt-modal__progress-fill {
+  display: block;
+  height: 100%;
+  border-radius: 999px;
+  background: #059669;
+  transition: width 0.25s ease;
+}
+
+.receipt-modal__progress-fill.is-overdue {
+  background: #dc2626;
+}
+
+.receipt-modal__progress-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.receipt-modal__progress-text {
+  font-size: 13px;
+  font-weight: 600;
+  color: #0f172a;
+}
+
+.receipt-modal__allocation-strip {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px 20px;
+  padding: 10px 14px;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
+}
+
+.receipt-modal__allocation-item {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.receipt-modal__allocation-item span {
+  font-size: 12px;
+  font-weight: 500;
+  color: #64748b;
+}
+
+.receipt-modal__allocation-item strong {
+  font-size: 14.5px;
+  font-weight: 600;
+  color: #0f172a;
+  font-variant-numeric: tabular-nums;
+}
+
+.receipt-modal__allocation-item strong.is-current {
+  color: #059669;
+}
+
+/* Payment History */
+.receipt-modal__history {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.receipt-modal__history-header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.receipt-modal__history-subtitle {
+  margin: 2px 0 0;
+  font-size: 12.5px;
+  color: #64748b;
+}
+
+.receipt-modal__history-total {
+  font-size: 13px;
+  color: #64748b;
+}
+
+.receipt-modal__history-total strong {
+  color: #0f172a;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.receipt-modal__table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  background: #ffffff;
+}
+
+.receipt-modal__table {
+  width: 100%;
+  min-width: 440px;
+  border-collapse: collapse;
+  text-align: left;
+}
+
+.receipt-modal__table thead th {
+  padding: 9px 14px;
+  background: #f8fafc;
+  border-bottom: 1px solid #e2e8f0;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: #64748b;
+  white-space: nowrap;
+}
+
+.receipt-modal__table tbody tr {
+  cursor: pointer;
+  transition: background-color 0.15s ease;
+}
+
+.receipt-modal__table tbody tr:not(:last-child) td {
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.receipt-modal__table tbody tr:hover {
+  background: #f8fafc;
+}
+
+.receipt-modal__table tbody tr.is-current {
+  background: #ecfdf5;
+}
+
+.receipt-modal__table tbody tr.is-current td:first-child {
+  box-shadow: inset 3px 0 0 #059669;
+}
+
+.receipt-modal__table td {
+  padding: 10px 14px;
+  font-size: 13.5px;
+  color: #0f172a;
+  vertical-align: middle;
+}
+
+.receipt-modal__table .is-right {
+  text-align: right;
+}
+
+.receipt-modal__history-receipt {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.receipt-modal__history-btn {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: #0f172a;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+  text-align: left;
+}
+
+.receipt-modal__history-btn:hover,
+.receipt-modal__history-btn:focus-visible {
+  color: #059669;
+  outline: none;
+}
+
+.receipt-modal__current-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: #ffffff;
+  border: 1px solid #a7f3d0;
+  color: #047857;
+  font-size: 11.5px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.receipt-modal__history-amount {
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.receipt-modal__empty {
+  padding: 20px;
+  border: 1px dashed #e2e8f0;
+  border-radius: 12px;
+  background: #f8fafc;
+  text-align: center;
+  font-size: 13.5px;
+  color: #64748b;
+}
+
+/* Footer */
+.receipt-modal__footer {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 14px 22px;
+  background: #ffffff;
+  border-top: 1px solid #e2e8f0;
+}
+
+.receipt-modal__recorded-by {
+  margin: 0;
+  font-size: 12.5px;
+  color: #64748b;
+}
+
+.receipt-modal__footer-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.receipt-modal__btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 38px;
+  padding: 0 16px;
+  border-radius: 8px;
+  font-size: 13.5px;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.receipt-modal__btn--secondary {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  color: #0f172a;
+}
+
+.receipt-modal__btn--secondary:hover,
+.receipt-modal__btn--secondary:focus-visible {
+  background: #f8fafc;
+  border-color: #cbd5e1;
+  outline: none;
+}
+
+.receipt-modal__btn--primary {
+  background: #059669;
+  border: 1px solid #059669;
+  color: #ffffff;
+}
+
+.receipt-modal__btn--primary:hover,
+.receipt-modal__btn--primary:focus-visible {
+  background: #047857;
+  border-color: #047857;
+  outline: none;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .receipt-modal {
+    padding: 12px;
+  }
+
+  .receipt-modal__panel {
+    max-height: 92vh;
+    max-height: 92dvh;
+    border-radius: 14px;
+  }
+
+  .receipt-modal__header {
+    padding: 11px 18px;
+  }
+
+  .receipt-modal__body {
+    padding: 16px 18px;
+    gap: 14px;
+  }
+
+  .receipt-modal__detail-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .receipt-modal__detail-item--full {
+    grid-column: 1 / -1;
+  }
+
+  .receipt-modal__finance-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .receipt-modal__allocation-strip {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .receipt-modal__footer {
+    padding: 14px 20px;
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .receipt-modal__footer-actions {
+    justify-content: flex-end;
+  }
+}
+
+@media (max-width: 560px) {
+  .receipt-modal {
+    padding: 8px;
+  }
+
+  .receipt-modal__header {
+    padding: 10px 16px;
+  }
+
+  .receipt-modal__title {
+    font-size: 16px;
+  }
+
+  .receipt-modal__body {
+    padding: 16px;
+  }
+
+  .receipt-modal__detail-grid,
+  .receipt-modal__finance-grid,
+  .receipt-modal__allocation-strip {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 14px;
+  }
+
+  .receipt-modal__footer {
+    padding: 14px 16px;
+  }
+
+  .receipt-modal__footer-actions {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    width: 100%;
+  }
+
+  .receipt-modal__btn {
+    width: 100%;
+    padding: 0 12px;
+  }
+}

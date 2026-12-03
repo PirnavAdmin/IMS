@@ -1,0 +1,46 @@
+.c360-invoices {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.c360-mini-stats {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.c360-mini-stat {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 14px 16px;
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
+}
+
+.c360-mini-stat span {
+  font-size: 12px;
+  font-weight: 500;
+  color: #64748b;
+}
+
+.c360-mini-stat strong {
+  font-size: 20px;
+  font-weight: 600;
+  color: #0f172a;
+  font-variant-numeric: tabular-nums;
+}
+
+@media (max-width: 1024px) {
+  .c360-mini-stats {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 600px) {
+  .c360-mini-stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}

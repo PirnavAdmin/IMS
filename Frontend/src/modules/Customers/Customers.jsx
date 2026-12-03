@@ -20,7 +20,7 @@ import {
 } from '../../api/customersApi'
 import { getInvoices } from '../../api/businessApi'
 import CustomerDeleteDialog from './components/CustomerDeleteDialog'
-import CustomerDetailsPanel from './components/CustomerDetailsPanel'
+import CustomerDetails from './CustomerDetails/CustomerDetails'
 import CustomerForm from './components/CustomerForm'
 import CustomersTable from './components/CustomersTable'
 import './Customers.css'
@@ -107,8 +107,7 @@ export default function Customers() {
   const [customers, setCustomers] = useState([])
   const [summary, setSummary] = useState(null)
   const [summaryError, setSummaryError] = useState('')
-  const [detailCustomer, setDetailCustomer] = useState(null)
-  const [history, setHistory] = useState([])
+  const [detailsRefreshSignal, setDetailsRefreshSignal] = useState(0)
   const [editingCustomer, setEditingCustomer] = useState(null)
   const [formActivity, setFormActivity] = useState([])
   const [customerFormMode, setCustomerFormMode] = useState('create')
@@ -118,8 +117,6 @@ export default function Customers() {
   const [isFormOpen, setIsFormOpen] = useState(false)
   const [isLoading, setIsLoading] = useState(true)
   const [isSummaryLoading, setIsSummaryLoading] = useState(true)
-  const [isDetailLoading, setIsDetailLoading] = useState(false)
-  const [isHistoryLoading, setIsHistoryLoading] = useState(false)
   const [isFormPreloading, setIsFormPreloading] = useState(false)
   const [isSaving, setIsSaving] = useState(false)
   const [isDeleting, setIsDeleting] = useState(false)
@@ -308,68 +305,6 @@ export default function Customers() {
     }
   }, [notify])
 
-  const loadCustomerDetails = useCallback(async (id, { silent = false } = {}) => {
-    if (!id) {
-      setDetailCustomer(null)
-      setHistory([])
-      return
-    }
-
-    if (!silent) {
-      setIsDetailLoading(true)
-      setIsHistoryLoading(true)
-    }
-
-    try {
-      const [customerResponse, historyResponse] = await Promise.all([
-        getCustomerById(id),
-        getCustomerHistory(id),
-      ])
-
-      if (!customerResponse.success) {
-        throw new Error(
-          customerResponse.error ||
-          'Customer details could not be loaded from the IMS API.',
-        )
-      }
-
-      const nextCustomer = customerResponse.data
-      const nextHistory = historyResponse.success && Array.isArray(historyResponse.data)
-        ? historyResponse.data
-        : []
-
-      setDetailCustomer(nextCustomer)
-      setHistory(nextHistory)
-      setCustomers((currentValue) => upsertCustomer(currentValue, nextCustomer))
-
-      if (!historyResponse.success) {
-        const nextMessage = {
-          success: false,
-          message:
-            historyResponse.error ||
-            'Customer activity history could not be loaded from the IMS API.',
-        }
-        setMessage(nextMessage)
-        notify(nextMessage)
-      }
-    } catch (error) {
-      const nextMessage = {
-        success: false,
-        message:
-          error instanceof Error
-            ? error.message
-            : 'Customer details could not be loaded from the IMS API.',
-      }
-      setDetailCustomer(null)
-      setHistory([])
-      setMessage(nextMessage)
-      notify(nextMessage)
-    } finally {
-      setIsDetailLoading(false)
-      setIsHistoryLoading(false)
-    }
-  }, [notify])
-
   useEffect(() => {
     queueMicrotask(() => loadDirectory())
   }, [loadDirectory])
@@ -385,16 +320,6 @@ export default function Customers() {
       window.removeEventListener(CUSTOMER_DATA_UPDATED_EVENT, handleWorkflowUpdate)
     }
   }, [loadDirectory])
-
-  useEffect(() => {
-    if (customerId) {
-      queueMicrotask(() => loadCustomerDetails(customerId))
-      return
-    }
-
-    setDetailCustomer(null)
-    setHistory([])
-  }, [customerId, loadCustomerDetails])
 
   const dashboardMetrics = useMemo(() => {
     const activeCustomers = customers.filter(
@@ -606,7 +531,7 @@ export default function Customers() {
     await loadDirectory({ silent: true })
 
     if (customerId) {
-      await loadCustomerDetails(customerId, { silent: true })
+      setDetailsRefreshSignal((count) => count + 1)
     }
 
     setIsSaving(false)
@@ -632,47 +557,7 @@ export default function Customers() {
     }
 
     setMessage(null)
-    setEditingCustomer(customer)
-    setCustomerFormMode('view')
-    setFormErrors(null)
-    setFormMessage('')
-    setHasUnsavedCustomerChanges(false)
-    setShowDiscardConfirm(false)
-    setFormActivity([])
-    setIsFormOpen(true)
-    setIsFormPreloading(true)
-    setSearchParams((prev) => {
-      const next = new URLSearchParams(prev)
-      next.delete('tab')
-      return next
-    }, { replace: true })
-
-    Promise.all([
-      getCustomerById(customer.id),
-      getCustomerHistory(customer.id),
-    ])
-      .then(([response, historyResponse]) => {
-        if (response.success) {
-          setEditingCustomer(response.data)
-          setCustomers((currentValue) => upsertCustomer(currentValue, response.data))
-        } else {
-          const nextMessage = {
-            success: false,
-            message:
-              response.error ||
-              'The latest customer profile could not be loaded. Showing directory data instead.',
-          }
-          setFormMessage(nextMessage.message)
-          notify(nextMessage)
-        }
-
-        setFormActivity(historyResponse.success && Array.isArray(historyResponse.data)
-          ? historyResponse.data
-          : [])
-      })
-      .finally(() => {
-        setIsFormPreloading(false)
-      })
+    navigate(`/people/customers/${customer.id}`)
   }
 
   function handleBackToDirectory() {
@@ -737,10 +622,6 @@ export default function Customers() {
 
     if (response.data?.id) {
       setCustomers((currentValue) => upsertCustomer(currentValue, response.data))
-
-      if (String(customerId) === String(response.data.id)) {
-        setDetailCustomer(response.data)
-      }
     }
 
     setStatusConfirmTarget(null)
@@ -748,7 +629,7 @@ export default function Customers() {
     await loadDirectory({ silent: true })
 
     if (customerId) {
-      await loadCustomerDetails(customerId, { silent: true })
+      setDetailsRefreshSignal((count) => count + 1)
     }
   }
 
@@ -920,17 +801,14 @@ export default function Customers() {
           }`}
       >
         {customerId ? (
-          <CustomerDetailsPanel
-            customer={detailCustomer}
-            history={history}
-            loading={isDetailLoading}
-            historyLoading={isHistoryLoading}
+          <CustomerDetails
+            customerId={customerId}
             canEdit={canEdit}
             canDelete={canDelete}
             onBack={handleBackToDirectory}
             onEdit={handleEdit}
             onDelete={handleRequestDelete}
-            onRefresh={() => loadCustomerDetails(customerId)}
+            refreshSignal={detailsRefreshSignal}
           />
         ) : (
           <CustomersTable

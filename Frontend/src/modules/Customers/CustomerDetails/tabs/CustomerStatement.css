@@ -1,0 +1,122 @@
+.c360-statement {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.c360-statement__header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-bottom: 18px;
+}
+
+.c360-statement__subtitle {
+  margin: 4px 0 0;
+  font-size: 13px;
+  color: #64748b;
+}
+
+.c360-statement__filters {
+  display: flex;
+  align-items: flex-end;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.c360-statement__date-field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.c360-statement__date-field span {
+  font-size: 11.5px;
+  font-weight: 500;
+  color: #64748b;
+}
+
+.c360-statement__metrics {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.c360-statement__unavailable {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 10px;
+  padding: 36px 24px;
+}
+
+.c360-statement__notice-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 52px;
+  height: 52px;
+  border-radius: 14px;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  color: #64748b;
+}
+
+.c360-statement__unavailable h3 {
+  margin: 4px 0 0;
+  font-size: 17px;
+  font-weight: 600;
+  color: #0f172a;
+}
+
+.c360-statement__unavailable p {
+  margin: 0;
+  max-width: 640px;
+  font-size: 13.5px;
+  line-height: 1.55;
+  color: #475569;
+}
+
+.c360-statement__unavailable code {
+  padding: 2px 6px;
+  border-radius: 5px;
+  background: #f1f5f9;
+  font-size: 12.5px;
+  color: #0f172a;
+}
+
+.c360-statement__notice-meta {
+  display: inline-flex;
+  align-items: flex-start;
+  gap: 8px;
+  max-width: 640px;
+  margin-top: 6px;
+  padding: 12px 14px;
+  border-radius: 10px;
+  background: #fff7ed;
+  border: 1px solid #fed7aa;
+  color: #9a3412;
+  font-size: 12.5px;
+  line-height: 1.45;
+  text-align: left;
+}
+
+.c360-statement__notice-meta svg {
+  flex: 0 0 auto;
+  margin-top: 2px;
+}
+
+@media (max-width: 900px) {
+  .c360-statement__metrics {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 520px) {
+  .c360-statement__metrics {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
